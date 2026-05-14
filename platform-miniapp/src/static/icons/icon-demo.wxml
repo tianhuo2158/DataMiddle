@@ -1,0 +1,399 @@
+<!-- XiaoBaYi CSS Icon Library - Preview Page -->
+<!-- 使用方式：把此文件内容复制到任意页面 wxml，并在对应 wxss 引入 icon-library.wxss -->
+<view class="demo-page">
+
+  <!-- ===== 通用电商/零售 ===== -->
+  <view class="demo-section">
+    <text class="demo-title">General / Retail</text>
+    <view class="demo-grid">
+
+      <view class="demo-item">
+        <view class="xi-icon xi-md xi-dark">
+          <view class="xi-cart">
+            <view class="cart-top"></view>
+            <view class="cart-bar"></view>
+            <view class="cart-body"></view>
+            <view class="cart-wl"></view><view class="cart-wli"></view>
+            <view class="cart-wr"></view><view class="cart-wri"></view>
+          </view>
+        </view>
+        <text class="demo-label">购物车</text>
+      </view>
+
+      <view class="demo-item">
+        <view class="xi-icon xi-md xi-dark">
+          <view class="xi-search">
+            <view class="s-circle"></view>
+            <view class="s-handle"></view>
+          </view>
+        </view>
+        <text class="demo-label">搜索</text>
+      </view>
+
+      <view class="demo-item">
+        <view class="xi-icon xi-md xi-dark">
+          <view class="xi-user">
+            <view class="u-head"></view>
+            <view class="u-body"></view>
+          </view>
+        </view>
+        <text class="demo-label">用户</text>
+      </view>
+
+      <view class="demo-item">
+        <view class="xi-icon xi-md xi-dark">
+          <view class="xi-location">
+            <view class="loc-pin"></view>
+            <view class="loc-hole"></view>
+            <view class="loc-tail"></view>
+          </view>
+        </view>
+        <text class="demo-label">定位</text>
+      </view>
+
+      <view class="demo-item">
+        <view class="xi-icon xi-md xi-dark">
+          <view class="xi-phone">
+            <view class="ph-body"></view>
+            <view class="ph-screen"></view>
+            <view class="ph-btn"></view>
+          </view>
+        </view>
+        <text class="demo-label">电话</text>
+      </view>
+
+      <view class="demo-item">
+        <view class="xi-icon xi-md xi-dark">
+          <view class="xi-store">
+            <view class="st-roof"></view>
+            <view class="st-wall"></view>
+            <view class="st-door"></view>
+            <view class="st-win"></view>
+          </view>
+        </view>
+        <text class="demo-label">门店</text>
+      </view>
+
+      <view class="demo-item">
+        <view class="xi-icon xi-md xi-dark">
+          <view class="xi-coupon">
+            <view class="cp-body"></view>
+            <view class="cp-cut"></view>
+            <view class="cp-cut2"></view>
+            <view class="cp-line"></view>
+          </view>
+        </view>
+        <text class="demo-label">优惠券</text>
+      </view>
+
+      <view class="demo-item">
+        <view class="xi-icon xi-md xi-dark">
+          <view class="xi-order">
+            <view class="od-paper"></view>
+            <view class="od-fold"></view>
+            <view class="od-l1"></view>
+            <view class="od-l2"></view>
+            <view class="od-l3"></view>
+          </view>
+        </view>
+        <text class="demo-label">订单</text>
+      </view>
+
+      <view class="demo-item">
+        <view class="xi-icon xi-md xi-dark">
+          <view class="xi-bell">
+            <view class="bl-dot"></view>
+            <view class="bl-bell"></view>
+            <view class="bl-base"></view>
+            <view class="bl-ring"></view>
+          </view>
+        </view>
+        <text class="demo-label">通知</text>
+      </view>
+
+      <view class="demo-item">
+        <view class="xi-icon xi-md xi-dark">
+          <view class="xi-share">
+            <view class="sh-tl"></view>
+            <view class="sh-bl"></view>
+            <view class="sh-br"></view>
+            <view class="sh-l1"></view>
+            <view class="sh-l2"></view>
+          </view>
+        </view>
+        <text class="demo-label">分享</text>
+      </view>
+
+    </view>
+  </view>
+
+  <!-- ===== 物流/配送 ===== -->
+  <view class="demo-section">
+    <text class="demo-title">Logistics / Delivery</text>
+    <view class="demo-grid">
+
+      <view class="demo-item demo-item-wide">
+        <view class="xi-truck">
+          <view class="tk-cargo"></view>
+          <view class="tk-cab"></view>
+          <view class="tk-window"></view>
+          <view class="tk-door"></view>
+          <view class="tk-chassis"></view>
+          <view class="tk-wl"></view><view class="tk-wli"></view>
+          <view class="tk-wr"></view><view class="tk-wri"></view>
+          <view class="tk-light"></view>
+        </view>
+        <text class="demo-label">小货车</text>
+      </view>
+
+      <view class="demo-item demo-item-wide">
+        <view class="xi-ebike">
+          <view class="eb-bag"></view>
+          <view class="eb-bag-line"></view>
+          <view class="eb-frame"></view>
+          <view class="eb-fork"></view>
+          <view class="eb-handle"></view>
+          <view class="eb-seat"></view>
+          <view class="eb-battery"></view>
+          <view class="eb-wf"></view><view class="eb-wfi"></view>
+          <view class="eb-wr"></view><view class="eb-wri"></view>
+          <view class="eb-rider"></view>
+          <view class="eb-helmet"></view>
+        </view>
+        <text class="demo-label">外卖电动车</text>
+      </view>
+
+      <view class="demo-item">
+        <view class="xi-icon xi-md xi-dark">
+          <view class="xi-package">
+            <view class="pkg-lid"></view>
+            <view class="pkg-box"></view>
+            <view class="pkg-tape"></view>
+            <view class="pkg-h"></view>
+          </view>
+        </view>
+        <text class="demo-label">快递包裹</text>
+      </view>
+
+      <view class="demo-item">
+        <view class="xi-icon xi-md xi-dark">
+          <view class="xi-plane">
+            <view class="pl-body"></view>
+            <view class="pl-nose"></view>
+            <view class="pl-wing"></view>
+            <view class="pl-tail"></view>
+          </view>
+        </view>
+        <text class="demo-label">飞机/航运</text>
+      </view>
+
+    </view>
+  </view>
+
+  <!-- ===== 文旅行业 ===== -->
+  <view class="demo-section">
+    <text class="demo-title">Tourism / Culture</text>
+    <view class="demo-grid">
+
+      <view class="demo-item">
+        <view class="xi-icon xi-md xi-dark">
+          <view class="xi-mountain">
+            <view class="mt-big"></view>
+            <view class="mt-sml"></view>
+            <view class="mt-snow"></view>
+          </view>
+        </view>
+        <text class="demo-label">山峰景区</text>
+      </view>
+
+      <view class="demo-item">
+        <view class="xi-icon xi-md xi-dark">
+          <view class="xi-camera">
+            <view class="cam-bump"></view>
+            <view class="cam-body"></view>
+            <view class="cam-lens"></view>
+            <view class="cam-dot"></view>
+            <view class="cam-fl"></view>
+          </view>
+        </view>
+        <text class="demo-label">拍照</text>
+      </view>
+
+      <view class="demo-item">
+        <view class="xi-icon xi-md xi-dark">
+          <view class="xi-tent">
+            <view class="tn-left"></view>
+            <view class="tn-right"></view>
+            <view class="tn-inner"></view>
+            <view class="tn-door"></view>
+            <view class="tn-ground"></view>
+          </view>
+        </view>
+        <text class="demo-label">露营帐篷</text>
+      </view>
+
+      <view class="demo-item">
+        <view class="xi-icon xi-md xi-dark">
+          <view class="xi-map">
+            <view class="map-body"></view>
+            <view class="map-fold"></view>
+            <view class="map-pin"></view>
+            <view class="map-pt"></view>
+          </view>
+        </view>
+        <text class="demo-label">地图</text>
+      </view>
+
+      <view class="demo-item">
+        <view class="xi-icon xi-md xi-dark">
+          <view class="xi-ticket">
+            <view class="tkt-body"></view>
+            <view class="tkt-cutl"></view>
+            <view class="tkt-cutr"></view>
+            <view class="tkt-dash"></view>
+            <view class="tkt-l1"></view>
+            <view class="tkt-l2"></view>
+          </view>
+        </view>
+        <text class="demo-label">门票</text>
+      </view>
+
+    </view>
+  </view>
+
+  <!-- ===== 法律行业 ===== -->
+  <view class="demo-section">
+    <text class="demo-title">Legal / Justice</text>
+    <view class="demo-grid">
+
+      <view class="demo-item">
+        <view class="xi-icon xi-md xi-dark">
+          <view class="xi-scale">
+            <view class="sc-arm"></view>
+            <view class="sc-stand"></view>
+            <view class="sc-base"></view>
+            <view class="sc-wl"></view><view class="sc-pl"></view>
+            <view class="sc-wr"></view><view class="sc-pr"></view>
+          </view>
+        </view>
+        <text class="demo-label">天平/公正</text>
+      </view>
+
+      <view class="demo-item">
+        <view class="xi-icon xi-md xi-dark">
+          <view class="xi-shield">
+            <view class="shd-body"></view>
+            <view class="shd-inner"></view>
+            <view class="shd-check"></view>
+          </view>
+        </view>
+        <text class="demo-label">盾牌/保障</text>
+      </view>
+
+      <view class="demo-item">
+        <view class="xi-icon xi-md xi-dark">
+          <view class="xi-contract">
+            <view class="ct-paper"></view>
+            <view class="ct-fold"></view>
+            <view class="ct-l1"></view>
+            <view class="ct-l2"></view>
+            <view class="ct-l3"></view>
+            <view class="ct-sign"></view>
+          </view>
+        </view>
+        <text class="demo-label">合同文书</text>
+      </view>
+
+      <view class="demo-item">
+        <view class="xi-icon xi-md xi-dark">
+          <view class="xi-stamp">
+            <view class="st-handle"></view>
+            <view class="st-body"></view>
+            <view class="st-inner"></view>
+            <view class="st-dot"></view>
+          </view>
+        </view>
+        <text class="demo-label">印章</text>
+      </view>
+
+    </view>
+  </view>
+
+  <!-- ===== 农业/牧业 ===== -->
+  <view class="demo-section">
+    <text class="demo-title">Agriculture / Livestock</text>
+    <view class="demo-grid">
+
+      <view class="demo-item">
+        <view class="xi-icon xi-md xi-dark">
+          <view class="xi-tree">
+            <view class="tr-mid"></view>
+            <view class="tr-top"></view>
+            <view class="tr-trunk"></view>
+          </view>
+        </view>
+        <text class="demo-label">树/植物</text>
+      </view>
+
+      <view class="demo-item">
+        <view class="xi-icon xi-md xi-dark">
+          <view class="xi-wheat">
+            <view class="xi-wheat">
+              <view class="wt-stem"></view>
+              <view class="wt-top"></view>
+              <view class="wt-gl wt-g1l"></view><view class="wt-gr wt-g1r"></view>
+              <view class="wt-gl wt-g2l"></view><view class="wt-gr wt-g2r"></view>
+              <view class="wt-gl wt-g3l"></view><view class="wt-gr wt-g3r"></view>
+            </view>
+          </view>
+        </view>
+        <text class="demo-label">麦穗/粮食</text>
+      </view>
+
+      <view class="demo-item">
+        <view class="xi-icon xi-md xi-dark">
+          <view class="xi-cow">
+            <view class="cow-hl"></view><view class="cow-hr"></view>
+            <view class="cow-el"></view><view class="cow-er"></view>
+            <view class="cow-head"></view>
+            <view class="cow-nose"></view>
+            <view class="cow-nl"></view><view class="cow-nr"></view>
+          </view>
+        </view>
+        <text class="demo-label">牛头/牧业</text>
+      </view>
+
+      <view class="demo-item">
+        <view class="xi-icon xi-md xi-dark">
+          <view class="xi-temp">
+            <view class="tp-tube"></view>
+            <view class="tp-fill"></view>
+            <view class="tp-ball"></view>
+            <view class="tp-tick1"></view>
+            <view class="tp-tick2"></view>
+          </view>
+        </view>
+        <text class="demo-label">冷链/新鲜</text>
+      </view>
+
+      <view class="demo-item">
+        <view class="xi-icon xi-md xi-dark">
+          <view class="xi-field">
+            <view class="fd-ray3"></view>
+            <view class="fd-ray1"></view>
+            <view class="fd-ray2"></view>
+            <view class="fd-sun"></view>
+            <view class="fd-grass1"></view>
+            <view class="fd-grass2"></view>
+            <view class="fd-grass3"></view>
+            <view class="fd-grass4"></view>
+            <view class="fd-ground"></view>
+          </view>
+        </view>
+        <text class="demo-label">草原/牧场</text>
+      </view>
+
+    </view>
+  </view>
+
+</view>

@@ -1,0 +1,197 @@
+/* 我的预售订单 - 小巴依 水墨黑白主题 */
+.page {
+  background: #F7F7F7;
+  min-height: 100vh;
+}
+
+/* Tab */
+.tab-bar {
+  background: #fff;
+  display: flex;
+  border-bottom: 1rpx solid #EFEFEF;
+}
+.tab-item {
+  flex: 1;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+  color: #888;
+}
+.tab-active {
+  color: #111;
+  font-weight: 700;
+  border-bottom: 4rpx solid #111;
+}
+
+/* 订单列表 */
+.order-list {
+  padding: 20rpx 24rpx 0;
+}
+
+/* 空状态 */
+.state-box {
+  padding: 100rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20rpx;
+}
+.empty-icon {
+  position: relative;
+  width: 70rpx;
+  height: 70rpx;
+}
+.empty-circle {
+  width: 70rpx; height: 70rpx;
+  border-radius: 50%;
+  border: 3rpx solid #ccc;
+}
+.empty-cross-h {
+  position: absolute;
+  width: 36rpx; height: 3rpx;
+  background: #ccc;
+  top: 33rpx; left: 17rpx;
+  border-radius: 2rpx;
+}
+.empty-cross-v {
+  position: absolute;
+  width: 3rpx; height: 36rpx;
+  background: #ccc;
+  top: 17rpx; left: 33rpx;
+  border-radius: 2rpx;
+}
+.state-txt { font-size: 30rpx; color: #aaa; }
+.go-presale-btn {
+  margin-top: 8rpx;
+  padding: 0 40rpx;
+  height: 72rpx;
+  border: 2rpx solid #333;
+  border-radius: 36rpx;
+  display: flex;
+  align-items: center;
+  font-size: 28rpx;
+  color: #333;
+}
+
+/* 订单卡片 */
+.order-card {
+  background: #fff;
+  border-radius: 20rpx;
+  margin-bottom: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.05);
+}
+.order-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 28rpx 16rpx;
+  border-bottom: 1rpx solid #F5F5F5;
+}
+.order-no { font-size: 22rpx; color: #bbb; }
+.order-status { font-size: 26rpx; font-weight: 700; }
+.order-status-deposit_paid { color: #444; }
+.order-status-tail_pending { color: #111; }
+.order-status-shipped { color: #555; }
+.order-status-completed { color: #888; }
+.order-status-cancelled { color: #bbb; }
+
+/* 商品行 */
+.order-prod-row {
+  display: flex;
+  gap: 20rpx;
+  padding: 20rpx 28rpx;
+}
+.order-prod-img-wrap {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 12rpx;
+  overflow: hidden;
+  background: #F0EDE8;
+  flex-shrink: 0;
+}
+.order-prod-img { width: 100%; height: 100%; }
+.order-prod-img-ph {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ph-dot {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  background: #d0cdc8;
+}
+.order-prod-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+.order-prod-name {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #222;
+  font-family: "STKaiti", "Kaiti SC", serif;
+}
+.order-prod-spec { font-size: 24rpx; color: #aaa; }
+.order-price-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-top: 4rpx;
+}
+.order-price-deposit { font-size: 24rpx; color: #888; }
+.order-price-total { font-size: 28rpx; font-weight: 700; color: #111; }
+
+/* 待付尾款操作区 */
+.order-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 28rpx 24rpx;
+  background: #FAFAFA;
+  border-top: 1rpx solid #F0F0F0;
+}
+.action-deadline {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+.deadline-label { font-size: 22rpx; color: #aaa; }
+.deadline-val { font-size: 26rpx; color: #333; font-weight: 600; }
+.action-btn {
+  height: 68rpx;
+  padding: 0 36rpx;
+  background: #111;
+  border-radius: 34rpx;
+  display: flex;
+  align-items: center;
+  font-size: 28rpx;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* 物流信息 */
+.order-logistics {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  padding: 16rpx 28rpx 20rpx;
+  background: #FAFAFA;
+  border-top: 1rpx solid #F0F0F0;
+}
+.logistics-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: #555;
+  flex-shrink: 0;
+}
+.logistics-txt { font-size: 24rpx; color: #666; line-height: 1.5; }
+
+.safe-bottom { height: 60rpx; }

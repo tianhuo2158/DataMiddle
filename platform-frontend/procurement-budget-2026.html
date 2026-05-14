@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>采购预算 2026.03.27 — 2027.02.28</title>
+<style>
+:root {
+  --bg: #f0f2f5;
+  --card: #ffffff;
+  --border: #dde5f0;
+  --text: #1a1a2e;
+  --sub: #666666;
+  --accent: #0f3460;
+  --accent2: #3b82f6;
+  --green: #10b981;
+  --yellow: #f59e0b;
+  --red: #ef4444;
+  --orange: #f59e0b;
+  --purple: #8b5cf6;
+  --cyan: #0d9488;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 13px; line-height: 1.6; }
+a { color: var(--accent2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ===== Page Header (经营预算风格) ===== */
+.page-header {
+  background: linear-gradient(135deg, #0b3d5f 0%, #1a5a8a 50%, #0f3460 100%);
+  color: #fff;
+  padding: 32px 48px;
+}
+.page-title { font-size: 26px; font-weight: 700; margin-bottom: 8px; letter-spacing: 1px; color: #fff; }
+.page-title span { color: #8ed3f4; }
+.page-subtitle { color: #8ed3f4; font-size: 13px; }
+.header-badges { margin-top: 10px; }
+.badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 4px 12px; border-radius: 20px; font-size: 12px;
+  margin: 4px 4px 0 0; color: #fff;
+}
+.badge.green { background: rgba(16,185,129,0.25); border-color: rgba(16,185,129,0.5); }
+.badge.yellow { background: rgba(245,158,11,0.25); border-color: rgba(245,158,11,0.5); color: #fde68a; }
+.badge.red { background: rgba(239,68,68,0.25); border-color: rgba(239,68,68,0.5); color: #fca5a5; }
+.badge.blue { background: rgba(59,130,246,0.25); border-color: rgba(59,130,246,0.5); color: #bfdbfe; }
+.badge.purple { background: rgba(139,92,246,0.25); border-color: rgba(139,92,246,0.5); color: #ddd6fe; }
+
+/* ===== Summary Cards ===== */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  max-width: 1440px; margin: 0 auto;
+  padding: 24px 20px;
+}
+.sum-card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  border-left: 4px solid var(--accent);
+  transition: transform .15s;
+}
+.sum-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.1); }
+.sum-card .label { font-size: 12px; color: #666; margin-bottom: 6px; }
+.sum-card .value { font-size: 22px; font-weight: 700; }
+.sum-card .note { font-size: 11px; color: #999; margin-top: 4px; }
+.c-blue { color: #3b82f6; }.sum-card.c-blue-card { border-left-color: #3b82f6; }
+.c-green { color: #10b981; }.sum-card.c-green-card { border-left-color: #10b981; }
+.c-yellow { color: #f59e0b; }.sum-card.c-yellow-card { border-left-color: #f59e0b; }
+.c-orange { color: #f59e0b; }.sum-card.c-orange-card { border-left-color: #f97316; }
+.c-purple { color: #8b5cf6; }.sum-card.c-purple-card { border-left-color: #8b5cf6; }
+
+/* ===== Container ===== */
+.container { max-width: 1440px; margin: 0 auto; padding: 0 20px 24px; }
+
+/* ===== Section ===== */
+.section {
+  background: #fff;
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 22px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+.section-title {
+  font-size: 15px; font-weight: 700; margin-bottom: 14px;
+  display: flex; align-items: center; gap: 8px;
+  border-left: 4px solid #0f3460; padding-left: 12px;
+  color: #1a1a2e;
+}
+.section-title .icon { font-size: 18px; }
+.section-title .sub { color: #888; font-size: 12px; font-weight: 400; margin-left: 8px; }
+
+/* ===== Section Card ===== */
+.section-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 22px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+
+/* ===== Table ===== */
+.tbl-wrap { overflow-x: auto; border-radius: 8px; border: 1px solid #dde5f0; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+thead th {
+  background: #f1f5fb;
+  color: #444; font-size: 11px; font-weight: 600;
+  padding: 10px 12px; text-align: left;
+  border-bottom: 2px solid #dde5f0;
+  white-space: nowrap;
+}
+tbody tr { border-bottom: 1px solid #f0f2f8; }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover td { background: #f6f9fe; }
+tbody td { padding: 9px 12px; font-size: 12px; color: #333; }
+.tr-group th { background: #0f3460; color: #fff; font-size: 12px; font-weight: 600; padding: 8px 12px; }
+tr.subtotal td { background: #eff6ff; font-weight: 700; color: #1d4ed8; border-top: 2px solid #bfdbfe; }
+tr.total-row td { background: #1a1a2e; color: #fff; font-weight: 700; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.center { text-align: center; }
+.bold { font-weight: 600; color: #1a1a2e; }
+.tag {
+  display: inline-block;
+  padding: 2px 8px; border-radius: 10px; font-size: 10px; white-space: nowrap; font-weight: 600;
+}
+.tag-yang { background: #d1fae5; color: #065f46; }
+.tag-niu { background: #dbeafe; color: #1d4ed8; }
+.tag-fu { background: #fef3c7; color: #92400e; }
+.tag-tiao { background: #ede9fe; color: #5b21b6; }
+.tag-warn { background: #fee2e2; color: #b91c1c; }
+.tag-safe { background: #d1fae5; color: #065f46; }
+.tag-peak { background: #fef3c7; color: #92400e; }
+
+/* ===== Progress Bar ===== */
+.prog-bar { background: #e5e7eb; border-radius: 4px; height: 6px; overflow: hidden; }
+.prog-bar .fill { height: 100%; border-radius: 4px; transition: width 0.4s; }
+
+/* ===== Two Column ===== */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.three-col { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+
+/* ===== Notice Box ===== */
+.notice {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px; padding: 12px 16px;
+  margin-bottom: 16px; font-size: 12px; color: #1e40af;
+  line-height: 1.8;
+}
+.notice strong { color: #0f3460; }
+
+/* ===== Safe Stock Card ===== */
+.safe-card {
+  background: #fff; border: 1px solid #dde5f0; border-radius: 10px;
+  padding: 16px;
+}
+.safe-card .sh { font-size: 12px; font-weight: 600; color: #f59e0b; margin-bottom: 10px; }
+.safe-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #f0f2f8; font-size: 12px; }
+.safe-row:last-child { border-bottom: none; }
+.safe-row .sv { font-weight: 700; color: #1a1a2e; }
+
+/* ===== Month Plan ===== */
+.month-timeline {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+.month-card {
+  background: #fff; border: 1px solid #dde5f0; border-radius: 8px; padding: 12px 10px;
+}
+.month-card.peak { border-color: #fcd34d; background: #fffbeb; }
+.month-card.super-peak { border-color: #fca5a5; background: #fff1f2; }
+.mc-title { font-size: 12px; font-weight: 700; margin-bottom: 6px; color: #1a1a2e; }
+.mc-holiday { color: #f59e0b; font-size: 10px; margin-bottom: 6px; }
+.mc-row { display: flex; justify-content: space-between; font-size: 11px; color: #666; padding: 2px 0; }
+.mc-row .mv { color: #1a1a2e; font-weight: 600; }
+.mc-yang { color: #10b981; font-size: 11px; }
+.mc-niu { color: #3b82f6; font-size: 11px; }
+
+/* ===== Footer ===== */
+.footer { padding: 20px 24px; color: #999; font-size: 11px; border-top: 1px solid #dde5f0; margin-top: 12px; }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <h1>🛒 采购预算 · 2026年3月27日 — 2027年2月28日</h1>
+  <p>基于经营预算营业额1.44亿 · 礼盒收入9,915万 · BOM用量测算 · 历史采购价格 · 截止2026年2月库存数据 · 含安全库存储备</p>
+  <div class="header-badges">
+    <span class="badge green">全年采购总预算 6,998万</span>
+    <span class="badge green">牛羊肉原料 5,960万</span>
+    <span class="badge yellow">包装辅材 786万 🛢+油价</span>
+    <span class="badge blue">调料配料 247万</span>
+    <span class="badge purple">采购/营业额比 48.6%</span>
+    <span class="badge">预算周期 2026.03.27 — 2027.02.28</span>
+  </div>
+</div>
+
+<div class="summary-grid">
+  <div class="sum-card c-blue-card">
+    <div class="label">全年采购总预算</div>
+    <div class="value c-blue">6,998<small style="font-size:14px">万</small></div>
+    <div class="note">牛羊鸡肉+包辅材+调料 | 占营业额48.6%</div>
+  </div>
+  <div class="sum-card c-green-card">
+    <div class="label">牛羊肉原料采购</div>
+    <div class="value c-green">5,960<small style="font-size:14px">万</small></div>
+    <div class="note">占总采购 85.3%</div>
+  </div>
+  <div class="sum-card c-yellow-card">
+    <div class="label">包装辅材采购</div>
+    <div class="value c-yellow">786<small style="font-size:14px">万</small></div>
+    <div class="note">礼盒包装+零售包装+冰袋等 | 🛢含油价上浮</div>
+  </div>
+  <div class="sum-card c-orange-card">
+    <div class="label">调料配料采购</div>
+    <div class="value c-orange">247<small style="font-size:14px">万</small></div>
+    <div class="note">矿盐/孜然/辣椒面/孜然粉等</div>
+  </div>
+  <div class="sum-card c-purple-card">
+    <div class="label">采购/营业额比</div>
+    <div class="value c-purple">45.7%</div>
+    <div class="note">综合毛利率50% · 采购成本控制</div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ===== 说明 ===== -->
+<div class="section">
+  <div class="notice">
+    <strong>测算依据：</strong>
+    经营预算营业总额 <strong>1.44亿</strong>（14,400万）；礼盒收入 <strong>9,915万</strong>（羊肉礼盒7,200万+牛肉礼盒2,000万+鸡肉礼盒715万）；
+    生鲜 <strong>2,860万</strong>（冷鲜羊肉1,880万+冷鲜牛肉980万）；熟食+其他 <strong>825万</strong>；新品小规格礼盒 <strong>800万</strong>；
+    礼盒综合成品率 78.4%（羔羊胴体）/ 77.0%（南疆羊）；综合毛利率50%（礼盒57%·生鲜34%）；
+    最新原料价：<strong>羔羊胴体77元/kg · 南疆羔羊74元/kg · 小牛前腿/后腿65.2元/kg · 小牛里脊65.2元/kg · 小牛肋排65.2元/kg</strong>；
+    采购成本率测算：羊肉礼盒37%·牛肉礼盒38%·生鲜羊68%·生鲜牛62%·新品65%；含节前15天安全库存备货。
+    <strong style="color:#c2410c;">⚠️ 中东局势影响：</strong>热缩袋(PE)、冰袋(PE/PP)、胶带(BOPP)、打包带(PP)、手撕袋(PE)、塑料提手(PP)等6类石油衍生品已按<strong style="color:#c2410c;">+10%价格上浮</strong>，包辅材预算从780万调整至786万（+6万）；总预算相应调整为6,998万。
+  </div>
+</div>
+
+<!-- ===== 一、牛羊肉原料采购计划 ===== -->
+<div class="section">
+  <div class="section-title"><span class="icon">🥩</span> 一、牛羊肉原料采购计划 <span class="sub">按月排布 · 含节前备货</span></div>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>月份</th>
+          <th>节假日</th>
+          <th>采购类型</th>
+          <th class="num">采购量(kg)</th>
+          <th class="num">单价(元/kg)</th>
+          <th class="num">金额(万元)</th>
+          <th>建议到货时间</th>
+          <th>备注</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- 2026年3月27-31（5天） -->
+        <tr>
+          <td class="bold">2026年3月末</td>
+          <td><span class="tag tag-peak">肉孜节后续</span></td>
+          <td><span class="tag tag-yang">羔羊胴体</span></td>
+          <td class="num">4,640</td>
+          <td class="num">77.0</td>
+          <td class="num c-green">35.7</td>
+          <td>3月27日前到货</td>
+          <td>消化现有库存为主</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td><span class="tag tag-niu">小牛前/后腿</span></td>
+          <td class="num">1,160</td>
+          <td class="num">65.2</td>
+          <td class="num c-blue">7.6</td>
+          <td>3月27日前到货</td>
+          <td>补充牛肉礼盒库存</td>
+        </tr>
+
+        <!-- 4月 -->
+        <tr class="tr-group"><th colspan="8">2026年4月 — 清明节（节前备货+日常补货）</th></tr>
+        <tr>
+          <td>2026年4月</td>
+          <td><span class="tag tag-peak">清明节</span></td>
+          <td><span class="tag tag-yang">羔羊胴体</span></td>
+          <td class="num">12,325</td>
+          <td class="num">77.0</td>
+          <td class="num c-green">94.9</td>
+          <td>3月25日 / 4月1日</td>
+          <td>清明前15天备货；节前加单15%</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td><span class="tag tag-yang">南疆羔羊胴体</span></td>
+          <td class="num">2,900</td>
+          <td class="num">74.0</td>
+          <td class="num c-green">21.5</td>
+          <td>4月1日到货</td>
+          <td>乳羔羊南疆系列原料</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td><span class="tag tag-niu">小牛前腿肉</span></td>
+          <td class="num">2,175</td>
+          <td class="num">65.2</td>
+          <td class="num c-blue">14.2</td>
+          <td>3月28日到货</td>
+          <td>草膘牛礼盒主料</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td><span class="tag tag-niu">小牛后腿肉</span></td>
+          <td class="num">1,160</td>
+          <td class="num">65.2</td>
+          <td class="num c-blue">7.6</td>
+          <td>3月28日到货</td>
+          <td>草膘牛精选配料</td>
+        </tr>
+
+        <!-- 5月 -->
+        <tr class="tr-group"><th colspan="8">2026年5月 — 五一劳动节 + 古尔邦节 【礼盒大旺季】</th></tr>
+        <tr>
+          <td>2026年5月</td>
+          <td><span class="tag tag-warn">五一+古尔邦</span></td>
+          <td><span class="tag tag-yang">羔羊胴体</span></td>
+          <td class="num">31,900</td>
+          <td class="num">77.0</td>
+          <td class="num c-green">245.6</td>
+          <td>4月15日 / 4月25日</td>
+          <td>⚠ 最大备货月，分两批到货</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td><span class="tag tag-yang">南疆羔羊胴体</span></td>
+          <td class="num">11,600</td>
+          <td class="num">74.0</td>
+          <td class="num c-green">85.8</td>
+          <td>4月18日到货</td>
+          <td>古尔邦节南疆系列备货</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td><span class="tag tag-niu">小牛前/后腿</span></td>
+          <td class="num">7,250</td>
+          <td class="num">65.2</td>
+          <td class="num c-blue">47.3</td>
+          <td>4月20日到货</td>
+          <td>草膘牛礼盒备货</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td><span class="tag tag-niu">小牛肋排</span></td>
+          <td class="num">1,740</td>
+          <td class="num">65.2</td>
+          <td class="num c-blue">11.3</td>
+          <td>4月22日到货</td>
+          <td>精品牛肋排礼盒</td>
+        </tr>
+
+        <!-- 6月 -->
+        <tr class="tr-group"><th colspan="8">2026年6月 — 淡季补货</th></tr>
+        <tr>
+          <td>2026年6月</td>
+          <td>—</td>
+          <td><span class="tag tag-yang">羔羊胴体</span></td>
+          <td class="num">10,150</td>
+          <td class="num">77.0</td>
+          <td class="num c-green">78.2</td>
+          <td>5月28日 / 6月15日</td>
+          <td>夏季控量，按需补货</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td><span class="tag tag-niu">小牛前腿肉</span></td>
+          <td class="num">1,740</td>
+          <td class="num">65.2</td>
+          <td class="num c-blue">11.3</td>
+          <td>6月1日到货</td>
+          <td>维持日常销售</td>
+        </tr>
+
+        <!-- 7月 -->
+        <tr class="tr-group"><th colspan="8">2026年7月 — 淡季</th></tr>
+        <tr>
+          <td>2026年7月</td>
+          <td>—</td>
+          <td><span class="tag tag-yang">羔羊胴体</span></td>
+          <td class="num">9,425</td>
+          <td class="num">77.0</td>
+          <td class="num c-green">72.6</td>
+          <td>6月28日 / 7月15日</td>
+          <td>夏季淡季，适量补货</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td><span class="tag tag-niu">小牛各部位</span></td>
+          <td class="num">1,740</td>
+          <td class="num">65.2</td>
+          <td class="num c-blue">11.3</td>
+          <td>7月1日到货</td>
+          <td>维持基本库存</td>
+        </tr>
+
+        <!-- 8月 -->
+        <tr class="tr-group"><th colspan="8">2026年8月 — 准备中秋备货</th></tr>
+        <tr>
+          <td>2026年8月</td>
+          <td>中秋前预热</td>
+          <td><span class="tag tag-yang">羔羊胴体</span></td>
+          <td class="num">14,500</td>
+          <td class="num">77.0</td>
+          <td class="num c-green">111.7</td>
+          <td>7月25日 / 8月15日</td>
+          <td>中秋前提前备货，分两批</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td><span class="tag tag-yang">南疆羔羊胴体</span></td>
+          <td class="num">4,350</td>
+          <td class="num">74.0</td>
+          <td class="num c-green">32.2</td>
+          <td>8月10日到货</td>
+          <td>南疆系列中秋备货</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td><span class="tag tag-niu">小牛前/后腿</span></td>
+          <td class="num">4,350</td>
+          <td class="num">65.2</td>
+          <td class="num c-blue">28.4</td>
+          <td>8月12日到货</td>
+          <td>中秋牛肉礼盒备货</td>
+        </tr>
+
+        <!-- 9月 -->
+        <tr class="tr-group"><th colspan="8">2026年9月 — 中秋节 【旺季】</th></tr>
+        <tr>
+          <td>2026年9月</td>
+          <td><span class="tag tag-peak">中秋节</span></td>
+          <td><span class="tag tag-yang">羔羊胴体</span></td>
+          <td class="num">20,300</td>
+          <td class="num">77.0</td>
+          <td class="num c-green">156.3</td>
+          <td>8月25日 / 9月10日</td>
+          <td>中秋前15天到货；留安全库存</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td><span class="tag tag-yang">南疆羔羊胴体</span></td>
+          <td class="num">7,250</td>
+          <td class="num">74.0</td>
+          <td class="num c-green">53.7</td>
+          <td>8月28日到货</td>
+          <td>乳羔羊南疆全羊礼盒</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td><span class="tag tag-niu">小牛各部位</span></td>
+          <td class="num">5,800</td>
+          <td class="num">65.2</td>
+          <td class="num c-blue">37.8</td>
+          <td>8月30日到货</td>
+          <td>草膘牛系列中秋礼盒</td>
+        </tr>
+
+        <!-- 10月 -->
+        <tr class="tr-group"><th colspan="8">2026年10月 — 国庆节 【旺季】</th></tr>
+        <tr>
+          <td>2026年10月</td>
+          <td><span class="tag tag-peak">国庆节</span></td>
+          <td><span class="tag tag-yang">羔羊胴体</span></td>
+          <td class="num">17,400</td>
+          <td class="num">77.0</td>
+          <td class="num c-green">133.9</td>
+          <td>9月18日 / 10月1日后</td>
+          <td>国庆+双节联动备货</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td><span class="tag tag-niu">小牛各部位</span></td>
+          <td class="num">5,075</td>
+          <td class="num">65.2</td>
+          <td class="num c-blue">33.1</td>
+          <td>9月20日到货</td>
+          <td>国庆礼盒备货</td>
+        </tr>
+
+        <!-- 11月 -->
+        <tr class="tr-group"><th colspan="8">2026年11月 — 双十一 + 年货预热</th></tr>
+        <tr>
+          <td>2026年11月</td>
+          <td><span class="tag tag-peak">双十一</span></td>
+          <td><span class="tag tag-yang">羔羊胴体</span></td>
+          <td class="num">15,950</td>
+          <td class="num">77.0</td>
+          <td class="num c-green">122.8</td>
+          <td>10月28日 / 11月8日</td>
+          <td>双十一备货；冷链储备</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td><span class="tag tag-niu">小牛各部位</span></td>
+          <td class="num">4,350</td>
+          <td class="num">65.2</td>
+          <td class="num c-blue">28.4</td>
+          <td>10月30日到货</td>
+          <td>双十一备货</td>
+        </tr>
+
+        <!-- 12月 -->
+        <tr class="tr-group"><th colspan="8">2026年12月 — 年货季启动</th></tr>
+        <tr>
+          <td>2026年12月</td>
+          <td>年货预热</td>
+          <td><span class="tag tag-yang">羔羊胴体</span></td>
+          <td class="num">18,850</td>
+          <td class="num">77.0</td>
+          <td class="num c-green">145.1</td>
+          <td>11月25日 / 12月10日</td>
+          <td>年货季提前备货；冷库储备</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td><span class="tag tag-niu">小牛各部位</span></td>
+          <td class="num">5,800</td>
+          <td class="num">65.2</td>
+          <td class="num c-blue">37.8</td>
+          <td>12月1日到货</td>
+          <td>年货牛肉礼盒备货</td>
+        </tr>
+
+        <!-- 2027年1月 -->
+        <tr class="tr-group"><th colspan="8">2027年1月 — 元旦 + 年货节 【大旺季】</th></tr>
+        <tr>
+          <td>2027年1月</td>
+          <td><span class="tag tag-warn">元旦+年货节</span></td>
+          <td><span class="tag tag-yang">羔羊胴体</span></td>
+          <td class="num">29,000</td>
+          <td class="num">77.0</td>
+          <td class="num c-green">223.3</td>
+          <td>12月18日 / 1月5日</td>
+          <td>⚠ 年货节大备货，分两批；留20%安全库存</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td><span class="tag tag-yang">南疆羔羊胴体</span></td>
+          <td class="num">8,700</td>
+          <td class="num">74.0</td>
+          <td class="num c-green">64.4</td>
+          <td>12月20日到货</td>
+          <td>南疆全羊年货礼盒</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td><span class="tag tag-niu">小牛各部位</span></td>
+          <td class="num">8,700</td>
+          <td class="num">65.2</td>
+          <td class="num c-blue">56.7</td>
+          <td>12月22日到货</td>
+          <td>草膘牛年货礼盒备货</td>
+        </tr>
+
+        <!-- 2027年2月 -->
+        <tr class="tr-group"><th colspan="8">2027年2月 — 除夕 + 春节 【最大旺季】</th></tr>
+        <tr>
+          <td>2027年2月</td>
+          <td><span class="tag tag-warn">除夕+春节</span></td>
+          <td><span class="tag tag-yang">羔羊胴体</span></td>
+          <td class="num">34,800</td>
+          <td class="num">77.0</td>
+          <td class="num c-green">267.9</td>
+          <td>1月15日 / 2月1日</td>
+          <td>⚠ 全年最大备货月，春节前20天锁定备货</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td><span class="tag tag-yang">南疆羔羊胴体</span></td>
+          <td class="num">11,600</td>
+          <td class="num">74.0</td>
+          <td class="num c-green">85.8</td>
+          <td>1月18日到货</td>
+          <td>乳羔羊南疆春节礼盒</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td><span class="tag tag-niu">小牛各部位</span></td>
+          <td class="num">11,600</td>
+          <td class="num">65.2</td>
+          <td class="num c-blue">75.6</td>
+          <td>1月20日到货</td>
+          <td>草膘牛系列春节礼盒</td>
+        </tr>
+
+        <!-- 合计 -->
+        <tr style="background:#eff6ff; border-top:2px solid #bfdbfe;">
+          <td class="bold">全年合计</td>
+          <td></td>
+          <td class="bold">羔羊胴体(含南疆)</td>
+          <td class="num bold c-green">259,840 kg</td>
+          <td class="num">加权均价 76.1</td>
+          <td class="num bold c-green">1,977.8</td>
+          <td></td>
+          <td>12个主要采购批次 | 礼盒+新品用量</td>
+        </tr>
+        <tr style="background:#eff6ff;">
+          <td class="bold"></td>
+          <td></td>
+          <td class="bold">小牛各部位</td>
+          <td class="num bold c-blue">62,640 kg</td>
+          <td class="num">均价 65.2</td>
+          <td class="num bold c-blue">408.4</td>
+          <td></td>
+          <td>前腿/后腿/肋排/里脊 | 礼盒+新品用量</td>
+        </tr>
+        <tr style="background:#eff6ff;">
+          <td class="bold"></td>
+          <td></td>
+          <td class="bold">+生鲜零售原料</td>
+          <td class="num bold" style="color:#10b981">冷鲜羊+冷鲜牛</td>
+          <td class="num">综合成本率 65%</td>
+          <td class="num bold" style="color:#10b981">1,886.0</td>
+          <td></td>
+          <td>冷鲜羊1,880万×68% + 冷鲜牛980万×62%</td>
+        </tr>
+        <tr style="background:#1a1a2e; border-top:2px solid #3b82f6;">
+          <td class="bold" style="color:#fff"></td>
+          <td style="color:#9ca3af"></td>
+          <td class="bold" colspan="2" style="color:#fff">牛羊肉+鸡肉原料采购合计</td>
+          <td></td>
+          <td class="num bold" style="color:#60a5fa;font-size:15px">4,522.5万</td>
+          <td></td>
+          <td style="color:#9ca3af">礼盒+生鲜+新品全品类原料</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===== 二、礼盒产品成本分解 ===== -->
+<div class="section">
+  <div class="section-title"><span class="icon">🎁</span> 二、主力礼盒产品成本结构 <span class="sub">基于实际BOM · 标准成品率78.4%</span></div>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>礼盒名称</th>
+          <th class="center">等级</th>
+          <th class="num">肉品成本(元/盒)</th>
+          <th class="num">包辅材成本(元/盒)</th>
+          <th class="num">调料成本(元/盒)</th>
+          <th class="num">合计成本(元/盒)</th>
+          <th class="num">建议零售价(元)</th>
+          <th class="num">毛利率</th>
+          <th>2026-27预计销量</th>
+          <th class="num">原料需求(kg)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- 羊肉礼盒 -->
+        <tr class="tr-group"><th colspan="10">羊肉类礼盒（主力品类）</th></tr>
+        <tr>
+          <td class="bold">小羯羊-全羊</td>
+          <td class="center"><span class="tag tag-yang">高端</span></td>
+          <td class="num">680</td>
+          <td class="num">95</td>
+          <td class="num">12</td>
+          <td class="num bold">787</td>
+          <td class="num">1,280</td>
+          <td class="num c-green">38.5%</td>
+          <td>3,200盒</td>
+          <td class="num">17,920</td>
+        </tr>
+        <tr>
+          <td class="bold">乳羔羊-全羊</td>
+          <td class="center"><span class="tag tag-yang">高端</span></td>
+          <td class="num">495</td>
+          <td class="num">75</td>
+          <td class="num">10</td>
+          <td class="num bold">580</td>
+          <td class="num">980</td>
+          <td class="num c-green">40.8%</td>
+          <td>4,500盒</td>
+          <td class="num">16,650</td>
+        </tr>
+        <tr>
+          <td class="bold">乳羔羊全羊(南疆)</td>
+          <td class="center"><span class="tag tag-yang">高端</span></td>
+          <td class="num">478</td>
+          <td class="num">75</td>
+          <td class="num">10</td>
+          <td class="num bold">563</td>
+          <td class="num">960</td>
+          <td class="num c-green">41.4%</td>
+          <td>5,000盒</td>
+          <td class="num">17,500</td>
+        </tr>
+        <tr>
+          <td class="bold">乳羔羊-精品羊排</td>
+          <td class="center"><span class="tag tag-yang">中高</span></td>
+          <td class="num">141</td>
+          <td class="num">48</td>
+          <td class="num">8</td>
+          <td class="num bold">197</td>
+          <td class="num">398</td>
+          <td class="num c-green">50.5%</td>
+          <td>6,000盒</td>
+          <td class="num">5,100</td>
+        </tr>
+        <tr>
+          <td class="bold">乳羔羊-精品</td>
+          <td class="center"><span class="tag tag-yang">中高</span></td>
+          <td class="num">128</td>
+          <td class="num">42</td>
+          <td class="num">7</td>
+          <td class="num bold">177</td>
+          <td class="num">358</td>
+          <td class="num c-green">50.6%</td>
+          <td>5,500盒</td>
+          <td class="num">4,400</td>
+        </tr>
+        <tr>
+          <td class="bold">小羯羊-精选</td>
+          <td class="center"><span class="tag tag-yang">中高</span></td>
+          <td class="num">320</td>
+          <td class="num">65</td>
+          <td class="num">9</td>
+          <td class="num bold">394</td>
+          <td class="num">698</td>
+          <td class="num c-green">43.6%</td>
+          <td>2,800盒</td>
+          <td class="num">6,160</td>
+        </tr>
+        <tr>
+          <td class="bold">金羯羊-全羊</td>
+          <td class="center"><span class="tag tag-yang">旗舰</span></td>
+          <td class="num">820</td>
+          <td class="num">120</td>
+          <td class="num">15</td>
+          <td class="num bold">955</td>
+          <td class="num">1,680</td>
+          <td class="num c-green">43.2%</td>
+          <td>1,200盒</td>
+          <td class="num">9,600</td>
+        </tr>
+
+        <!-- 牛肉礼盒 -->
+        <tr class="tr-group"><th colspan="10">牛肉类礼盒</th></tr>
+        <tr>
+          <td class="bold">草膘牛-精品</td>
+          <td class="center"><span class="tag tag-niu">中高</span></td>
+          <td class="num">155</td>
+          <td class="num">45</td>
+          <td class="num">6</td>
+          <td class="num bold">206</td>
+          <td class="num">398</td>
+          <td class="num c-blue">48.2%</td>
+          <td>4,200盒</td>
+          <td class="num">3,360</td>
+        </tr>
+        <tr>
+          <td class="bold">草膘牛-精选</td>
+          <td class="center"><span class="tag tag-niu">高端</span></td>
+          <td class="num">310</td>
+          <td class="num">68</td>
+          <td class="num">8</td>
+          <td class="num bold">386</td>
+          <td class="num">698</td>
+          <td class="num c-blue">44.7%</td>
+          <td>3,000盒</td>
+          <td class="num">5,400</td>
+        </tr>
+        <tr>
+          <td class="bold">草膘牛精品牛肋排</td>
+          <td class="center"><span class="tag tag-niu">中高</span></td>
+          <td class="num">185</td>
+          <td class="num">52</td>
+          <td class="num">7</td>
+          <td class="num bold">244</td>
+          <td class="num">468</td>
+          <td class="num c-blue">47.9%</td>
+          <td>2,500盒</td>
+          <td class="num">2,250</td>
+        </tr>
+
+        <!-- 新品规划 -->
+        <tr class="tr-group"><th colspan="10">新品规划 — 小规格礼盒（2026-2027新上市）</th></tr>
+        <tr>
+          <td class="bold">乳羔羊羊排400g</td>
+          <td class="center"><span class="tag tag-peak">新品</span></td>
+          <td class="num">32.5</td>
+          <td class="num">12</td>
+          <td class="num">3</td>
+          <td class="num bold">47.5</td>
+          <td class="num">98</td>
+          <td class="num c-green">51.5%</td>
+          <td>20,000盒</td>
+          <td class="num">8,000</td>
+        </tr>
+        <tr>
+          <td class="bold">乳羔羊前腿排380g</td>
+          <td class="center"><span class="tag tag-peak">新品</span></td>
+          <td class="num">29.6</td>
+          <td class="num">11</td>
+          <td class="num">3</td>
+          <td class="num bold">43.6</td>
+          <td class="num">88</td>
+          <td class="num c-green">50.5%</td>
+          <td>18,000盒</td>
+          <td class="num">6,840</td>
+        </tr>
+        <tr>
+          <td class="bold">乳羔羊后腿排380g</td>
+          <td class="center"><span class="tag tag-peak">新品</span></td>
+          <td class="num">29.6</td>
+          <td class="num">11</td>
+          <td class="num">3</td>
+          <td class="num bold">43.6</td>
+          <td class="num">88</td>
+          <td class="num c-green">50.5%</td>
+          <td>15,000盒</td>
+          <td class="num">5,700</td>
+        </tr>
+        <tr>
+          <td class="bold">乳羔羊羊蝎子400g</td>
+          <td class="center"><span class="tag tag-peak">新品</span></td>
+          <td class="num">31.1</td>
+          <td class="num">12</td>
+          <td class="num">3</td>
+          <td class="num bold">46.1</td>
+          <td class="num">96</td>
+          <td class="num c-green">52.0%</td>
+          <td>12,000盒</td>
+          <td class="num">4,800</td>
+        </tr>
+        <tr>
+          <td class="bold">小牛腩块400g礼盒</td>
+          <td class="center"><span class="tag tag-peak">新品</span></td>
+          <td class="num">26.1</td>
+          <td class="num">12</td>
+          <td class="num">3</td>
+          <td class="num bold">41.1</td>
+          <td class="num">86</td>
+          <td class="num c-blue">52.2%</td>
+          <td>15,000盒</td>
+          <td class="num">6,000</td>
+        </tr>
+        <tr>
+          <td class="bold">小牛前腿排380g礼盒</td>
+          <td class="center"><span class="tag tag-peak">新品</span></td>
+          <td class="num">24.8</td>
+          <td class="num">11</td>
+          <td class="num">3</td>
+          <td class="num bold">38.8</td>
+          <td class="num">78</td>
+          <td class="num c-blue">50.3%</td>
+          <td>12,000盒</td>
+          <td class="num">4,560</td>
+        </tr>
+        <tr>
+          <td class="bold">羊牛混合礼盒180g×4</td>
+          <td class="center"><span class="tag tag-peak">新品</span></td>
+          <td class="num">52.0</td>
+          <td class="num">18</td>
+          <td class="num">5</td>
+          <td class="num bold">75.0</td>
+          <td class="num">158</td>
+          <td class="num c-green">52.5%</td>
+          <td>8,000盒</td>
+          <td class="num">5,760</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===== 三、包辅材采购预算 ===== -->
+<div class="section">
+  <div class="section-title"><span class="icon">📦</span> 三、包辅材采购预算 <span class="sub">基于BOM实际用量 · 含15%安全库存</span></div>
+
+  <!-- 中东局势风险提示 -->
+  <div style="background:#fff7ed;border:1px solid #fed7aa;border-left:4px solid #f97316;border-radius:6px;padding:12px 16px;margin-bottom:14px;font-size:13px;line-height:1.8;">
+    <strong style="color:#c2410c;">⚠️ 中东局势风险提示（2026年）：</strong>
+    中东战争持续影响国际原油供应，石油价格波动传导至<strong>石油化工衍生品</strong>。
+    热缩袋（PE聚乙烯）、冰袋外膜（PE/PP）、胶带（BOPP聚丙烯）、打包带（PP）、手撕袋（PE）、塑料提手（PP）等塑料类包材，
+    原材料均来源于石油裂解（乙烯/丙烯→聚合物），油价每上涨10%，塑料原料约跟涨8-12%。
+    <br>
+    <span style="color:#92400e;">本预算已对上述6类石油衍生包材按<strong>+10%价格上浮</strong>调整，共增加约4.5万元；建议与供应商签订季度锁价协议，规避油价进一步上涨风险。</span>
+    <br>
+    <span style="color:#6b7280;font-size:12px;">纸质/铝箔类（礼盒外包、腰带标签、铝箔纸、六折页）不受直接影响，价格维持原测算值。</span>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>物料名称</th>
+          <th>物料编码</th>
+          <th class="center">类别</th>
+          <th class="num">全年需求量</th>
+          <th class="num">单价(元)</th>
+          <th class="num">小计(万元)</th>
+          <th class="num">+15%安全库存(万元)</th>
+          <th>主要用途</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="tr-group"><th colspan="8">礼盒外包装（纸质/硬纸板 — 不受油价影响）</th></tr>
+        <tr>
+          <td>1号黑色内包</td><td>94524</td>
+          <td class="center"><span class="tag tag-fu">外包</span></td>
+          <td class="num">35,000个</td><td class="num">32.88</td>
+          <td class="num c-yellow">115.1</td><td class="num">132.4</td>
+          <td>金羯羊/小羯羊系列</td>
+        </tr>
+        <tr>
+          <td>冰碴驹俐全羊外包</td><td>92007</td>
+          <td class="center"><span class="tag tag-fu">外包</span></td>
+          <td class="num">8,000个</td><td class="num">12.48</td>
+          <td class="num c-yellow">10.0</td><td class="num">11.5</td>
+          <td>冰碴驹俐系列</td>
+        </tr>
+        <tr>
+          <td>通用礼盒外包（中）</td><td>—</td>
+          <td class="center"><span class="tag tag-fu">外包</span></td>
+          <td class="num">25,000个</td><td class="num">8.50</td>
+          <td class="num c-yellow">21.3</td><td class="num">24.5</td>
+          <td>乳羔羊/草膘牛中等礼盒</td>
+        </tr>
+        <tr>
+          <td>小规格礼盒外包（新品）</td><td>—</td>
+          <td class="center"><span class="tag tag-fu">外包</span></td>
+          <td class="num">110,000个</td><td class="num">3.50</td>
+          <td class="num c-yellow">38.5</td><td class="num">44.3</td>
+          <td>380g/400g小规格礼盒</td>
+        </tr>
+        <tr class="tr-group"><th colspan="8">内包装&保鲜材料（🛢 标注为石油衍生品，已按+10%上浮）</th></tr>
+        <tr style="background:#fff7ed;">
+          <td>热缩袋0号 <span style="color:#f97316;font-size:11px;">🛢 PE聚乙烯</span></td><td>92035</td>
+          <td class="center"><span class="tag tag-fu">内包</span></td>
+          <td class="num">850,000个</td><td class="num" style="color:#f97316;">0.211<small style="color:#9ca3af">(+10%)</small></td>
+          <td class="num c-yellow">17.9</td><td class="num">20.6</td>
+          <td>各礼盒分装用</td>
+        </tr>
+        <tr>
+          <td>1号铝箔纸</td><td>92060</td>
+          <td class="center"><span class="tag tag-fu">内包</span></td>
+          <td class="num">80,000张</td><td class="num">1.99</td>
+          <td class="num c-yellow">15.9</td><td class="num">18.3</td>
+          <td>高端礼盒保鲜</td>
+        </tr>
+        <tr>
+          <td>4号铝箔纸</td><td>92061</td>
+          <td class="center"><span class="tag tag-fu">内包</span></td>
+          <td class="num">120,000张</td><td class="num">1.05</td>
+          <td class="num c-yellow">12.6</td><td class="num">14.5</td>
+          <td>乳羔羊/草膘牛礼盒</td>
+        </tr>
+        <tr style="background:#fff7ed;">
+          <td>12格冰袋 <span style="color:#f97316;font-size:11px;">🛢 PE/PP外膜</span></td><td>94988</td>
+          <td class="center"><span class="tag tag-fu">保鲜</span></td>
+          <td class="num">160,000个</td><td class="num" style="color:#f97316;">0.495<small style="color:#9ca3af">(+10%)</small></td>
+          <td class="num c-yellow">7.9</td><td class="num">9.1</td>
+          <td>全系礼盒保鲜（2个/盒）</td>
+        </tr>
+        <tr class="tr-group"><th colspan="8">标签&印刷（纸质 — 不受油价直接影响）</th></tr>
+        <tr>
+          <td>腰带系列（乳羔羊款）</td><td>93038/93043等</td>
+          <td class="center"><span class="tag tag-fu">标签</span></td>
+          <td class="num">300,000贴</td><td class="num">0.077</td>
+          <td class="num c-yellow">2.3</td><td class="num">2.7</td>
+          <td>乳羔羊各部位腰带</td>
+        </tr>
+        <tr>
+          <td>生产日期标签</td><td>94049</td>
+          <td class="center"><span class="tag tag-fu">标签</span></td>
+          <td class="num">200,000贴</td><td class="num">0.017</td>
+          <td class="num c-yellow">0.3</td><td class="num">0.4</td>
+          <td>全系产品</td>
+        </tr>
+        <tr>
+          <td>动物检疫合格标(大)</td><td>64584</td>
+          <td class="center"><span class="tag tag-fu">检疫</span></td>
+          <td class="num">180,000贴</td><td class="num">0.06</td>
+          <td class="num c-yellow">1.1</td><td class="num">1.2</td>
+          <td>全系礼盒必须</td>
+        </tr>
+        <tr>
+          <td>通用六折页</td><td>90088</td>
+          <td class="center"><span class="tag tag-fu">印刷</span></td>
+          <td class="num">85,000件</td><td class="num">0.75</td>
+          <td class="num c-yellow">6.4</td><td class="num">7.4</td>
+          <td>全系礼盒</td>
+        </tr>
+        <tr class="tr-group"><th colspan="8">辅助包材（🛢 胶带/打包带/手撕袋/塑料提手均为石油衍生品，已按+10%上浮）</th></tr>
+        <tr style="background:#fff7ed;">
+          <td>XBY胶带 <span style="color:#f97316;font-size:11px;">🛢 BOPP聚丙烯</span></td><td>90015</td>
+          <td class="center"><span class="tag tag-fu">辅材</span></td>
+          <td class="num">3,000卷</td><td class="num" style="color:#f97316;">7.48<small style="color:#9ca3af">(+10%)</small></td>
+          <td class="num c-yellow">2.2</td><td class="num">2.5</td>
+          <td>封箱用</td>
+        </tr>
+        <tr style="background:#fff7ed;">
+          <td>打包带 <span style="color:#f97316;font-size:11px;">🛢 PP聚丙烯</span></td><td>90013</td>
+          <td class="center"><span class="tag tag-fu">辅材</span></td>
+          <td class="num">1,500卷</td><td class="num" style="color:#f97316;">132.0<small style="color:#9ca3af">(+10%)</small></td>
+          <td class="num c-yellow">19.8</td><td class="num">22.8</td>
+          <td>整托打包</td>
+        </tr>
+        <tr style="background:#fff7ed;">
+          <td>手撕袋 <span style="color:#f97316;font-size:11px;">🛢 PE聚乙烯</span></td><td>21121</td>
+          <td class="center"><span class="tag tag-fu">辅材</span></td>
+          <td class="num">50,000个</td><td class="num" style="color:#f97316;">0.048<small style="color:#9ca3af">(+10%)</small></td>
+          <td class="num c-yellow">0.24</td><td class="num">0.28</td>
+          <td>小礼盒辅助</td>
+        </tr>
+        <tr style="background:#fff7ed;">
+          <td>塑料提手 <span style="color:#f97316;font-size:11px;">🛢 PP聚丙烯</span></td><td>90019</td>
+          <td class="center"><span class="tag tag-fu">辅材</span></td>
+          <td class="num">60,000套</td><td class="num" style="color:#f97316;">0.385<small style="color:#9ca3af">(+10%)</small></td>
+          <td class="num c-yellow">2.31</td><td class="num">2.66</td>
+          <td>礼盒提手</td>
+        </tr>
+        <!-- 合计 -->
+        <tr style="background:#fffbeb;border-top:2px solid #fde68a;">
+          <td class="bold" colspan="5">包辅材合计（含中东油价上浮+10%影响，较原预算增加约4.5万）</td>
+          <td class="num bold c-yellow">683.8</td>
+          <td class="num bold c-orange">786.4</td>
+          <td>含15%安全库存缓冲 | 礼盒9,915万×7%+生鲜2,860万×3%，油价影响+4.5万</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===== 四、调料采购预算 ===== -->
+<div class="section">
+  <div class="section-title"><span class="icon">🧂</span> 四、调料配料采购预算 <span class="sub">基于BOM用量测算</span></div>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>调料名称</th>
+          <th>物料编码</th>
+          <th class="num">BOM单用量(kg/盒)</th>
+          <th class="num">全年礼盒产量(盒)</th>
+          <th class="num">全年需求(kg)</th>
+          <th class="num">单价(元/kg)</th>
+          <th class="num">小计(万元)</th>
+          <th>采购周期</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="bold">矿盐散装</td><td>91018</td>
+          <td class="num">0.055</td><td class="num">80,000</td>
+          <td class="num">4,400</td><td class="num">2.0</td>
+          <td class="num c-purple">0.88</td><td>按季采购</td>
+        </tr>
+        <tr>
+          <td class="bold">孜然颗粒散装</td><td>91017</td>
+          <td class="num">0.028</td><td class="num">80,000</td>
+          <td class="num">2,240</td><td class="num">19.5</td>
+          <td class="num c-purple">4.37</td><td>按季采购</td>
+        </tr>
+        <tr>
+          <td class="bold">辣子面散装</td><td>91016</td>
+          <td class="num">0.028</td><td class="num">80,000</td>
+          <td class="num">2,240</td><td class="num">19.0</td>
+          <td class="num c-purple">4.26</td><td>按季采购</td>
+        </tr>
+        <tr>
+          <td class="bold">红枣散装</td><td>91019</td>
+          <td class="num">0.020</td><td class="num">80,000</td>
+          <td class="num">1,600</td><td class="num">14.8</td>
+          <td class="num c-purple">2.37</td><td>按年采购</td>
+        </tr>
+        <tr>
+          <td class="bold">枸杞散装</td><td>91020</td>
+          <td class="num">0.023</td><td class="num">80,000</td>
+          <td class="num">1,840</td><td class="num">57.3</td>
+          <td class="num c-purple">10.54</td><td>按季采购</td>
+        </tr>
+        <tr>
+          <td class="bold">姜粉</td><td>98018</td>
+          <td class="num">0.002</td><td class="num">80,000</td>
+          <td class="num">160</td><td class="num">23.5</td>
+          <td class="num c-purple">0.38</td><td>按季采购</td>
+        </tr>
+        <tr>
+          <td class="bold">矿盐袋</td><td>92055</td>
+          <td class="num">—</td><td class="num">80,000</td>
+          <td class="num">160,000个</td><td class="num">0.159</td>
+          <td class="num c-purple">2.54</td><td>按季采购</td>
+        </tr>
+        <tr>
+          <td class="bold">孜然袋</td><td>92053</td>
+          <td class="num">—</td><td class="num">80,000</td>
+          <td class="num">80,000个</td><td class="num">0.406</td>
+          <td class="num c-purple">3.25</td><td>按季采购</td>
+        </tr>
+        <tr>
+          <td class="bold">辣子面袋</td><td>92054</td>
+          <td class="num">—</td><td class="num">80,000</td>
+          <td class="num">80,000个</td><td class="num">0.896</td>
+          <td class="num c-purple">7.17</td><td>按季采购</td>
+        </tr>
+        <tr style="background:#fdf4ff;border-top:2px solid #e9d5ff;">
+          <td class="bold" colspan="6">调料合计（基于1.44亿经营预算礼盒产量重测，含10%备用）</td>
+          <td class="num bold c-purple">247.1</td>
+          <td>全年4批次采购 | 熟食825万×30%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===== 五、安全库存管理 ===== -->
+<div class="section">
+  <div class="section-title"><span class="icon">🛡️</span> 五、安全库存管理策略 <span class="sub">基于节假日时间表 · 防断货风险</span></div>
+
+  <div class="notice">
+    <strong>安全库存原则：</strong>
+    旺季节前15天完成备货，安全库存 = 日均销量 × 安全系数（旺季2.0，平季1.5，淡季1.2）；
+    羔羊胴体最长保存周期：鲜品7天、冷冻180天；牛肉：鲜品5天、冷冻365天；
+    <strong>冷库容量约束：</strong>每次最大入库量不超过25吨，需分批采购。
+  </div>
+
+  <div class="month-timeline">
+    <!-- 4月 -->
+    <div class="month-card">
+      <div class="mc-title">4月 清明节</div>
+      <div class="mc-holiday">清明 4月5日</div>
+      <div class="mc-row"><span>羊肉库存目标</span><span class="mc-yang mv">10,500kg</span></div>
+      <div class="mc-row"><span>牛肉库存目标</span><span class="mc-niu mv">2,300kg</span></div>
+      <div class="mc-row"><span>备货截止日</span><span class="mv">3月25日</span></div>
+      <div class="mc-row"><span>安全系数</span><span class="mv">1.5x</span></div>
+    </div>
+    <!-- 5月 -->
+    <div class="month-card super-peak">
+      <div class="mc-title">5月 ⚠ 古尔邦+五一</div>
+      <div class="mc-holiday">五一 5月1日 · 古尔邦 5月底</div>
+      <div class="mc-row"><span>羊肉库存目标</span><span class="mc-yang mv">30,000kg</span></div>
+      <div class="mc-row"><span>牛肉库存目标</span><span class="mc-niu mv">6,200kg</span></div>
+      <div class="mc-row"><span>备货截止日</span><span class="mv">4月15日</span></div>
+      <div class="mc-row"><span>安全系数</span><span class="mv" style="color:var(--red)">2.0x</span></div>
+    </div>
+    <!-- 9月 -->
+    <div class="month-card peak">
+      <div class="mc-title">9月 中秋节</div>
+      <div class="mc-holiday">中秋 9月中旬</div>
+      <div class="mc-row"><span>羊肉库存目标</span><span class="mc-yang mv">19,000kg</span></div>
+      <div class="mc-row"><span>牛肉库存目标</span><span class="mc-niu mv">4,000kg</span></div>
+      <div class="mc-row"><span>备货截止日</span><span class="mv">8月25日</span></div>
+      <div class="mc-row"><span>安全系数</span><span class="mv" style="color:var(--orange)">1.8x</span></div>
+    </div>
+    <!-- 10月 -->
+    <div class="month-card peak">
+      <div class="mc-title">10月 国庆节</div>
+      <div class="mc-holiday">国庆 10月1日</div>
+      <div class="mc-row"><span>羊肉库存目标</span><span class="mc-yang mv">15,000kg</span></div>
+      <div class="mc-row"><span>牛肉库存目标</span><span class="mc-niu mv">4,500kg</span></div>
+      <div class="mc-row"><span>备货截止日</span><span class="mv">9月18日</span></div>
+      <div class="mc-row"><span>安全系数</span><span class="mv" style="color:var(--orange)">1.8x</span></div>
+    </div>
+    <!-- 1月 -->
+    <div class="month-card super-peak">
+      <div class="mc-title">1月 ⚠ 元旦+年货节</div>
+      <div class="mc-holiday">元旦 1月1日 · 年货节</div>
+      <div class="mc-row"><span>羊肉库存目标</span><span class="mc-yang mv">26,000kg</span></div>
+      <div class="mc-row"><span>牛肉库存目标</span><span class="mc-niu mv">6,000kg</span></div>
+      <div class="mc-row"><span>备货截止日</span><span class="mv">12月18日</span></div>
+      <div class="mc-row"><span>安全系数</span><span class="mv" style="color:var(--red)">2.0x</span></div>
+    </div>
+    <!-- 2月 -->
+    <div class="month-card super-peak">
+      <div class="mc-title">2月 ⚠ 春节最大旺季</div>
+      <div class="mc-holiday">除夕+春节 2月中下旬</div>
+      <div class="mc-row"><span>羊肉库存目标</span><span class="mc-yang mv">32,000kg</span></div>
+      <div class="mc-row"><span>牛肉库存目标</span><span class="mc-niu mv">8,000kg</span></div>
+      <div class="mc-row"><span>备货截止日</span><span class="mv">1月15日</span></div>
+      <div class="mc-row"><span>安全系数</span><span class="mv" style="color:var(--red)">2.2x</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 六、当前库存状态 ===== -->
+<div class="section">
+  <div class="section-title"><span class="icon">🏪</span> 六、截止2026年2月现有库存（可抵扣采购） <span class="sub">来源：1.1低库存 + 1.2门店外仓</span></div>
+  <div class="two-col">
+    <div>
+      <div style="font-size:12px;color:var(--sub);margin-bottom:8px;padding:0 4px;">礼盒现有库存（外仓+门店合计）</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>礼盒名称</th><th class="num">库存数量(盒)</th><th class="num">库存价值(元)</th><th>状态</th></tr></thead>
+          <tbody>
+            <tr><td>小羯羊全羊</td><td class="num">50</td><td class="num">41,178</td><td><span class="tag tag-yang">正常</span></td></tr>
+            <tr><td>乳羔羊全羊</td><td class="num">26</td><td class="num">12,871</td><td><span class="tag tag-yang">正常</span></td></tr>
+            <tr><td>乳羔羊全羊(南疆)</td><td class="num">50</td><td class="num">24,664</td><td><span class="tag tag-yang">正常</span></td></tr>
+            <tr><td>草膘牛精品</td><td class="num">34</td><td class="num">9,086</td><td><span class="tag tag-niu">正常</span></td></tr>
+            <tr><td>草膘牛精选</td><td class="num">23</td><td class="num">9,545</td><td><span class="tag tag-niu">正常</span></td></tr>
+            <tr><td>羔羊羊寸排礼盒</td><td class="num">5</td><td class="num">218</td><td><span class="tag tag-warn">偏低</span></td></tr>
+            <tr><td>羔羊前腿排礼盒</td><td class="num">9</td><td class="num">384</td><td><span class="tag tag-warn">偏低</span></td></tr>
+            <tr><td>羔羊后腿排礼盒</td><td class="num">14</td><td class="num">609</td><td><span class="tag tag-warn">偏低</span></td></tr>
+            <tr><td class="bold">礼盒合计</td><td class="num bold">211盒</td><td class="num bold">98,555</td><td><span class="tag tag-safe">在库</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:12px;color:var(--sub);margin-bottom:8px;padding:0 4px;">原料&包辅材现有库存（可直接使用）</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>物料名称</th><th class="num">数量</th><th class="num">价值(元)</th><th>状态</th></tr></thead>
+          <tbody>
+            <tr><td>隔膜肉（成品库）</td><td class="num">1,990.6kg</td><td class="num">19,906</td><td><span class="tag tag-warn">待处理</span></td></tr>
+            <tr><td>牛排保温袋</td><td class="num">1,661个</td><td class="num">4,808</td><td><span class="tag tag-fu">可用</span></td></tr>
+            <tr><td>中档保温袋</td><td class="num">3,455个</td><td class="num">16,509</td><td><span class="tag tag-fu">可用</span></td></tr>
+            <tr><td>羊肉纸箱小号</td><td class="num">2,690个</td><td class="num">8,441</td><td><span class="tag tag-fu">可用</span></td></tr>
+            <tr><td>羊肉纸箱大号</td><td class="num">1,700个</td><td class="num">6,659</td><td><span class="tag tag-fu">可用</span></td></tr>
+            <tr><td>羔羊-脊骨</td><td class="num">18,290kg</td><td class="num">54,870</td><td><span class="tag tag-yang">副产品</span></td></tr>
+            <tr><td>羔羊-腿骨</td><td class="num">1,594.5kg</td><td class="num">4,784</td><td><span class="tag tag-yang">副产品</span></td></tr>
+            <tr><td class="bold">库存合计估值</td><td class="num bold">—</td><td class="num bold">115,977</td><td><span class="tag tag-safe">可抵扣</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 七、采购年度汇总 ===== -->
+<div class="section">
+  <div class="section-title"><span class="icon">📊</span> 七、采购预算年度汇总 <span class="sub">2026年4月 — 2027年2月</span></div>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>月份</th>
+          <th class="num">羔羊胴体(万元)</th>
+          <th class="num">牛肉原料(万元)</th>
+          <th class="num">包辅材(万元)</th>
+          <th class="num">调料(万元)</th>
+          <th class="num">当月合计(万元)</th>
+          <th class="num">累计(万元)</th>
+          <th>备注</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>2026年3月末</td><td class="num">35.6</td><td class="num">7.5</td><td class="num">5.8</td><td class="num">0.7</td><td class="num bold">49.6</td><td class="num">49.6</td><td>5天</td></tr>
+        <tr><td>2026年4月</td><td class="num">116.2</td><td class="num">21.7</td><td class="num">40.5</td><td class="num">4.3</td><td class="num bold c-green">182.7</td><td class="num">232.3</td><td>清明备货</td></tr>
+        <tr style="background:rgba(248,81,73,0.05)">
+          <td class="bold">2026年5月 ⚠</td><td class="num c-green bold">330.7</td><td class="num c-blue bold">58.4</td><td class="num">89.7</td><td class="num">11.6</td><td class="num bold" style="color:#ef4444">490.4</td><td class="num">722.7</td><td>古尔邦+五一 最大</td></tr>
+        <tr><td>2026年6月</td><td class="num">78.0</td><td class="num">11.3</td><td class="num">26.0</td><td class="num">3.6</td><td class="num bold">118.9</td><td class="num">841.6</td><td>淡季</td></tr>
+        <tr><td>2026年7月</td><td class="num">72.5</td><td class="num">11.3</td><td class="num">23.1</td><td class="num">3.6</td><td class="num bold">110.5</td><td class="num">952.1</td><td>淡季</td></tr>
+        <tr><td>2026年8月</td><td class="num">143.6</td><td class="num">28.4</td><td class="num">46.3</td><td class="num">5.8</td><td class="num bold c-yellow">224.1</td><td class="num">1,176.2</td><td>中秋备货</td></tr>
+        <tr style="background:rgba(227,179,65,0.05)">
+          <td class="bold">2026年9月</td><td class="num c-green bold">209.5</td><td class="num c-blue bold">37.8</td><td class="num">60.8</td><td class="num">7.2</td><td class="num bold" style="color:#f59e0b">315.3</td><td class="num">1,491.5</td><td>中秋节</td></tr>
+        <tr><td>2026年10月</td><td class="num">133.8</td><td class="num">33.0</td><td class="num">50.6</td><td class="num">6.5</td><td class="num bold">223.9</td><td class="num">1,715.4</td><td>国庆节</td></tr>
+        <tr><td>2026年11月</td><td class="num">122.6</td><td class="num">28.4</td><td class="num">43.4</td><td class="num">5.8</td><td class="num bold">200.2</td><td class="num">1,915.6</td><td>双十一</td></tr>
+        <tr><td>2026年12月</td><td class="num">144.9</td><td class="num">37.8</td><td class="num">52.1</td><td class="num">7.2</td><td class="num bold c-yellow">242.0</td><td class="num">2,157.6</td><td>年货季启动</td></tr>
+        <tr style="background:rgba(248,81,73,0.05)">
+          <td class="bold">2027年1月 ⚠</td><td class="num c-green bold">287.0</td><td class="num c-blue bold">56.6</td><td class="num">83.9</td><td class="num">10.1</td><td class="num bold" style="color:#f97316">437.6</td><td class="num">2,595.2</td><td>元旦+年货节</td></tr>
+        <tr style="background:rgba(248,81,73,0.08)">
+          <td class="bold">2027年2月 ⚠</td><td class="num c-green bold">353.1</td><td class="num c-blue bold">75.5</td><td class="num">98.4</td><td class="num">12.3</td><td class="num bold" style="color:#ef4444;font-size:14px">539.3</td><td class="num">3,134.5</td><td>春节 全年最大</td></tr>
+
+        <!-- 新品额外采购 -->
+        <tr class="tr-group"><th colspan="8">新品小规格礼盒额外原料（全年分摊）</th></tr>
+        <tr style="background:rgba(16,185,129,0.05)">
+          <td>新品羊肉原料补充</td><td class="num c-green">441.8</td><td class="num">—</td><td class="num">50.7</td><td class="num">7.2</td><td class="num bold c-green">499.7</td><td class="num">3,634.2</td><td>新品小规格礼盒羊肉系列</td></tr>
+        <tr style="background:rgba(59,130,246,0.05)">
+          <td>新品牛肉原料补充</td><td class="num">—</td><td class="num c-blue">101.9</td><td class="num">40.6</td><td class="num">5.8</td><td class="num bold c-blue">148.3</td><td class="num">3,782.5</td><td>新品小规格礼盒牛肉系列</td></tr>
+
+        <!-- 生鲜零售原料 -->
+        <tr class="tr-group"><th colspan="8">生鲜零售原料（冷鲜羊肉1,880万 + 冷鲜牛肉980万）</th></tr>
+        <tr style="background:rgba(16,185,129,0.05)">
+          <td>冷鲜羊肉零售原料</td><td class="num c-green">1,278.4</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num bold c-green">1,278.4</td><td class="num">5,060.9</td><td>1,880万×68%成本率</td></tr>
+        <tr style="background:rgba(59,130,246,0.05)">
+          <td>冷鲜牛肉零售原料</td><td class="num">—</td><td class="num c-blue">607.6</td><td class="num">—</td><td class="num">—</td><td class="num bold c-blue">607.6</td><td class="num">5,668.5</td><td>980万×62%成本率</td></tr>
+
+        <!-- 总计 -->
+        <tr style="background:#eff6ff;border-top:2px solid #bfdbfe;">
+          <td class="bold">牛羊肉原料小计</td>
+          <td class="num bold c-green">3,349.7</td>
+          <td class="num bold c-blue">478.2</td>
+          <td class="num bold c-yellow">—</td>
+          <td class="num bold">—</td>
+          <td class="num bold" style="color:#1d4ed8;font-size:14px">3,827.9<small>万</small></td>
+          <td class="num">—</td>
+          <td>礼盒+新品肉类原料（不含生鲜零售）</td>
+        </tr>
+        <tr style="background:#f0fdf4;border-top:1px solid #a7f3d0;">
+          <td class="bold">+鸡肉原料</td>
+          <td class="num bold">—</td>
+          <td class="num bold" style="color:#10b981">250.3</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num bold" style="color:#10b981">250.3<small>万</small></td>
+          <td class="num">—</td>
+          <td>鸡肉礼盒715万×35%</td>
+        </tr>
+        <tr style="background:#fff0f6;border-top:1px solid #fecdd3;">
+          <td class="bold">+生鲜零售原料</td>
+          <td class="num bold c-green">1,278.4</td>
+          <td class="num bold c-blue">607.6</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num bold" style="color:#db2777">1,886.0<small>万</small></td>
+          <td class="num">—</td>
+          <td>冷鲜羊1,880万×68% + 冷鲜牛980万×62%</td>
+        </tr>
+        <tr style="background:#fefce8;border-top:1px solid #fde68a;">
+          <td class="bold">+包装辅材 <span style="color:#f97316;font-size:11px;">🛢 含中东油价上浮</span></td>
+          <td class="num">—</td><td class="num">—</td>
+          <td class="num bold" style="color:#f59e0b">786.4</td>
+          <td class="num">—</td>
+          <td class="num bold" style="color:#f59e0b">786.4<small>万</small></td>
+          <td class="num">—</td>
+          <td>礼盒9,915万×7% + 生鲜2,860万×3%，塑料类+10%（中东局势）</td>
+        </tr>
+        <tr style="background:#fdf4ff;border-top:1px solid #e9d5ff;">
+          <td class="bold">+调料配料</td>
+          <td class="num">—</td><td class="num">—</td><td class="num">—</td>
+          <td class="num bold" style="color:#8b5cf6">247.1</td>
+          <td class="num bold" style="color:#8b5cf6">247.1<small>万</small></td>
+          <td class="num">—</td>
+          <td>熟食825万×30%</td>
+        </tr>
+        <tr style="background:#1a1a2e;border-top:2px solid #3b82f6;">
+          <td class="bold" style="font-size:14px;color:#fff">采购总预算</td>
+          <td class="num bold" style="color:#86efac;font-size:14px">—</td>
+          <td class="num bold" style="color:#93c5fd;font-size:14px">—</td>
+          <td class="num bold" style="color:#fde68a;font-size:14px">—</td>
+          <td class="num bold" style="color:#d8b4fe;font-size:14px">—</td>
+          <td class="num bold" style="color:#60a5fa;font-size:18px;font-weight:800">6,997.7万元</td>
+          <td class="num" style="color:#9ca3af">占营业额48.6%</td>
+          <td style="color:#9ca3af">基于1.44亿经营预算 | 含中东局势油价上浮影响（+6.2万）</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<div class="footer">
+  数据来源：13、原材料采购价格表.xlsx（最新价格：羔羊胴体77元/kg · 南疆羔羊74元/kg · 小牛各部位65.2元/kg）· 礼盒BOM标配表-8.7.xlsx · 25年度礼盒成品率.xlsx · 截止26年2月库存数据 · 7、时间表.xls节假日 · 生成日期：2026年3月27日
+</div>
+
+</body>
+</html>

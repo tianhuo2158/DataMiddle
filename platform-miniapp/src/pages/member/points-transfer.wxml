@@ -1,0 +1,90 @@
+<!-- pages/member/points-transfer.wxml -->
+<view class="container">
+
+  <!-- 积分余额 -->
+  <view class="balance-card">
+    <text class="bal-label">可用积分</text>
+    <text class="bal-num">{{myPoints}}</text>
+    <text class="bal-tip">积分可用于报名活动、兑换礼品等</text>
+  </view>
+
+  <!-- 标签栏 -->
+  <view class="tabs-bar">
+    <view class="tab-item {{activeTab === idx ? 'active' : ''}}"
+          wx:for="{{tabs}}" wx:key="value" wx:for-index="idx"
+          bindtap="switchTab" data-idx="{{idx}}">
+      {{item.label}}
+    </view>
+  </view>
+
+  <!-- 转积分表单 -->
+  <view wx:if="{{activeTab === 0}}">
+    <view class="form-card">
+
+      <view class="form-section">
+        <text class="form-section-title">收款方手机号</text>
+        <view class="input-wrap">
+          <input class="form-input" type="number" maxlength="11"
+                 placeholder="请输入对方手机号"
+                 value="{{targetPhone}}"
+                 bindinput="onPhoneInput"/>
+        </view>
+      </view>
+
+      <view class="form-section">
+        <text class="form-section-title">转让积分数量</text>
+        <view class="input-wrap amount-wrap">
+          <input class="form-input amount-input" type="number"
+                 placeholder="请输入积分数量（最少10积分）"
+                 value="{{transferAmount}}"
+                 bindinput="onAmountInput"/>
+          <text class="input-unit">积分</text>
+        </view>
+        <!-- 快速选择 -->
+        <view class="quick-row">
+          <view class="quick-btn" bindtap="setQuickAmount" data-amount="50">50</view>
+          <view class="quick-btn" bindtap="setQuickAmount" data-amount="100">100</view>
+          <view class="quick-btn" bindtap="setQuickAmount" data-amount="200">200</view>
+          <view class="quick-btn" bindtap="setQuickAmount" data-amount="500">500</view>
+        </view>
+      </view>
+
+      <!-- 转让说明 -->
+      <view class="notice-box">
+        <text class="notice-item">· 每次最少转让 10 积分</text>
+        <text class="notice-item">· 积分转让后不可撤回</text>
+        <text class="notice-item">· 仅支持向已注册会员转让</text>
+        <text class="notice-item">· 每日转让上限 1000 积分</text>
+      </view>
+
+    </view>
+
+    <!-- 提交按钮 -->
+    <view class="submit-bar">
+      <view class="submit-btn {{submitting ? 'disabled' : ''}}" bindtap="submitTransfer">
+        {{submitting ? '转让中...' : '确认转让'}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 转让记录 -->
+  <view wx:if="{{activeTab === 1}}">
+    <view wx:if="{{loadingRecords}}" class="loading-tip">加载中...</view>
+    <view wx:elif="{{transferRecords.length === 0}}" class="empty-tip">
+      <text class="empty-icon">📋</text>
+      <text class="empty-text">暂无转让记录</text>
+    </view>
+    <view wx:else>
+      <view class="record-card" wx:for="{{transferRecords}}" wx:key="id">
+        <view class="record-left">
+          <text class="record-phone">转让给 {{item.targetPhone}}</text>
+          <text class="record-time">{{item.createTime}}</text>
+        </view>
+        <text class="record-amount">-{{item.amount}} 积分</text>
+      </view>
+    </view>
+  </view>
+
+  <view style="height:40rpx;"></view>
+
+</view>

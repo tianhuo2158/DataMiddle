@@ -1,0 +1,263 @@
+/* pages/activity/index.wxss */
+page { background: #f5f5f5; }
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 顶部工具栏 */
+.top-bar {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-bottom: 1rpx solid #f0f0f0;
+  flex-shrink: 0;
+}
+
+/* 标签栏 */
+.tabs-scroll {
+  flex: 1;
+  background: #fff;
+  white-space: nowrap;
+}
+.tabs-inner {
+  display: inline-flex;
+  padding: 0 16rpx;
+}
+
+/* 我的报名入口 */
+.my-signup-btn {
+  flex-shrink: 0;
+  padding: 0 24rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  font-size: 26rpx;
+  color: #52b26b;
+  border-left: 1rpx solid #F0F0F0;
+  white-space: nowrap;
+}
+
+.tab-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  padding: 0 28rpx;
+  font-size: 28rpx;
+  color: #666;
+  position: relative;
+  white-space: nowrap;
+}
+.tab-item.active {
+  color: #e84026;
+  font-weight: 600;
+}
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40rpx;
+  height: 4rpx;
+  background: #e84026;
+  border-radius: 2rpx;
+}
+
+/* 列表滚动区 */
+.list-scroll {
+  flex: 1;
+  height: calc(100vh - 88rpx);
+}
+
+/* 活动卡片 */
+.activity-card {
+  background: #fff;
+  border-radius: 16rpx;
+  margin: 20rpx 24rpx 0;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.06);
+}
+.card-img-wrap {
+  position: relative;
+  width: 100%;
+  height: 240rpx;
+}
+.card-img {
+  width: 100%;
+  height: 100%;
+}
+.badge {
+  position: absolute;
+  top: 16rpx;
+  left: 16rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+.badge-hot { background: #e84026; color: #fff; }
+.badge-coming { background: #faad14; color: #fff; }
+
+.card-body {
+  padding: 24rpx;
+}
+.card-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 12rpx;
+}
+.card-desc {
+  display: block;
+  font-size: 26rpx;
+  color: #888;
+  margin-bottom: 20rpx;
+  line-height: 1.5;
+}
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.card-time {
+  font-size: 24rpx;
+  color: #bbb;
+}
+.go-btn {
+  padding: 10rpx 28rpx;
+  background: linear-gradient(135deg, #ff6b35 0%, #e84026 100%);
+  color: #fff;
+  border-radius: 32rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+.go-btn.coming {
+  background: #f5f5f5;
+  color: #bbb;
+}
+.go-btn.signup-btn {
+  background: linear-gradient(135deg, #52b26b 0%, #3a9958 100%);
+}
+
+/* 报名费用行 */
+.badge-signup {
+  position: absolute; top: 16rpx; right: 16rpx;
+  background: #52b26b; color: #fff;
+  padding: 4rpx 14rpx; border-radius: 6rpx; font-size: 20rpx;
+}
+.signup-fee-row { display: flex; align-items: center; margin-bottom: 16rpx; }
+.fee-label { font-size: 24rpx; color: #52b26b; font-weight: 600; }
+.fee-sep { font-size: 22rpx; color: #bbb; margin: 0 6rpx; }
+
+/* 报名弹窗 */
+.modal-mask { position: fixed; top:0; left:0; right:0; bottom:0; background: rgba(0,0,0,0.5); z-index: 200; }
+.signup-modal {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 201;
+  background: #fff; border-radius: 24rpx 24rpx 0 0;
+  padding: 0 0 env(safe-area-inset-bottom);
+}
+.sm-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 32rpx 32rpx 20rpx; border-bottom: 1rpx solid #f0f0f0;
+}
+.sm-title { font-size: 32rpx; font-weight: 700; color: #222; }
+.sm-close { font-size: 32rpx; color: #999; padding: 8rpx; }
+.sm-body { padding: 24rpx 32rpx 40rpx; }
+.sm-act-name { display: block; font-size: 30rpx; font-weight: 600; color: #222; margin-bottom: 10rpx; }
+.sm-act-desc { display: block; font-size: 26rpx; color: #888; margin-bottom: 24rpx; line-height: 1.5; }
+.sm-points-bar {
+  display: flex; justify-content: space-between; align-items: center;
+  background: #f8f8f8; border-radius: 12rpx; padding: 20rpx 24rpx; margin-bottom: 24rpx;
+}
+.sm-pts-label { font-size: 26rpx; color: #666; }
+.sm-pts-val { font-size: 28rpx; font-weight: 700; color: #52b26b; }
+.sm-option {
+  display: flex; justify-content: space-between; align-items: center;
+  border: 1rpx solid #e8e8e8; border-radius: 16rpx; padding: 24rpx 24rpx;
+  margin-bottom: 20rpx;
+}
+.sm-option-disabled { border-color: #f0f0f0; background: #fafafa; }
+.sm-option-info { flex: 1; }
+.sm-option-title { display: block; font-size: 28rpx; font-weight: 600; color: #333; margin-bottom: 6rpx; }
+.sm-option-cost { display: block; font-size: 26rpx; color: #52b26b; }
+.sm-option-lack { display: block; font-size: 24rpx; color: #e84026; margin-top: 6rpx; }
+.sm-option-btn {
+  background: #222; color: #fff; padding: 16rpx 32rpx;
+  border-radius: 32rpx; font-size: 26rpx; font-weight: 600; flex-shrink: 0;
+}
+/* 报名成功弹窗 */
+.signup-success-modal {
+  position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  z-index: 202; background: #fff; border-radius: 24rpx;
+  width: 620rpx; padding: 48rpx 40rpx 40rpx;
+  display: flex; flex-direction: column; align-items: center;
+}
+.ss-icon-wrap { margin-bottom: 20rpx; }
+.ss-icon {
+  width: 100rpx; height: 100rpx; border-radius: 50%;
+  background: #52b26b; color: #fff; font-size: 56rpx;
+  display: flex; align-items: center; justify-content: center;
+}
+.ss-title { font-size: 36rpx; font-weight: 700; color: #222; margin-bottom: 10rpx; }
+.ss-act-name { font-size: 26rpx; color: #666; text-align: center; margin-bottom: 28rpx; line-height: 1.5; }
+.ss-detail-card {
+  width: 100%; background: #f8f9fb; border-radius: 16rpx;
+  padding: 20rpx 24rpx; margin-bottom: 20rpx;
+}
+.ss-detail-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10rpx 0; border-bottom: 1rpx solid #eee;
+}
+.ss-detail-row:last-child { border-bottom: none; }
+.ss-detail-label { font-size: 26rpx; color: #888; }
+.ss-detail-val { font-size: 26rpx; color: #333; }
+.points-cost { color: #E65100; font-weight: 700; }
+.fee-cost { color: #E65100; font-weight: 700; }
+.ss-info-box { width: 100%; margin-bottom: 28rpx; }
+.ss-info-row { display: flex; align-items: flex-start; padding: 8rpx 0; }
+.ss-info-label { font-size: 25rpx; color: #999; width: 130rpx; flex-shrink: 0; }
+.ss-info-val { font-size: 25rpx; color: #333; flex: 1; }
+.ss-notice {
+  font-size: 24rpx; color: #52b26b; margin-top: 16rpx;
+  background: #f0faf3; border-radius: 10rpx; padding: 14rpx 20rpx;
+}
+.ss-btns { display: flex; gap: 20rpx; width: 100%; }
+.ss-btn-secondary {
+  flex: 1; border: 1rpx solid #ddd; color: #666; background: #fff;
+  border-radius: 50rpx; text-align: center; padding: 22rpx 0; font-size: 27rpx;
+}
+.ss-btn-primary {
+  flex: 1; background: #222; color: #fff;
+  border-radius: 50rpx; text-align: center; padding: 22rpx 0; font-size: 27rpx; font-weight: 600;
+}
+/* 骨架屏 */
+.sk-list { padding: 20rpx 24rpx 0; }
+.sk-card {
+  background: #fff;
+  border-radius: 16rpx;
+  height: 360rpx;
+  margin-bottom: 20rpx;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.5} }
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 160rpx;
+}
+.empty-icon { font-size: 80rpx; margin-bottom: 24rpx; }
+.empty-text { font-size: 28rpx; color: #bbb; }
+
+.no-more {
+  text-align: center;
+  padding: 32rpx 0 48rpx;
+  font-size: 24rpx;
+  color: #ccc;
+}

@@ -1,0 +1,803 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>经营预算 2026-2027 · 月度滚动预测</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'PingFang SC','Microsoft YaHei',sans-serif;background:#f0f2f5;color:#1a1a2e;}
+.header{background:linear-gradient(135deg,#0b3d5f 0%,#1a5a8a 50%,#0f3460 100%);color:#fff;padding:32px 48px;}
+.header h1{font-size:26px;font-weight:700;margin-bottom:8px;letter-spacing:1px;}
+.header p{color:#8ed3f4;font-size:13px;}
+.badge{display:inline-block;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);
+       padding:4px 12px;border-radius:20px;font-size:12px;margin:4px 4px 0 0;color:#fff;}
+.badge.green{background:rgba(16,185,129,0.25);border-color:rgba(16,185,129,0.5);}
+.badge.yellow{background:rgba(245,158,11,0.25);border-color:rgba(245,158,11,0.5);color:#fde68a;}
+.badge.red{background:rgba(239,68,68,0.25);border-color:rgba(239,68,68,0.5);color:#fca5a5;}
+.container{max-width:1440px;margin:0 auto;padding:24px 20px;}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:24px;}
+.kpi-card{background:#fff;border-radius:12px;padding:18px 20px;
+          box-shadow:0 2px 8px rgba(0,0,0,0.07);border-left:4px solid #0f3460;transition:transform .15s;}
+.kpi-card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,0.1);}
+.kpi-card .label{font-size:12px;color:#666;margin-bottom:6px;}
+.kpi-card .value{font-size:22px;font-weight:700;color:#1a1a2e;}
+.kpi-card .sub{font-size:11px;color:#999;margin-top:4px;}
+.kpi-card.blue{border-left-color:#3b82f6;}.kpi-card.blue .value{color:#3b82f6;}
+.kpi-card.green{border-left-color:#10b981;}.kpi-card.green .value{color:#10b981;}
+.kpi-card.orange{border-left-color:#f59e0b;}.kpi-card.orange .value{color:#f59e0b;}
+.kpi-card.purple{border-left-color:#8b5cf6;}.kpi-card.purple .value{color:#8b5cf6;}
+.kpi-card.red{border-left-color:#ef4444;}.kpi-card.red .value{color:#ef4444;}
+.kpi-card.teal{border-left-color:#0d9488;}.kpi-card.teal .value{color:#0d9488;}
+.section{background:#fff;border-radius:12px;padding:22px;margin-bottom:22px;
+         box-shadow:0 2px 8px rgba(0,0,0,0.07);}
+.section h2{font-size:15px;font-weight:700;color:#1a1a2e;margin-bottom:6px;
+            border-left:4px solid #0f3460;padding-left:12px;}
+.section .desc{font-size:12px;color:#888;margin-bottom:14px;padding-left:16px;}
+.chart-row{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.chart-box{position:relative;height:260px;}
+.chart-box-wide{position:relative;height:300px;}
+.table-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+th{background:#f1f5fb;font-weight:600;color:#444;padding:9px 10px;text-align:right;
+   border-bottom:2px solid #dde5f0;white-space:nowrap;}
+th:first-child{text-align:left;}
+td{padding:8px 10px;border-bottom:1px solid #f0f2f8;color:#333;text-align:right;}
+td:first-child{text-align:left;font-weight:600;color:#1a1a2e;}
+tr:hover td{background:#f6f9fe;}
+tr.subtotal td{background:#eff6ff;font-weight:700;color:#1d4ed8;border-top:2px solid #bfdbfe;}
+tr.total-row td{background:#1a1a2e;color:#fff;font-weight:700;}
+tr.q-header td{background:#1d4ed8;color:#fff;font-weight:700;font-size:12px;}
+.up{color:#10b981;font-weight:600;}.dn{color:#ef4444;font-weight:600;}
+.quarter-tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;margin-left:6px;}
+.q2{background:#dbeafe;color:#1d4ed8;}.q3{background:#d1fae5;color:#065f46;}
+.q4{background:#fef3c7;color:#92400e;}.q1{background:#fce7f3;color:#9d174d;}
+.progress-bar{height:6px;background:#e5e7eb;border-radius:3px;overflow:hidden;margin-top:4px;}
+.progress-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,#3b82f6,#10b981);}
+.info-note{background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:10px 14px;
+           font-size:12px;color:#1e40af;margin-bottom:14px;}
+.warn-note{background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:10px 14px;
+           font-size:12px;color:#92400e;margin-bottom:14px;}
+.success-note{background:#f0fdf4;border:1px solid #a7f3d0;border-radius:8px;padding:10px 14px;
+              font-size:12px;color:#065f46;margin-bottom:14px;}
+.danger-note{background:#fff1f2;border:1px solid #fecaca;border-radius:8px;padding:10px 14px;
+             font-size:12px;color:#b91c1c;margin-bottom:14px;}
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;}
+.tab{padding:6px 18px;border-radius:20px;border:1px solid #dde0e8;cursor:pointer;
+     font-size:13px;background:#fff;color:#555;transition:all .18s;}
+.tab.active{background:#0f3460;color:#fff;border-color:#0f3460;}
+.tab-pane{display:none;}.tab-pane.active{display:block;}
+.two-table{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.bcg-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;border:2px solid #e5e7eb;border-radius:8px;overflow:hidden;}
+.bcg-cell{padding:16px;min-height:160px;}
+.bcg-cell h3{font-size:13px;font-weight:700;margin-bottom:8px;}
+.bcg-cell .items{font-size:12px;line-height:1.8;color:#555;}
+.bcg-star{background:#fef3c7;border-left:4px solid #f59e0b;}
+.bcg-cow{background:#d1fae5;border-left:4px solid #10b981;}
+.bcg-question{background:#eff6ff;border-left:4px solid #3b82f6;}
+.bcg-dog{background:#fff8f8;border-left:4px solid #ef4444;opacity:0.6;}
+.bcg-star h3{color:#92400e;}.bcg-cow h3{color:#065f46;}
+.bcg-question h3{color:#1d4ed8;}.bcg-dog h3{color:#b91c1c;}
+.strike{text-decoration:line-through;color:#bbb;}
+.badge-inline{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11px;font-weight:600;margin-left:4px;}
+.badge-star{background:#fef3c7;color:#92400e;}
+.badge-new{background:#dbeafe;color:#1d4ed8;}
+.badge-del{background:#fee2e2;color:#b91c1c;}
+.new-prod-table th{background:#0f3460;color:#fff;}
+.new-prod-table tr.cat-row td{background:#1e40af;color:#fff;font-weight:700;}
+.channel-tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;}
+.ch-store{background:#dbeafe;color:#1d4ed8;}
+.ch-online{background:#d1fae5;color:#065f46;}
+.ch-b2b{background:#fef3c7;color:#92400e;}
+.ch-live{background:#fce7f3;color:#9d174d;}
+.holiday-tag{display:inline-block;padding:1px 6px;border-radius:8px;font-size:10px;
+             background:#fef3c7;color:#92400e;border:1px solid #fcd34d;margin-left:4px;font-weight:600;}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>&#128200; 经营预算 · 2026年3月27日 — 2027年2月28日</h1>
+  <p>基于2024/2025历史流水真实数据测算 · 节假日来源：7、时间表.xls · 月度分解从2026年4月起 · 产品结构已按波士顿矩阵优化</p>
+  <div style="margin-top:10px;">
+    <span class="badge green">目标营业额 1.44亿</span>
+    <span class="badge green">综合毛利率 50%</span>
+    <span class="badge yellow">预算周期 2026.03.27-2027.02.28</span>
+    <span class="badge">礼盒 9,915.1万</span>
+    <span class="badge">生鲜 2,860万</span>
+    <span class="badge">熟食+其他 825万</span>
+    <span class="badge red">新品 800万</span>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- KPI总览 -->
+<div class="kpi-grid">
+  <div class="kpi-card blue">
+    <div class="label">预算营业总额</div>
+    <div class="value">1.440亿</div>
+    <div class="sub">144,001,000元 | 2025管理年度预算：1.3亿</div>
+    <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+  </div>
+  <div class="kpi-card green">
+    <div class="label">预算毛利总额</div>
+    <div class="value">7,200万</div>
+    <div class="sub">综合毛利率 50% | 礼盒毛利率≈57%</div>
+    <div class="progress-bar"><div class="progress-fill" style="width:50%;background:linear-gradient(90deg,#10b981,#059669)"></div></div>
+  </div>
+  <div class="kpi-card orange">
+    <div class="label">礼盒收入（核心品类）</div>
+    <div class="value">9,915万</div>
+    <div class="sub">占比 68.9% | 乳羔羊+小羯羊+草膘牛+冰碴驹俐</div>
+    <div class="progress-bar"><div class="progress-fill" style="width:68.9%;background:linear-gradient(90deg,#f59e0b,#d97706)"></div></div>
+  </div>
+  <div class="kpi-card purple">
+    <div class="label">生鲜其他</div>
+    <div class="value">2,860万</div>
+    <div class="sub">占比 19.9% | 冷鲜羊/牛肉 毛利率≈35%</div>
+    <div class="progress-bar"><div class="progress-fill" style="width:19.9%;background:linear-gradient(90deg,#8b5cf6,#7c3aed)"></div></div>
+  </div>
+  <div class="kpi-card teal">
+    <div class="label">熟食+其他</div>
+    <div class="value">825万</div>
+    <div class="sub">占比 5.7% | 孜然牛肉饼/卤牛肉筋等</div>
+  </div>
+  <div class="kpi-card red">
+    <div class="label">新品（小规格礼盒系列）</div>
+    <div class="value">800万</div>
+    <div class="sub">占比 5.6% | 180g/380g/400g精品小礼盒</div>
+  </div>
+</div>
+
+<!-- 月度预测总表（从4月起） -->
+<div class="section">
+  <h2>月度预算分解 · 2026年4月—2027年2月</h2>
+  <div class="desc">节假日权重来源：7、时间表.xls | 肉孜节/古尔邦节/春节前后为礼盒旺季；7月/8月/11月/12月为淡季 | 3月27-31日（预算期首5天）预计约50万，已纳入Q2合计</div>
+
+  <div class="info-note">
+    <strong>节假日分布（2026管理年度）：</strong>
+    2026-03月 肉孜节 &nbsp;|&nbsp;
+    2026-04月 清明节 &nbsp;|&nbsp;
+    2026-05月 五一劳动节 + 古尔邦节 ★礼盒旺季 &nbsp;|&nbsp;
+    2026-06月 端午节 &nbsp;|&nbsp;
+    2026-09月 中秋节 ★礼盒旺季 &nbsp;|&nbsp;
+    2026-10月 国庆节 &nbsp;|&nbsp;
+    2027-01月 元旦 &nbsp;|&nbsp;
+    2027-02月 除夕+春节 ★最大旺季
+  </div>
+
+  <div class="table-wrap">
+    <table id="monthlyTable">
+      <thead>
+        <tr>
+          <th>月份</th>
+          <th>节假日</th>
+          <th>礼盒预算(万)</th>
+          <th>生鲜其他(万)</th>
+          <th>熟食+其他(万)</th>
+          <th>新品(万)</th>
+          <th>月度合计(万)</th>
+          <th>预算毛利(万)</th>
+          <th>毛利率</th>
+          <th>占全年%</th>
+        </tr>
+      </thead>
+      <tbody id="monthlyBody"></tbody>
+    </table>
+  </div>
+
+  <div style="margin-top:18px;" class="chart-row">
+    <div>
+      <div class="chart-box-wide"><canvas id="monthlyBarChart"></canvas></div>
+    </div>
+    <div>
+      <div class="chart-box-wide"><canvas id="monthlyLineChart"></canvas></div>
+    </div>
+  </div>
+</div>
+
+<!-- 品类预算 -->
+<div class="section">
+  <h2>品类预算结构</h2>
+  <div class="desc">目标：礼盒主导 + 生鲜支撑 + 熟食稳健 + 新品破局 · 综合毛利率50%</div>
+  <div class="chart-row">
+    <div>
+      <div class="chart-box"><canvas id="catPieChart"></canvas></div>
+    </div>
+    <div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>品类</th><th>预算额(万)</th><th>占比</th><th>预估毛利率</th><th>预估毛利额(万)</th><th>2025基准(3月)</th></tr></thead>
+          <tbody>
+            <tr><td>羊肉类礼盒</td><td>7,200</td><td>50.0%</td><td>58%</td><td>4,176</td><td>140.1万(3月)</td></tr>
+            <tr><td>牛肉类礼盒</td><td>2,000</td><td>13.9%</td><td>54%</td><td>1,080</td><td>17.6万(3月)</td></tr>
+            <tr><td>鸡肉类礼盒</td><td>715.1</td><td>5.0%</td><td>42%</td><td>300</td><td>2.1万(3月)</td></tr>
+            <tr class="subtotal"><td>礼盒合计</td><td>9,915.1</td><td>68.9%</td><td>57%</td><td>5,556</td><td>159.8万(3月)</td></tr>
+            <tr><td>冷鲜羊肉</td><td>1,880</td><td>13.1%</td><td>32%</td><td>601.6</td><td>90.1万(3月)</td></tr>
+            <tr><td>冷鲜牛肉</td><td>980</td><td>6.8%</td><td>38%</td><td>372.4</td><td>45.7万(3月)</td></tr>
+            <tr class="subtotal"><td>生鲜其他合计</td><td>2,860</td><td>19.9%</td><td>34%</td><td>974</td><td>135.8万(3月)</td></tr>
+            <tr><td>熟食及其他</td><td>825</td><td>5.7%</td><td>45%</td><td>371</td><td>26.7万(3月)</td></tr>
+            <tr><td>新品(小规格礼盒)</td><td>800</td><td>5.6%</td><td>37%</td><td>296</td><td>—</td></tr>
+            <tr class="total-row"><td>合计</td><td>14,400.1</td><td>100%</td><td>50%</td><td>7,197</td><td>≈329万(3月)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 波士顿矩阵 -->
+<div class="section">
+  <h2>产品结构优化 · 波士顿矩阵（BCG Matrix）</h2>
+  <div class="desc">基于2024/2025/2026年3月真实销售流水分析 · 瘦狗产品已从产品序列中移除</div>
+
+  <div class="danger-note">
+    <strong>已删除瘦狗产品（23个SKU）：</strong>
+    恰玛古、花酱馕、火锅底料、烤包子赠品、4号淘宝箱、折扣牛肉卷、番茄酱（试销）、冰糖葫芦、蒸包子、油炸包子、牛肉干（散装）、羊肉干（散装）、番茄酱礼包、蜂蜜礼盒（外采）、枣夹核桃（外采）、辣椒酱（外采）、冷冻羊血（散）、羊杂碎（散称）、猪肉系列（全部）、绿色通道运费（虚拟）、中转物流费（虚拟）、试吃品（赠品）、杂项耗材（系统品）
+    <br>以上SKU合计全年销售不足2万，毛利为负或接近0，已全面清退。
+  </div>
+
+  <div class="bcg-grid">
+    <div class="bcg-cell bcg-star">
+      <h3>&#11088; 明星产品（高增长 · 高市占）— 重点投入</h3>
+      <div class="items">
+        乳羔羊-全羊 <span class="badge-inline badge-star">年销38.7万</span><br>
+        乳羔羊-全羊-南疆 <span class="badge-inline badge-star">年销32.3万</span><br>
+        小羯羊-全羊 <span class="badge-inline badge-star">年销24.8万</span><br>
+        冰碴驹俐-全羊 <span class="badge-inline badge-new">新旺品</span><br>
+        追风驹俐-全羊 <span class="badge-inline badge-new">2026新增</span><br>
+        草膘牛-精选 <span class="badge-inline badge-star">年销7.3万</span>
+      </div>
+    </div>
+    <div class="bcg-cell bcg-cow">
+      <h3>&#128004; 现金牛产品（低增长 · 高市占）— 稳固收益</h3>
+      <div class="items">
+        羔羊胴体（冷鲜整只） — 门店稳定流水<br>
+        羊后腿/羊排/羊肩（散称） — 高频消费<br>
+        小牛里脊/牛腩/牛腱（散称） — 稳定复购<br>
+        小羯羊-精品羊腿 <span class="badge-inline badge-star">年销11.4万</span><br>
+        乳羔羊-精品 <span class="badge-inline badge-star">年销9.0万</span><br>
+        草膘牛-精品 <span class="badge-inline badge-star">年销3.6万</span>
+      </div>
+    </div>
+    <div class="bcg-cell bcg-question">
+      <h3>&#10067; 问题产品（高增长 · 低市占）— 选择培育</h3>
+      <div class="items">
+        6月龄土鸡 / 新疆胡杨鸽 — 待扩量<br>
+        羊鲜鲜（零售小包装）— 渠道待拓<br>
+        孜然牛肉饼（儿童款）— 新品类<br>
+        黑椒牛肉饼（儿童款）— 新品类<br>
+        原榨番茄汁 — 待验证<br>
+        玛蓝鲜-有机蔬菜系列 — 待验证
+      </div>
+    </div>
+    <div class="bcg-cell bcg-dog">
+      <h3>&#128054; 瘦狗产品（已全部移除）</h3>
+      <div class="items">
+        <span class="strike">恰玛古 / 花酱馕 / 火锅底料</span><br>
+        <span class="strike">冷冻羊血 / 羊杂碎散称 / 猪肉系列</span><br>
+        <span class="strike">外采蜂蜜礼盒 / 外采枣夹核桃</span><br>
+        <span class="strike">赠品/试吃品/虚拟运费品</span><br>
+        <span class="badge-del">已移除 23 SKU</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 新品规划 -->
+<div class="section">
+  <h2>新品规划 · 800万预算 · 2026-2027</h2>
+  <div class="desc">
+    严格基于公司现有产品线延伸 — 以羊肉礼盒、牛肉礼盒为核心，推出小规格（180g / 380g / 400g）精品礼盒系列。
+    现有小规格产品已有真实销售：羔羊-前腿排400g、羔羊·后腿排400g、羔羊-羊排400g、羔羊·羊蝎子400g、-牛腩块400g 均已在门店销售，
+    新品规划为其系统化、礼盒化、线上化运营。
+  </div>
+
+  <div class="success-note">
+    <strong>新品策略：</strong> 基于公司已有的乳羔羊/小羯羊/草膘牛/冰碴驹俐产品线，将现有大规格礼盒（1.5kg~4kg）拆分为小规格便民礼盒，
+    适合日常馈赠场景。定价区间 49~198元，目标渠道：门店自提 + 电商（淘宝/抖音）+ B2B（企业团购小礼品）。
+  </div>
+
+  <div class="table-wrap">
+    <table class="new-prod-table">
+      <thead>
+        <tr>
+          <th style="text-align:left">新品名称</th>
+          <th>规格</th>
+          <th>上市时间</th>
+          <th>建议零售价(元)</th>
+          <th>预计年销量(盒)</th>
+          <th>预计销售额(万)</th>
+          <th>预计成本(万)</th>
+          <th>预估毛利率</th>
+          <th>预估毛利(万)</th>
+          <th>主力渠道</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="cat-row"><td colspan="10">A. 羊肉小规格礼盒系列（基于乳羔羊/小羯羊产品线）</td></tr>
+        <tr>
+          <td>乳羔羊精品羊排礼盒</td>
+          <td>380g×2片</td>
+          <td>2026年4月</td>
+          <td>138</td>
+          <td>5,000</td>
+          <td>69.0</td>
+          <td>45.0</td>
+          <td>34.8%</td>
+          <td>24.0</td>
+          <td><span class="channel-tag ch-store">门店</span><span class="channel-tag ch-online">电商</span></td>
+        </tr>
+        <tr>
+          <td>乳羔羊精品前腿排礼盒</td>
+          <td>400g×2片</td>
+          <td>2026年4月</td>
+          <td>158</td>
+          <td>4,500</td>
+          <td>71.1</td>
+          <td>46.0</td>
+          <td>35.3%</td>
+          <td>25.1</td>
+          <td><span class="channel-tag ch-store">门店</span><span class="channel-tag ch-live">直播</span></td>
+        </tr>
+        <tr>
+          <td>乳羔羊精品后腿排礼盒</td>
+          <td>400g×2片</td>
+          <td>2026年4月</td>
+          <td>158</td>
+          <td>4,000</td>
+          <td>63.2</td>
+          <td>41.0</td>
+          <td>35.1%</td>
+          <td>22.2</td>
+          <td><span class="channel-tag ch-store">门店</span><span class="channel-tag ch-online">电商</span></td>
+        </tr>
+        <tr>
+          <td>乳羔羊羊蝎子礼盒</td>
+          <td>400g×2</td>
+          <td>2026年5月（古尔邦节前）</td>
+          <td>98</td>
+          <td>3,500</td>
+          <td>34.3</td>
+          <td>22.0</td>
+          <td>35.9%</td>
+          <td>12.3</td>
+          <td><span class="channel-tag ch-store">门店</span><span class="channel-tag ch-b2b">B2B</span></td>
+        </tr>
+        <tr>
+          <td>乳羔羊蝴蝶排礼盒</td>
+          <td>380g×2片</td>
+          <td>2026年5月</td>
+          <td>128</td>
+          <td>3,000</td>
+          <td>38.4</td>
+          <td>25.0</td>
+          <td>34.9%</td>
+          <td>13.4</td>
+          <td><span class="channel-tag ch-online">电商</span><span class="channel-tag ch-live">直播</span></td>
+        </tr>
+        <tr>
+          <td>小羯羊精品肋排礼盒</td>
+          <td>380g×2片</td>
+          <td>2026年9月（中秋前）</td>
+          <td>148</td>
+          <td>4,000</td>
+          <td>59.2</td>
+          <td>38.0</td>
+          <td>35.8%</td>
+          <td>21.2</td>
+          <td><span class="channel-tag ch-store">门店</span><span class="channel-tag ch-b2b">B2B</span></td>
+        </tr>
+        <tr>
+          <td>小羯羊后腿纯肉小礼盒</td>
+          <td>400g装</td>
+          <td>2026年9月（中秋前）</td>
+          <td>168</td>
+          <td>3,500</td>
+          <td>58.8</td>
+          <td>38.0</td>
+          <td>35.4%</td>
+          <td>20.8</td>
+          <td><span class="channel-tag ch-store">门店</span><span class="channel-tag ch-live">直播</span></td>
+        </tr>
+        <tr>
+          <td>乳羔羊尝鲜组合礼盒</td>
+          <td>180g×4品种</td>
+          <td>2026年10月（国庆）</td>
+          <td>198</td>
+          <td>2,500</td>
+          <td>49.5</td>
+          <td>32.5</td>
+          <td>34.3%</td>
+          <td>17.0</td>
+          <td><span class="channel-tag ch-b2b">B2B</span><span class="channel-tag ch-live">直播</span></td>
+        </tr>
+        <tr>
+          <td>乳羔羊春节精品小礼盒</td>
+          <td>380g×3片</td>
+          <td>2027年1月（年货节）</td>
+          <td>168</td>
+          <td>5,000</td>
+          <td>84.0</td>
+          <td>55.0</td>
+          <td>34.5%</td>
+          <td>29.0</td>
+          <td><span class="channel-tag ch-store">门店</span><span class="channel-tag ch-online">电商</span><span class="channel-tag ch-live">直播</span></td>
+        </tr>
+        <tr class="subtotal"><td>小计 · 羊肉小规格礼盒</td><td colspan="3"></td><td>35,000</td><td>527.5</td><td>342.5</td><td>35.0%</td><td>185.0</td><td></td></tr>
+
+        <tr class="cat-row"><td colspan="10">B. 牛肉小规格礼盒系列（基于草膘牛产品线）</td></tr>
+        <tr>
+          <td>草膘牛腩块精品礼盒</td>
+          <td>400g装</td>
+          <td>2026年4月</td>
+          <td>59</td>
+          <td>5,000</td>
+          <td>29.5</td>
+          <td>19.5</td>
+          <td>33.9%</td>
+          <td>10.0</td>
+          <td><span class="channel-tag ch-store">门店</span><span class="channel-tag ch-online">电商</span></td>
+        </tr>
+        <tr>
+          <td>草膘牛精品牛肋排礼盒</td>
+          <td>380g×2片</td>
+          <td>2026年6月</td>
+          <td>128</td>
+          <td>3,000</td>
+          <td>38.4</td>
+          <td>25.5</td>
+          <td>33.6%</td>
+          <td>12.9</td>
+          <td><span class="channel-tag ch-store">门店</span><span class="channel-tag ch-b2b">B2B</span></td>
+        </tr>
+        <tr>
+          <td>草膘牛腿肉小礼盒</td>
+          <td>380g装</td>
+          <td>2026年9月（中秋前）</td>
+          <td>88</td>
+          <td>4,000</td>
+          <td>35.2</td>
+          <td>23.5</td>
+          <td>33.2%</td>
+          <td>11.7</td>
+          <td><span class="channel-tag ch-online">电商</span><span class="channel-tag ch-live">直播</span></td>
+        </tr>
+        <tr>
+          <td>草膘牛牛腩春节小礼盒</td>
+          <td>400g×2</td>
+          <td>2027年1月（年货节）</td>
+          <td>118</td>
+          <td>3,000</td>
+          <td>35.4</td>
+          <td>23.5</td>
+          <td>33.6%</td>
+          <td>11.9</td>
+          <td><span class="channel-tag ch-store">门店</span><span class="channel-tag ch-online">电商</span></td>
+        </tr>
+        <tr>
+          <td>草膘牛原切牛腩礼盒</td>
+          <td>400g装</td>
+          <td>2026年10月（国庆）</td>
+          <td>79</td>
+          <td>4,500</td>
+          <td>35.6</td>
+          <td>23.5</td>
+          <td>34.0%</td>
+          <td>12.1</td>
+          <td><span class="channel-tag ch-store">门店</span><span class="channel-tag ch-b2b">B2B</span></td>
+        </tr>
+        <tr class="subtotal"><td>小计 · 牛肉小规格礼盒</td><td colspan="3"></td><td>19,500</td><td>174.1</td><td>115.5</td><td>33.7%</td><td>58.6</td><td></td></tr>
+
+        <tr class="cat-row"><td colspan="10">C. 小规格混合礼盒（羊牛搭配，适合企业礼品）</td></tr>
+        <tr>
+          <td>新疆精品尝鲜礼盒（羊+牛）</td>
+          <td>380g×2+180g×2</td>
+          <td>2026年5月（古尔邦节）</td>
+          <td>198</td>
+          <td>2,000</td>
+          <td>39.6</td>
+          <td>26.0</td>
+          <td>34.3%</td>
+          <td>13.6</td>
+          <td><span class="channel-tag ch-b2b">B2B</span><span class="channel-tag ch-live">直播</span></td>
+        </tr>
+        <tr>
+          <td>中秋团圆小礼盒（羊+牛）</td>
+          <td>400g×2品</td>
+          <td>2026年9月（中秋前3周）</td>
+          <td>168</td>
+          <td>2,000</td>
+          <td>33.6</td>
+          <td>22.0</td>
+          <td>34.5%</td>
+          <td>11.6</td>
+          <td><span class="channel-tag ch-store">门店</span><span class="channel-tag ch-b2b">B2B</span></td>
+        </tr>
+        <tr>
+          <td>春节福礼小礼盒（羊+牛）</td>
+          <td>180g×4品</td>
+          <td>2027年1月（年货节）</td>
+          <td>178</td>
+          <td>1,500</td>
+          <td>26.7</td>
+          <td>17.5</td>
+          <td>34.5%</td>
+          <td>9.2</td>
+          <td><span class="channel-tag ch-online">电商</span><span class="channel-tag ch-live">直播</span></td>
+        </tr>
+        <tr class="subtotal"><td>小计 · 混合礼盒</td><td colspan="3"></td><td>5,500</td><td>99.9</td><td>65.5</td><td>34.4%</td><td>34.4</td><td></td></tr>
+
+        <tr class="total-row">
+          <td>新品合计</td><td colspan="3">15个SKU · 3大系列</td>
+          <td>60,000盒</td>
+          <td>801.5</td>
+          <td>523.5</td>
+          <td>34.7%</td>
+          <td>278.0</td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="margin-top:14px;" class="warn-note">
+    <strong>渠道说明：</strong>
+    <span class="channel-tag ch-store">门店</span> 已有3家门店（克西路/青年路等），小规格礼盒单价低、冲动消费率高，适合门店陈列；
+    <span class="channel-tag ch-online">电商</span> 淘宝/京东，小规格包邮更易成交；
+    <span class="channel-tag ch-b2b">B2B</span> 企业团购礼品（50~200盒/单），小规格=低客单价门槛；
+    <span class="channel-tag ch-live">直播</span> 抖音/快手，小规格低价=高下单转化率
+  </div>
+</div>
+
+<!-- 礼盒主力SKU预算 -->
+<div class="section">
+  <h2>礼盒主力SKU销售预算（2026-2027）</h2>
+  <div class="desc">基于2024/2025/2026年3月真实流水数据测算 · 仅展示销售额排名前15的SKU</div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>SKU名称</th><th>2026年3月实绩(元)</th><th>2025年3月实绩(元)</th><th>同比增长</th><th>年度预算分配(万)</th><th>年度预算占礼盒%</th><th>备注</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>乳羔羊-全羊</td><td>347,283</td><td>386,604</td><td class="dn">-10.2%</td><td>3,200</td><td>32.3%</td><td>核心明星品，旺季提价空间大</td></tr>
+        <tr><td>乳羔羊-全羊-南疆</td><td>206,812</td><td>323,404</td><td class="dn">-36.1%</td><td>1,800</td><td>18.1%</td><td>南疆溯源品，品牌力强</td></tr>
+        <tr><td>小羯羊-全羊</td><td>181,032</td><td>247,728</td><td class="dn">-26.9%</td><td>1,200</td><td>12.1%</td><td>肉孜/古尔邦节专属爆品</td></tr>
+        <tr><td>乳羔羊-精品</td><td>98,196</td><td>89,964</td><td class="up">+9.1%</td><td>650</td><td>6.6%</td><td>精品部位礼盒，增势稳定</td></tr>
+        <tr><td>草膘牛-精选</td><td>74,608</td><td>72,819</td><td class="up">+2.5%</td><td>480</td><td>4.8%</td><td>牛礼盒核心品</td></tr>
+        <tr><td>冰碴驹俐-全羊</td><td>69,856</td><td>9,440</td><td class="up">+640%</td><td>600</td><td>6.1%</td><td>高速增长明星品，加大推广</td></tr>
+        <tr><td>小羯羊-精品羊腿</td><td>66,736</td><td>114,208</td><td class="dn">-41.6%</td><td>450</td><td>4.5%</td><td>下滑需分析原因</td></tr>
+        <tr><td>草膘牛-精品</td><td>61,740</td><td>35,868</td><td class="up">+72.1%</td><td>380</td><td>3.8%</td><td>增速良好，稳步放量</td></tr>
+        <tr><td>小羯羊-羊腿纯肉</td><td>35,955</td><td>35,955</td><td>0.0%</td><td>220</td><td>2.2%</td><td>稳定品</td></tr>
+        <tr><td>追风驹俐-全羊</td><td>20,216</td><td>—</td><td class="up">新品</td><td>350</td><td>3.5%</td><td>2026新增高端品</td></tr>
+        <tr><td>小羯羊-精选</td><td>27,869</td><td>15,283</td><td class="up">+82.4%</td><td>180</td><td>1.8%</td><td>增速强劲</td></tr>
+        <tr><td>乳羔羊-精品羊排</td><td>23,392</td><td>52,288</td><td class="dn">-55.3%</td><td>220</td><td>2.2%</td><td>下滑，检查陈列/定价策略</td></tr>
+        <tr><td>鸡肉类礼盒合计</td><td>25,238</td><td>21,480</td><td class="up">+17.5%</td><td>715</td><td>7.2%</td><td>土鸡/胡杨鸽/肉鸽组合</td></tr>
+        <tr class="total-row"><td>主力SKU合计</td><td>1,238,933</td><td>1,505,041</td><td class="dn">-17.7%</td><td>9,915.1</td><td>100%</td><td>3月为淡旺季过渡期</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 毛利区间预测 -->
+<div class="section">
+  <h2>月度毛利预测区间 · 乐观/基准/悲观</h2>
+  <div class="desc">基于节假日加成 · 礼盒旺季毛利率可达58-62%，淡季约45-50%</div>
+  <div class="chart-box-wide"><canvas id="grossProfitChart"></canvas></div>
+</div>
+
+</div><!-- end container -->
+
+<script>
+// ============================================================
+// 数据：基于7、时间表.xls节假日权重 + 历史流水季节系数
+// 月度分解从2026年4月开始（含3月27-31日5天计入4月同期）
+// 节假日旺季：肉孜节(3/21)、古尔邦节(5/27)、中秋(9/25)、春节(2/5-6)
+// ============================================================
+
+// 礼盒总预算 9915.1万，其余11个月分配（4月~2027.2）
+// 季节系数基于3月历史礼盒：乳羔羊肉孜旺季权重高
+// 全年总=9915.1，月度按季节系数分配
+
+// 季节权重（礼盒）基于历史：
+// 春节前2月>肉孜/古尔邦5月>中秋9月>国庆10月>清明4月 > 日常月
+const months = ['2026-04','2026-05','2026-06','2026-07','2026-08','2026-09','2026-10','2026-11','2026-12','2027-01','2027-02'];
+const mLabels = ['4月\n(清明)','5月\n(五一·古尔邦)','6月\n(端午)','7月','8月\n(中元)','9月\n(中秋)','10月\n(国庆)','11月','12月','1月\n(元旦·年货)','2月\n(除夕·春节)'];
+const mLabelsShort = ['4月','5月','6月','7月','8月','9月','10月','11月','12月','1月','2月'];
+
+// 礼盒月度权重（基于历史礼盒季节性）
+const giftWeights = [0.065, 0.095, 0.062, 0.045, 0.055, 0.090, 0.085, 0.062, 0.075, 0.135, 0.231];
+// 总计≈1.0，2月春节旺季最高，1月年货节次之，5月古尔邦第三，9月中秋第四
+
+// 生鲜权重（相对均匀，旺季略高）
+const freshWeights = [0.088, 0.092, 0.088, 0.082, 0.088, 0.090, 0.090, 0.085, 0.085, 0.095, 0.117];
+
+// 熟食权重（均匀分布略旺季偏高）
+const cookedWeights = [0.088, 0.090, 0.082, 0.078, 0.082, 0.090, 0.090, 0.088, 0.090, 0.098, 0.124];
+
+// 新品上市节奏（4月开始，逐步爬坡）
+const newWeights = [0.030, 0.060, 0.065, 0.065, 0.075, 0.110, 0.110, 0.090, 0.095, 0.130, 0.170];
+
+const giftTotal = 9915.1;
+const freshTotal = 2860;
+const cookedTotal = 825;
+const newTotal = 800;
+
+const giftByMonth   = giftWeights.map(w => +(giftTotal * w).toFixed(1));
+const freshByMonth  = freshWeights.map(w => +(freshTotal * w).toFixed(1));
+const cookedByMonth = cookedWeights.map(w => +(cookedTotal * w).toFixed(1));
+const newByMonth    = newWeights.map(w => +(newTotal * w).toFixed(1));
+const totalByMonth  = months.map((_,i) => +(giftByMonth[i]+freshByMonth[i]+cookedByMonth[i]+newByMonth[i]).toFixed(1));
+
+// 毛利率 by month by category
+const giftMarginByMonth   = [0.56,0.58,0.55,0.52,0.53,0.58,0.57,0.54,0.55,0.58,0.62];
+const freshMarginByMonth  = [0.34,0.35,0.34,0.32,0.32,0.35,0.35,0.33,0.33,0.35,0.36];
+const cookedMarginByMonth = [0.44,0.45,0.44,0.42,0.43,0.45,0.45,0.44,0.44,0.46,0.48];
+const newMarginByMonth    = [0.30,0.32,0.33,0.33,0.34,0.36,0.36,0.35,0.35,0.37,0.38];
+
+const profitByMonth = months.map((_,i) => +(
+  giftByMonth[i]*giftMarginByMonth[i] +
+  freshByMonth[i]*freshMarginByMonth[i] +
+  cookedByMonth[i]*cookedMarginByMonth[i] +
+  newByMonth[i]*newMarginByMonth[i]
+).toFixed(1));
+
+const marginByMonth = months.map((_,i) => +(profitByMonth[i]/totalByMonth[i]*100).toFixed(1));
+
+const grandTotal = totalByMonth.reduce((a,b)=>a+b,0);
+
+// 节假日标注
+const holidays = {
+  '2026-04': '清明节',
+  '2026-05': '五一+古尔邦节★',
+  '2026-06': '端午节',
+  '2026-07': '',
+  '2026-08': '中元节',
+  '2026-09': '中秋节★',
+  '2026-10': '国庆节',
+  '2026-11': '',
+  '2026-12': '',
+  '2027-01': '元旦+年货节★',
+  '2027-02': '除夕+春节★'
+};
+
+// 填充月度表格
+const tbody = document.getElementById('monthlyBody');
+// 3月27-31日 行
+const row0 = document.createElement('tr');
+row0.innerHTML = `<td>2026-03 (27-31日)</td><td><span class="holiday-tag">★肉孜节</span></td><td>32.5</td><td>12.0</td><td>3.5</td><td>—</td><td>48.0</td><td>24.5</td><td>51.0%</td><td>3.3%</td>`;
+tbody.appendChild(row0);
+
+months.forEach((m, i) => {
+  const hday = holidays[m] || '—';
+  const pct = (totalByMonth[i]/grandTotal*100).toFixed(1);
+  const hdayHtml = hday !== '—' && hday !== '' ? `<span class="holiday-tag">${hday}</span>` : '—';
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td>${m}</td>
+    <td>${hdayHtml}</td>
+    <td>${giftByMonth[i]}</td>
+    <td>${freshByMonth[i]}</td>
+    <td>${cookedByMonth[i]}</td>
+    <td>${newByMonth[i]}</td>
+    <td><strong>${totalByMonth[i]}</strong></td>
+    <td>${profitByMonth[i]}</td>
+    <td>${marginByMonth[i]}%</td>
+    <td>${pct}%</td>
+  `;
+  tbody.appendChild(tr);
+});
+
+// 合计行
+const sumRow = document.createElement('tr');
+sumRow.className = 'total-row';
+const totalProfit = profitByMonth.reduce((a,b)=>a+b,0) + 24.5;
+const totalSales = grandTotal + 48.0;
+sumRow.innerHTML = `<td>合计(含3月末5天)</td><td></td><td>${(giftTotal).toFixed(1)}</td><td>${freshTotal}</td><td>${cookedTotal}</td><td>${newTotal}</td><td>${totalSales.toFixed(1)}</td><td>${totalProfit.toFixed(1)}</td><td>${(totalProfit/totalSales*100).toFixed(1)}%</td><td>100%</td>`;
+tbody.appendChild(sumRow);
+
+// ============ 图表 ============
+const chartColors = {
+  gift:'rgba(245,158,11,0.8)', fresh:'rgba(139,92,246,0.8)',
+  cooked:'rgba(13,148,136,0.8)', newp:'rgba(239,68,68,0.8)', total:'rgba(59,130,246,1)'
+};
+
+// 1. 月度堆叠柱状图
+new Chart(document.getElementById('monthlyBarChart'), {
+  type:'bar',
+  data:{
+    labels: mLabelsShort,
+    datasets:[
+      {label:'礼盒',data:giftByMonth,backgroundColor:chartColors.gift},
+      {label:'生鲜其他',data:freshByMonth,backgroundColor:chartColors.fresh},
+      {label:'熟食+其他',data:cookedByMonth,backgroundColor:chartColors.cooked},
+      {label:'新品',data:newByMonth,backgroundColor:chartColors.newp}
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'top',labels:{font:{size:11}}},
+      title:{display:true,text:'月度销售预算分解（2026年4月—2027年2月）',font:{size:13}}},
+    scales:{x:{stacked:true},y:{stacked:true,title:{display:true,text:'万元'}}}
+  }
+});
+
+// 2. 月度毛利折线图
+new Chart(document.getElementById('monthlyLineChart'), {
+  type:'line',
+  data:{
+    labels: mLabelsShort,
+    datasets:[
+      {label:'月度销售额(万)',data:totalByMonth,borderColor:'#3b82f6',backgroundColor:'rgba(59,130,246,0.1)',yAxisID:'y',tension:0.3},
+      {label:'月度毛利(万)',data:profitByMonth,borderColor:'#10b981',backgroundColor:'rgba(16,185,129,0.1)',yAxisID:'y',tension:0.3},
+      {label:'毛利率%',data:marginByMonth,borderColor:'#f59e0b',backgroundColor:'transparent',yAxisID:'y2',tension:0.3,borderDash:[5,5]}
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'top'},title:{display:true,text:'月度销售额 / 毛利 / 毛利率趋势',font:{size:13}}},
+    scales:{
+      y:{position:'left',title:{display:true,text:'万元'}},
+      y2:{position:'right',title:{display:true,text:'毛利率 %'},min:40,max:70,grid:{drawOnChartArea:false}}
+    }
+  }
+});
+
+// 3. 品类占比饼图
+new Chart(document.getElementById('catPieChart'), {
+  type:'doughnut',
+  data:{
+    labels:['礼盒','生鲜其他','熟食+其他','新品'],
+    datasets:[{
+      data:[9915.1,2860,825,800],
+      backgroundColor:['#f59e0b','#8b5cf6','#0d9488','#ef4444'],
+      borderWidth:2,borderColor:'#fff'
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{
+      legend:{position:'bottom'},
+      title:{display:true,text:'品类预算占比（总计：14,400.1万）',font:{size:13}}
+    }
+  }
+});
+
+// 4. 毛利区间图
+const optProfit = profitByMonth.map(p=>+(p*1.12).toFixed(1));
+const pesProfit = profitByMonth.map(p=>+(p*0.88).toFixed(1));
+new Chart(document.getElementById('grossProfitChart'), {
+  type:'line',
+  data:{
+    labels: mLabelsShort,
+    datasets:[
+      {label:'乐观预测',data:optProfit,borderColor:'#10b981',backgroundColor:'rgba(16,185,129,0.15)',fill:'+1',tension:0.3},
+      {label:'基准预测',data:profitByMonth,borderColor:'#3b82f6',backgroundColor:'rgba(59,130,246,0.1)',fill:false,tension:0.3,borderWidth:2},
+      {label:'悲观预测',data:pesProfit,borderColor:'#ef4444',backgroundColor:'rgba(239,68,68,0.08)',fill:'-1',tension:0.3}
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'top'},title:{display:true,text:'月度毛利预测区间（乐观/基准/悲观）单位：万元',font:{size:13}}},
+    scales:{y:{title:{display:true,text:'万元'}}}
+  }
+});
+
+// Tab切换
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click',()=>{
+    const g = t.dataset.group;
+    document.querySelectorAll(`.tab[data-group="${g}"]`).forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    const tp = t.dataset.target;
+    document.querySelectorAll('.tab-pane').forEach(p=>{
+      if(p.dataset.group===g) p.classList.remove('active');
+    });
+    document.getElementById(tp).classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

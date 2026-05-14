@@ -1,0 +1,80 @@
+/* pages/member/address-edit.wxss */
+.container { background: #F5F5F5; min-height: 100vh; }
+
+.form-card { background: #fff; margin: 24rpx 0 0; }
+
+.form-item {
+  display: flex; align-items: center;
+  padding: 28rpx 24rpx; min-height: 88rpx;
+}
+.form-divider { height: 1rpx; background: #F5F5F5; margin: 0 24rpx; }
+
+.label {
+  width: 150rpx; flex-shrink: 0; font-size: 28rpx;
+  color: #333; font-weight: 500;
+}
+.label.required::before {
+  content: '* '; color: #E53935;
+}
+
+.input {
+  flex: 1; font-size: 28rpx; color: #222;
+  text-align: right; padding: 0;
+}
+input::placeholder { color: #C0C0C0; }
+
+/* 地区选择 */
+.region-val { flex: 1; display: flex; align-items: center; justify-content: flex-end; }
+.val-text { font-size: 28rpx; color: #222; }
+.placeholder { font-size: 28rpx; color: #C0C0C0; }
+.arrow { font-size: 28rpx; color: #bbb; margin-left: 8rpx; }
+.region-picker-trigger { height: 0; overflow: hidden; }
+
+/* 详细地址 */
+.detail-item { align-items: flex-start; }
+.detail-item .label { padding-top: 6rpx; }
+.textarea {
+  flex: 1; font-size: 28rpx; color: #222;
+  text-align: right; padding: 0; min-height: 80rpx; line-height: 1.6;
+}
+textarea::placeholder { color: #C0C0C0; }
+
+/* 自定义 Switch */
+.switch-wrap { flex: 1; display: flex; justify-content: flex-end; }
+.custom-switch {
+  width: 88rpx; height: 48rpx; background: #ddd; border-radius: 24rpx;
+  position: relative; transition: background 0.3s;
+}
+.custom-switch.on { background: #222; }
+.switch-dot {
+  width: 40rpx; height: 40rpx; background: #fff; border-radius: 50%;
+  position: absolute; top: 4rpx; left: 4rpx; transition: left 0.3s;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.2);
+}
+.custom-switch.on .switch-dot { left: 44rpx; }
+
+/* GPS 定位按钮 */
+.locate-btn {
+  display: flex; align-items: center; gap: 12rpx;
+  margin: 24rpx; padding: 24rpx 28rpx;
+  background: #fff; border-radius: 16rpx;
+  border: 2rpx dashed #ddd;
+}
+.locate-icon { font-size: 32rpx; color: #4A90E2; }
+.locate-text { font-size: 26rpx; color: #4A90E2; }
+
+/* 保存栏 */
+.save-bar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: #fff; border-top: 1rpx solid #F0F0F0;
+  padding: 20rpx 24rpx; padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; gap: 16rpx;
+}
+.save-btn {
+  background: #222; color: #fff; text-align: center;
+  padding: 26rpx; border-radius: 50rpx; font-size: 28rpx; font-weight: 600;
+}
+.save-btn.disabled { background: #999; }
+.delete-btn {
+  text-align: center; padding: 20rpx; font-size: 26rpx; color: #E53935;
+}

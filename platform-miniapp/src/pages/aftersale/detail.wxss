@@ -1,0 +1,296 @@
+/* pages/aftersale/detail.wxss */
+
+.page {
+  min-height: 100vh;
+  background: #f5f5f5;
+  padding-bottom: 40rpx;
+}
+
+/* ---- 状态头部 ---- */
+.status-header {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  padding: 40rpx 32rpx 48rpx;
+  margin-bottom: 20rpx;
+}
+.status-bg-0 { background: linear-gradient(135deg, #FF9800, #FFB74D); }
+.status-bg-1 { background: linear-gradient(135deg, #4CAF50, #81C784); }
+.status-bg-2 { background: linear-gradient(135deg, #F44336, #E57373); }
+.status-bg-3 { background: linear-gradient(135deg, #2196F3, #64B5F6); }
+.status-bg-4 { background: linear-gradient(135deg, #4CAF50, #A5D6A7); }
+.status-bg-5 { background: linear-gradient(135deg, #9E9E9E, #BDBDBD); }
+
+.status-icon-wrap {
+  font-size: 64rpx;
+}
+.status-info {
+  display: flex;
+  flex-direction: column;
+}
+.status-name {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #fff;
+}
+.status-no {
+  font-size: 22rpx;
+  color: rgba(255,255,255,0.85);
+  margin-top: 6rpx;
+}
+
+/* ---- 拒绝原因 ---- */
+.reject-card {
+  background: #fff9f9;
+  border-left: 6rpx solid #F44336;
+  margin: 0 0 16rpx;
+  padding: 24rpx 32rpx;
+  display: flex;
+  gap: 16rpx;
+  align-items: flex-start;
+}
+.reject-icon { font-size: 36rpx; flex-shrink: 0; }
+.reject-content { display: flex; flex-direction: column; }
+.reject-title { font-size: 26rpx; font-weight: 600; color: #F44336; margin-bottom: 6rpx; }
+.reject-reason { font-size: 26rpx; color: #666; line-height: 1.5; }
+
+/* ---- 通用卡片 ---- */
+.section-card {
+  background: #fff;
+  margin: 0 0 16rpx;
+  padding: 32rpx;
+}
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 24rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+/* ---- 信息行 ---- */
+.info-row {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 20rpx;
+  gap: 16rpx;
+}
+.info-row:last-child { margin-bottom: 0; }
+.info-label {
+  font-size: 26rpx;
+  color: #999;
+  white-space: nowrap;
+  min-width: 140rpx;
+}
+.info-val {
+  font-size: 26rpx;
+  color: #333;
+  flex: 1;
+  line-height: 1.5;
+}
+
+.type-tag {
+  background: #e3f2fd;
+  color: #1976d2;
+  font-size: 24rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+  font-weight: 500;
+}
+
+/* ---- 凭证图片 ---- */
+.proof-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+.proof-img {
+  width: 192rpx;
+  height: 192rpx;
+  border-radius: 12rpx;
+  background: #f0f0f0;
+}
+
+/* ---- 关联订单 ---- */
+.order-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+.order-link-left {
+  display: flex;
+  flex-direction: column;
+}
+.order-link-label {
+  font-size: 28rpx;
+  color: #999;
+  margin-bottom: 6rpx;
+}
+.order-link-no {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+.order-link-arrow {
+  font-size: 48rpx;
+  color: #ccc;
+  font-weight: 300;
+}
+
+/* ---- 时间轴 ---- */
+.timeline {
+  padding-left: 16rpx;
+}
+.timeline-item {
+  display: flex;
+  gap: 24rpx;
+  padding-bottom: 32rpx;
+  position: relative;
+}
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: 15rpx;
+  top: 32rpx;
+  bottom: 0;
+  width: 2rpx;
+  background: #e0e0e0;
+}
+.timeline-item:last-child::before { display: none; }
+
+.tl-dot {
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 50%;
+  background: #e0e0e0;
+  flex-shrink: 0;
+  margin-top: 6rpx;
+  position: relative;
+  z-index: 1;
+}
+.timeline-item.done .tl-dot {
+  background: #4CAF50;
+}
+.timeline-item.rejected .tl-dot {
+  background: #F44336;
+}
+
+.tl-content { display: flex; flex-direction: column; }
+.tl-title {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+.timeline-item:not(.done) .tl-title { color: #ccc; }
+.tl-time {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 4rpx;
+}
+.tl-desc {
+  font-size: 22rpx;
+  color: #F44336;
+  margin-top: 4rpx;
+}
+
+/* ---- 底部操作栏 ---- */
+.bottom-bar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: #fff;
+  padding: 20rpx 32rpx 40rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+.btn-cancel {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  background: #fff;
+  border: 2rpx solid #ddd;
+  color: #666;
+  font-size: 32rpx;
+  border-radius: 44rpx;
+  text-align: center;
+}
+
+/* ---- 骨架屏 ---- */
+.loading-page { padding: 0; }
+.sk-status {
+  height: 200rpx;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s infinite;
+  margin-bottom: 16rpx;
+}
+.sk-card {
+  height: 240rpx;
+  background: #fff;
+  margin-bottom: 16rpx;
+  padding: 32rpx;
+  border-radius: 0;
+}
+.sk-card::after {
+  content: '';
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s infinite;
+  border-radius: 8rpx;
+}
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ---- 退款信息 ---- */
+.refund-status-row {
+  display: flex; align-items: center;
+  background: #F0FFF4; border-radius: 12rpx;
+  padding: 24rpx; margin-bottom: 24rpx; gap: 20rpx;
+}
+.refund-status-row.pending {
+  background: #FFF8E1;
+}
+.refund-done-icon {
+  width: 56rpx; height: 56rpx; line-height: 56rpx; text-align: center;
+  background: #52b26b; color: #fff;
+  border-radius: 50%; font-size: 28rpx; font-weight: 700;
+  flex-shrink: 0;
+}
+.refund-pending-icon {
+  width: 56rpx; height: 56rpx; line-height: 56rpx; text-align: center;
+  font-size: 32rpx; flex-shrink: 0;
+}
+.refund-done-info { flex: 1; }
+.refund-done-title { display: block; font-size: 28rpx; color: #333; margin-bottom: 4rpx; }
+.refund-done-amount { font-size: 36rpx; font-weight: 700; color: #52b26b; }
+.refund-status-row.pending .refund-done-amount { color: #FF8F00; }
+.refund-no { font-size: 24rpx; color: #888; }
+.price-val { color: #e84026; font-weight: 600; }
+.refund-notice {
+  font-size: 22rpx; color: #aaa; line-height: 1.6;
+  margin-top: 16rpx; padding-top: 16rpx;
+  border-top: 1rpx solid #F5F5F5;
+}
+
+/* ---- 错误页 ---- */
+
+.error-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 0;
+}
+.error-icon { font-size: 80rpx; }
+.error-text { font-size: 30rpx; color: #666; margin-top: 24rpx; }
+.btn-retry {
+  margin-top: 32rpx;
+  padding: 16rpx 48rpx;
+  background: #333;
+  color: #fff;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+}

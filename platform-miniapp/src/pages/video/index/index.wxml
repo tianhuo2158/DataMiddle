@@ -1,0 +1,11 @@
+<!-- 视频/直播页 -->
+<view class="page">
+  <view class="page-header">
+    <text class="page-title">视频/直播</text>
+  </view>
+  <view class="empty-state">
+    <text class="empty-icon">📹</text>
+    <text class="empty-text">直播功能即将上线</text>
+    <text class="empty-sub">敬请期待</text>
+  </view>
+</view>

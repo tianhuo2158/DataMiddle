@@ -1,0 +1,102 @@
+XiaoBaYi CSS Icon Library  v1.0
+=====================================
+黑白扁平 · 水墨风格 · 零代码图标库
+适用：微信小程序 / UniApp / H5
+
+--------------------------------------
+一、文件说明
+--------------------------------------
+icon-library.wxss   — 全部图标样式（唯一需要引入的文件）
+icon-demo.wxml      — 图标预览页面（把内容复制到任意页面使用）
+icon-demo.wxss      — 预览页面样式
+HOW-TO-USE.txt      — 本说明文件
+
+--------------------------------------
+二、快速开始（3步）
+--------------------------------------
+1. 在页面的 .wxss 文件顶部引入：
+   @import "/static/icons/icon-library.wxss";
+
+2. 在 .wxml 中复制图标代码，例如购物车：
+   <view class="xi-cart">
+     <view class="cart-top"></view>
+     <view class="cart-bar"></view>
+     <view class="cart-body"></view>
+     <view class="cart-wl"></view><view class="cart-wli"></view>
+     <view class="cart-wr"></view><view class="cart-wri"></view>
+   </view>
+
+3. 用 transform:scale() 控制大小：
+   <view style="transform:scale(0.6)">  <!-- 缩小到60% -->
+
+--------------------------------------
+三、图标清单（共 25 个）
+--------------------------------------
+[ 通用零售 ]
+  xi-cart        购物车
+  xi-search      搜索
+  xi-user        用户/我的
+  xi-location    定位
+  xi-phone       电话
+  xi-store       门店
+  xi-coupon      优惠券
+  xi-order       订单/文件
+  xi-bell        通知/铃铛
+  xi-share       分享
+
+[ 物流配送 ]
+  xi-truck       小货车（全国发货）
+  xi-ebike       外卖电动车（同城配送）
+  xi-package     快递包裹
+  xi-plane       飞机/航运
+
+[ 文旅行业 ]
+  xi-mountain    山峰/景区
+  xi-camera      照相机
+  xi-tent        露营帐篷
+  xi-map         地图
+  xi-ticket      门票/优惠券
+
+[ 法律行业 ]
+  xi-scale       天平/公正
+  xi-shield      盾牌/保障
+  xi-contract    合同文书
+  xi-stamp       印章
+
+[ 农业牧业 ]
+  xi-tree        树/植物
+  xi-wheat       麦穗/粮食
+  xi-cow         牛头/牧业
+  xi-temp        温度计/冷链
+  xi-field       草原/牧场
+
+--------------------------------------
+四、尺寸控制
+--------------------------------------
+.xi-sm    48×48rpx
+.xi-md    80×80rpx（默认）
+.xi-lg   120×120rpx
+.xi-xl   160×160rpx
+
+或直接用 style="transform:scale(N)" 自由缩放
+
+--------------------------------------
+五、颜色主题切换
+--------------------------------------
+.xi-dark   黑色图标（默认，水墨风）
+.xi-light  白色图标（深色背景时用）
+.xi-gray   灰色图标（次级信息）
+
+--------------------------------------
+六、后续迭代计划
+--------------------------------------
+v1.1  补充：收藏/心形、返回箭头、加减号、勾选框
+v1.2  文旅专项：古建筑、船、骆驼、沙漠
+v1.3  法律专项：锤子、书本、握手、指纹
+v1.4  暗色主题预设（xi-dark-bg 配色方案）
+
+--------------------------------------
+七、新项目接入
+--------------------------------------
+直接复制整个 /static/icons/ 文件夹到新项目的 /static/ 目录
+引入 @import "/static/icons/icon-library.wxss"; 即可使用全部图标

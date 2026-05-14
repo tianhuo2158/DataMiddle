@@ -1,0 +1,332 @@
+/* 个人中心样式 v2 - 参考图重构 */
+@import "/static/icons/icon-library.wxss";
+
+.page { background: #F5F5F5; min-height: 100vh; }
+
+/* ===== 未登录 ===== */
+.login-area {
+  padding: 120rpx 60rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32rpx;
+}
+.login-area .avatar-ph {
+  width: 140rpx;
+  height: 140rpx;
+  background: #EBEBEB;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.login-tip { font-size: 28rpx; color: #666; }
+.btn-login {
+  background: #52b26b;
+  color: #fff;
+  padding: 24rpx 80rpx;
+  border-radius: 8rpx;
+  font-size: 30rpx;
+  letter-spacing: 2rpx;
+}
+
+/* ===== 用户信息区 ===== */
+.user-section {
+  background: linear-gradient(135deg, #52b26b 0%, #3d9954 100%);
+  padding: 60rpx 32rpx 40rpx;
+}
+
+/* 用户名/等级在渐变背景上用白色 */
+.user-name { color: #fff !important; }
+.level-tag { background: rgba(255,255,255,0.25) !important; }
+.level-text { color: #fff !important; }
+.edit-btn { border-color: rgba(255,255,255,0.5) !important; }
+.edit-text { color: rgba(255,255,255,0.9) !important; }
+
+/* 统计数据区调整 */
+.stats-card {
+  border-radius: 0 0 0 0;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.08);
+}
+.user-row {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+}
+.avatar-wrap { flex-shrink: 0; }
+.avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: #EBEBEB;
+  border: 3rpx solid rgba(255,255,255,0.8);
+  box-sizing: border-box;
+}
+.avatar-ph {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  border: 2rpx solid rgba(255,255,255,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.user-mid { flex: 1; }
+.user-name-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+.user-name {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #111;
+}
+.qr-btn {
+  width: 44rpx;
+  height: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.level-tag {
+  display: inline-flex;
+  margin-top: 10rpx;
+  background: #e8f5ec;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+}
+.level-text { font-size: 22rpx; color: #52b26b; }
+.edit-btn {
+  padding: 10rpx 24rpx;
+  border: 1rpx solid #DCDCDC;
+  border-radius: 32rpx;
+}
+.edit-text { font-size: 24rpx; color: #555; }
+
+/* ===== 统计卡片（4列）===== */
+.stats-card {
+  background: #fff;
+  margin-top: 2rpx;
+  padding: 32rpx 16rpx;
+  display: flex;
+  align-items: center;
+}
+.stats-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+.stats-num {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #111;
+  line-height: 1.1;
+}
+.stats-label {
+  font-size: 22rpx;
+  color: #999;
+}
+.stats-divider {
+  width: 1rpx;
+  height: 56rpx;
+  background: #EBEBEB;
+  flex-shrink: 0;
+}
+
+/* ===== 通用卡片 ===== */
+.section-card {
+  background: #fff;
+  margin-top: 16rpx;
+  padding: 32rpx;
+}
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32rpx;
+}
+.section-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #111;
+}
+.section-all {
+  font-size: 24rpx;
+  color: #52b26b;
+}
+
+/* ===== 订单图标行 ===== */
+.order-icons {
+  display: flex;
+  justify-content: space-between;
+}
+.order-icon-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10rpx;
+  flex: 1;
+}
+.order-icon-box {
+  position: relative;
+  width: 80rpx;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.order-badge {
+  position: absolute;
+  top: -6rpx;
+  right: -6rpx;
+  background: #ff4d4f;
+  color: #fff;
+  font-size: 18rpx;
+  min-width: 32rpx;
+  height: 32rpx;
+  line-height: 32rpx;
+  text-align: center;
+  border-radius: 16rpx;
+  padding: 0 8rpx;
+  box-sizing: border-box;
+}
+.order-label {
+  font-size: 22rpx;
+  color: #555;
+  text-align: center;
+}
+
+/* ===== 服务网格（4列×3行）===== */
+.service-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+.service-item {
+  width: 25%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10rpx;
+  padding: 16rpx 0;
+}
+.service-icon-box {
+  width: 80rpx;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.service-label {
+  font-size: 22rpx;
+  color: #444;
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* ===== 菜单卡片 ===== */
+.menu-card {
+  background: #fff;
+  margin-top: 16rpx;
+}
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 32rpx;
+  border-bottom: 1rpx solid #F5F5F5;
+  gap: 20rpx;
+}
+.menu-item:last-child { border-bottom: none; }
+.menu-icon-wrap {
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.menu-text {
+  flex: 1;
+  font-size: 28rpx;
+  color: #222;
+}
+.menu-arrow {
+  font-size: 36rpx;
+  color: #ccc;
+}
+
+/* ===== 退出登录 ===== */
+.logout-btn {
+  margin: 16rpx 32rpx 0;
+  background: #fff;
+  border-radius: 8rpx;
+  padding: 32rpx;
+  text-align: center;
+}
+.logout-text {
+  font-size: 28rpx;
+  color: #ff4d4f;
+}
+
+.safe-bottom { height: 60rpx; }
+
+/* ===== 导购工作台入口 ===== */
+.menu-item-guide {
+  background: linear-gradient(135deg, #e8f5ec 0%, #f0faf3 100%);
+  border-bottom: 2rpx solid #d4edda;
+}
+.menu-text-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+.menu-sub-text {
+  font-size: 22rpx;
+  color: #52b26b;
+}
+.guide-badge-tag {
+  background: #52b26b;
+  color: #fff;
+  font-size: 20rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 20rpx;
+  margin-right: 8rpx;
+  flex-shrink: 0;
+}
+/* 导购工作台纯CSS图标 */
+.guide-wb-icon {
+  position: relative;
+  width: 48rpx;
+  height: 48rpx;
+}
+.gwi-body {
+  position: absolute;
+  bottom: 0; left: 8rpx;
+  width: 32rpx; height: 24rpx;
+  border: 4rpx solid #52b26b;
+  border-radius: 0 0 6rpx 6rpx;
+  border-top: none;
+}
+.gwi-top {
+  position: absolute;
+  top: 6rpx; left: 4rpx;
+  width: 40rpx; height: 18rpx;
+  border: 4rpx solid #52b26b;
+  border-radius: 4rpx;
+}
+.gwi-badge {
+  position: absolute;
+  top: 0; right: 0;
+  width: 14rpx; height: 14rpx;
+  background: #ff4d4f;
+  border-radius: 50%;
+  z-index: 1;
+}

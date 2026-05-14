@@ -1,0 +1,56 @@
+<!-- 视频页 - 参考体验版：搜索+分类Tab+视频网格 -->
+<view class="page">
+
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input" bindtap="goSearch">
+      <text class="s-icon">🔍</text>
+      <text class="s-ph">请输入</text>
+    </view>
+  </view>
+
+  <!-- 分类横向Tab（参考体验版：羊肉精选/牛肉精选/手抓饭系列等） -->
+  <view class="cat-tabs-wrap">
+    <scroll-view scroll-x class="cat-tabs-scroll">
+      <view class="cat-tabs">
+        <view class="cat-tab {{activeCat === item.id ? 'active' : ''}}"
+              wx:for="{{catTabs}}" wx:key="id"
+              bindtap="setCat" data-id="{{item.id}}">
+          <text>{{item.name}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 视频网格 -->
+  <scroll-view scroll-y class="video-scroll" bindscrolltolower="loadMore">
+    <view class="video-grid" wx:if="{{videoList.length > 0}}">
+      <view class="video-card" wx:for="{{videoList}}" wx:key="id" bindtap="playVideo" data-id="{{item.id}}" data-url="{{item.url}}">
+        <view class="vthumb-wrap">
+          <image class="vthumb" src="{{item.cover}}" mode="aspectFill" wx:if="{{item.cover}}"/>
+          <view class="vthumb-ph" wx:else>
+            <text class="vthumb-icon">▶</text>
+          </view>
+          <view class="play-overlay">
+            <text class="play-btn-icon">▶</text>
+          </view>
+        </view>
+        <text class="vtitle">{{item.title}}</text>
+        <text class="vmeta" wx:if="{{item.price}}">¥{{item.price}}</text>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:elif="{{!loading}}">
+      <text class="empty-icon">🎬</text>
+      <text class="empty-txt">暂无视频内容</text>
+    </view>
+
+    <view class="loading-more" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+    <view class="no-more" wx:elif="{{!hasMore && videoList.length > 0}}">
+      <text>— 没有更多了 —</text>
+    </view>
+  </scroll-view>
+
+</view>

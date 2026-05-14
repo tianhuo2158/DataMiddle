@@ -1,0 +1,68 @@
+<!-- pages/member/coupon.wxml -->
+<view class="container">
+
+  <!-- 标签栏 -->
+  <view class="tabs-wrap">
+    <view class="tab-item {{status === item.value ? 'active' : ''}}"
+      wx:for="{{tabs}}" wx:key="value"
+      bindtap="switchTab" data-value="{{item.value}}">
+      <text>{{item.label}}</text>
+    </view>
+  </view>
+
+  <!-- 优惠券列表 -->
+  <scroll-view scroll-y class="list-scroll" bindscrolltolower="loadMore" refresher-enabled="{{true}}" bindrefresherrefresh="onRefresh" refresher-triggered="{{refreshing}}">
+
+    <view class="coupon-list" wx:if="{{coupons.length > 0}}">
+      <view class="coupon-card {{status !== 1 ? 'used' : ''}}" wx:for="{{coupons}}" wx:key="id">
+
+        <!-- 左侧金额 -->
+        <view class="coupon-left">
+          <view class="amount-wrap">
+            <text class="currency">¥</text>
+            <text class="amount">{{item.couponAmount || item.discountAmount || '0'}}</text>
+          </view>
+          <text class="min-amount">满{{item.minimumAmount || item.minAmount || 0}}元可用</text>
+        </view>
+
+        <!-- 锯齿分隔 -->
+        <view class="coupon-sep">
+          <view class="sep-dot top"></view>
+          <view class="sep-dashes"></view>
+          <view class="sep-dot bottom"></view>
+        </view>
+
+        <!-- 右侧信息 -->
+        <view class="coupon-right">
+          <text class="coupon-name">{{item.couponName}}</text>
+          <text class="coupon-type">{{couponTypeMap[item.couponType] || '满减券'}}</text>
+          <text class="coupon-expire">有效期至 {{item.expireTime ? item.expireTime.slice(0,10) : '长期有效'}}</text>
+          <view class="coupon-status-tag" wx:if="{{status !== 1}}">
+            <text>{{status === 2 ? '已使用' : '已过期'}}</text>
+          </view>
+          <view class="use-btn" wx:if="{{status === 1}}" bindtap="goUse" data-id="{{item.id}}" data-amount="{{item.minimumAmount || item.minAmount || 0}}">去使用</view>
+        </view>
+
+        <!-- 失效遮罩 -->
+        <view class="expired-mask" wx:if="{{status !== 1}}"></view>
+
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{!loading && coupons.length === 0}}">
+      <text class="empty-icon">🎫</text>
+      <text class="empty-text">{{status === 1 ? '暂无可用优惠券' : status === 2 ? '暂无已使用记录' : '暂无已过期记录'}}</text>
+      <view class="go-get-btn" wx:if="{{status === 1}}" bindtap="goExchange">去领券</view>
+    </view>
+
+    <!-- 骨架屏 -->
+    <view class="loading-state" wx:if="{{loading && coupons.length === 0}}">
+      <view class="sk-coupon" wx:for="{{[1,2,3]}}" wx:key="*this"></view>
+    </view>
+
+    <view class="no-more" wx:if="{{!hasMore && coupons.length > 0}}"><text>— 没有更多了 —</text></view>
+
+  </scroll-view>
+
+</view>

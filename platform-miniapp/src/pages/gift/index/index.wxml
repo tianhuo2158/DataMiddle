@@ -1,0 +1,10 @@
+<view class="page">
+  <view class="gift-banner">
+    <text class="gift-title">送礼功能</text>
+    <text class="gift-sub">A付款，B填地址，收礼不尴尬</text>
+  </view>
+  <view class="empty-state">
+    <text class="empty-icon">🎁</text>
+    <text class="empty-text">功能即将上线</text>
+  </view>
+</view>

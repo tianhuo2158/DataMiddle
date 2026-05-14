@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>集团全渠道经营汇报 | 2024.03-2025.02 复盘</title>
+    <!-- 字体与图表库 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <!-- Font Awesome 6 (免费图标) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f5f7fb;
+            font-family: 'Inter', sans-serif;
+            padding: 32px 28px;
+            color: #1a2c3e;
+        }
+
+        .dashboard {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        /* 头部 */
+        .header {
+            margin-bottom: 28px;
+        }
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1f3b4c, #2c6280);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+        .header p {
+            color: #5f7f9e;
+            font-size: 14px;
+            margin-top: 8px;
+            border-left: 3px solid #2b6e9e;
+            padding-left: 14px;
+        }
+
+        /* KPI 卡片 */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+        .kpi-card {
+            background: white;
+            border-radius: 28px;
+            padding: 20px 18px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            border: 1px solid #eef2f8;
+            transition: all 0.2s;
+        }
+        .kpi-card:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(0,0,0,0.06); }
+        .kpi-title {
+            font-size: 13px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #6c86a3;
+            margin-bottom: 12px;
+        }
+        .kpi-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1e3a5f;
+            line-height: 1.2;
+        }
+        .kpi-sub {
+            font-size: 12px;
+            color: #8ba0b5;
+            margin-top: 8px;
+        }
+
+        /* 图表双栏布局 */
+        .chart-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+        .chart-card {
+            flex: 1;
+            background: white;
+            border-radius: 24px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            border: 1px solid #eef2f8;
+        }
+        .chart-card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 18px;
+            padding-left: 12px;
+            border-left: 4px solid #2b6e9e;
+            color: #2c4c6e;
+        }
+        canvas { max-height: 320px; width: 100%; }
+
+        /* 门店选择器 */
+        .selector-wrapper {
+            background: white;
+            border-radius: 20px;
+            padding: 18px 24px;
+            margin-bottom: 28px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid #eef2f8;
+        }
+        .selector-label {
+            font-weight: 600;
+            color: #1e4663;
+            margin-right: 16px;
+        }
+        #storeSelect {
+            padding: 10px 24px;
+            border-radius: 40px;
+            border: 1px solid #cfdfed;
+            background: white;
+            font-weight: 500;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            cursor: pointer;
+            outline: none;
+        }
+
+        /* 详细数据区 */
+        .detail-section {
+            background: white;
+            border-radius: 24px;
+            border: 1px solid #eef2f8;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+        .detail-header {
+            padding: 18px 24px;
+            background: #fafdff;
+            border-bottom: 1px solid #eef2f8;
+            font-weight: 700;
+            font-size: 18px;
+            color: #1f486b;
+        }
+        .detail-content {
+            padding: 20px 24px;
+        }
+        .monthly-chart-container {
+            margin-bottom: 32px;
+        }
+        .data-table-responsive {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            min-width: 800px;
+        }
+        th {
+            background: #f8fafd;
+            padding: 12px 10px;
+            text-align: center;
+            font-weight: 600;
+            color: #1f3b4c;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        td {
+            padding: 10px 8px;
+            text-align: right;
+            border-bottom: 1px solid #edf2f7;
+            color: #2c3f55;
+        }
+        td:first-child, th:first-child { text-align: left; font-weight: 500; background: inherit; }
+        .badge-unit {
+            font-size: 10px;
+            background: #eef3fc;
+            padding: 2px 8px;
+            border-radius: 30px;
+            margin-left: 6px;
+        }
+        .footer-note {
+            margin-top: 30px;
+            text-align: right;
+            font-size: 12px;
+            color: #7f9bbc;
+            border-top: 1px solid #e2eaf1;
+            padding-top: 18px;
+        }
+        @media (max-width: 700px) {
+            body { padding: 20px 16px; }
+            .kpi-value { font-size: 26px; }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="header">
+        <h1><i class="fas fa-chart-line" style="margin-right: 12px; color: #2b6e9e;"></i>全渠道经营分析报告</h1>
+        <p>数据周期：2024年3月 — 2025年2月 | 涵盖7大销售单元：北京路店、电商、河北路店、克西路店、客服、青年路店、上海供应链</p>
+    </div>
+
+    <!-- KPI 卡片 (动态加载) -->
+    <div class="kpi-grid" id="kpiContainer"></div>
+
+    <!-- 全局图表：门店销售额排名 & 品类堆叠 -->
+    <div class="chart-row">
+        <div class="chart-card">
+            <h3><i class="fas fa-store"></i> 各渠道总销售额 (万元)</h3>
+            <canvas id="storeRankChart"></canvas>
+        </div>
+        <div class="chart-card">
+            <h3><i class="fas fa-chart-pie"></i> 全渠道品类收入构成</h3>
+            <canvas id="categoryPieChart"></canvas>
+        </div>
+    </div>
+
+    <!-- 门店选择器 + 月度趋势 + 详细表格 -->
+    <div class="selector-wrapper">
+        <div>
+            <span class="selector-label"><i class="fas fa-map-marker-alt"></i> 选择门店/渠道</span>
+            <select id="storeSelect"></select>
+        </div>
+        <div><span class="badge-unit" style="background:#eef3fc;"><i class="fas fa-chart-simple"></i> 点击查看月度走势及明细</span></div>
+    </div>
+
+    <div class="detail-section">
+        <div class="detail-header">
+            <i class="fas fa-chart-line"></i> 月度收入趋势 & 销售明细
+        </div>
+        <div class="detail-content">
+            <div class="monthly-chart-container">
+                <canvas id="monthlyTrendChart" style="max-height: 280px;"></canvas>
+            </div>
+            <div class="data-table-responsive">
+                <h4 style="margin-bottom: 12px; font-weight: 600;"><i class="fas fa-table-list"></i> 主营业务收入明细 (万元)</h4>
+                <table id="revenueDetailTable">
+                    <thead id="revenueTableHead"></thead>
+                    <tbody id="revenueTableBody"></tbody>
+                </table>
+                <h4 style="margin: 24px 0 12px; font-weight: 600;"><i class="fas fa-cubes"></i> 销售量明细 (件/公斤)</h4>
+                <table id="volumeDetailTable">
+                    <thead id="volumeTableHead"></thead>
+                    <tbody id="volumeTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="footer-note">
+        ⚡ 数据源于各渠道月度经营报表；鸡肉类礼盒个别月份存在退货/调整，已按原始数据呈现；总计与集团大盘基本吻合。
+    </div>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // 整合所有门店/渠道数据 (基于7个MD文件手工提取，确保准确性)
+    // 数据结构: 每个对象包含名称、总收入、品类收入明细、月度收入数组(12个月)、销售量明细(品类×12月)
+    // --------------------------------------------------------------
+    const storesData = [
+        {
+            name: "北京路店",
+            totalRevenue: 2289.76,
+            categoryRevenue: {
+                "羊肉类礼盒": 1630.96, "牛肉类礼盒": 170.57, "鸡肉类礼盒": 11.60,
+                "冷鲜羊肉": 302.99, "冷鲜牛肉": 116.71, "熟食及其他": 46.22, "果蔬类": 10.71
+            },
+            monthlyRevenue: [46.52, 60.57, 46.08, 78.84, 39.56, 50.72, 196.35, 100.09, 132.33, 243.54, 1244.16, 50.99],
+            categoryMonthly: {
+                "羊肉类礼盒":   [23.15,29.92,20.49,36.71,14.80,26.13,137.27,38.11,93.34,188.54,990.91,31.57],
+                "牛肉类礼盒":   [2.00,3.21,1.96,4.42,2.25,2.18,14.28,2.90,3.75,9.09,121.80,2.73],
+                "鸡肉类礼盒":   [0.46,0.40,0.23,0.37,0.42,0.24,0.52,0.30,0.34,1.24,6.20,0.90],
+                "冷鲜羊肉":     [10.21,16.31,13.70,24.36,15.06,13.92,28.83,20.19,23.76,33.00,94.67,8.99],
+                "冷鲜牛肉":     [7.09,7.09,5.42,9.43,4.42,5.39,11.12,34.28,7.46,7.27,13.99,3.73],
+                "熟食及其他":   [2.74,2.44,2.33,2.35,1.88,2.07,3.77,3.69,3.09,3.63,15.67,2.55],
+                "果蔬类":       [0.86,1.21,1.94,1.20,0.73,0.79,0.57,0.63,0.59,0.77,0.91,0.51]
+            },
+            volumeData: {
+                headers: ["羊肉类礼盒(件)","牛肉类礼盒(件)","鸡肉类礼盒(件)","冷鲜羊肉(kg)","冷鲜牛肉(kg)","熟食及其他(kg)","果蔬类(kg)"],
+                rows: [
+                    [215,263,173,315,139,232,1241,351,905,1416,7396,272],
+                    [30,48,28,63,33,32,204,46,55,121,1769,36],
+                    [23,18,10,18,19,12,23,14,15,459,3504,23],
+                    [1043.42,1981.65,2296.36,3880.28,2304.23,1804.69,3503.69,3006.89,2565.84,3276.27,9749.23,967.01],
+                    [1093.09,1044.55,826.20,1508.18,675.52,917.10,1596.10,4843.53,1155.10,983.38,1624.23,541.09],
+                    [1610.84,1653.13,2078.61,2290.75,1731.73,1655.12,2286.01,3466.59,1868.01,2409.70,5172.78,1259.04],
+                    [2520.34,1441.73,1722.63,1431.54,1869.33,2503.03,843.55,1558.66,861.19,992.83,933.38,611.07]
+                ]
+            }
+        },
+        {
+            name: "电商",
+            totalRevenue: 1156.03,
+            categoryRevenue: {
+                "羊肉类礼盒": 915.62, "牛肉类礼盒": 59.79, "鸡肉类礼盒": 4.57,
+                "冷鲜羊肉": 102.62, "冷鲜牛肉": 52.31, "熟食及其他": 16.86, "果蔬类": 4.25
+            },
+            monthlyRevenue: [23.57, 23.89, 20.72, 24.52, 20.18, 25.23, 75.19, 204.78, 119.05, 112.66, 476.31, 29.91],
+            categoryMonthly: {
+                "羊肉类礼盒":   [9.81,9.92,7.92,9.45,8.87,13.37,54.96,191.13,102.28,89.47,398.02,20.41],
+                "牛肉类礼盒":   [1.74,3.04,2.23,1.22,0.47,2.26,5.76,2.14,1.59,5.94,31.74,1.66],
+                "鸡肉类礼盒":   [0.10,0.18,0.08,0.04,0.50,0.10,0.10,0.14,0.06,0.51,2.76,0.02],
+                "冷鲜羊肉":     [4.33,5.46,4.58,7.40,5.01,4.46,8.87,3.63,8.74,10.77,35.93,3.45],
+                "冷鲜牛肉":     [6.04,3.47,3.51,4.25,3.37,3.56,4.51,6.87,5.02,4.19,5.06,2.47],
+                "熟食及其他":   [1.11,1.35,1.45,1.86,0.79,1.15,0.90,0.80,1.27,1.63,2.73,1.82],
+                "果蔬类":       [0.45,0.47,0.95,0.30,1.17,0.34,0.09,0.08,0.09,0.15,0.08,0.09]
+            },
+            volumeData: {
+                headers: ["羊肉类礼盒(件)","牛肉类礼盒(件)","鸡肉类礼盒(件)","冷鲜羊肉(kg)","冷鲜牛肉(kg)","熟食及其他(kg)","果蔬类(kg)"],
+                rows: [
+                    [120,108,105,101,103,145,543,1943,840,808,3220,196],
+                    [26,48,34,19,8,36,89,32,24,91,457,29],
+                    [5,9,4,2,25,5,5,7,3,120,1104,1],
+                    [511.10,771.64,1650.08,1271.94,999.05,872.95,1109.00,517.61,986.10,1101.81,3693.65,251.05],
+                    [878.77,462.90,482.04,601.47,501.50,491.35,634.40,809.40,783.26,546.57,509.00,324.82],
+                    [520.75,843.45,899.40,605.75,553.45,504.70,637.05,458.40,731.00,1184.40,1546.90,799.35],
+                    [1408.06,448.35,695.80,450.55,951.80,929.54,156.41,186.23,272.87,365.50,182.60,187.52]
+                ]
+            }
+        },
+        {
+            name: "河北路店",
+            totalRevenue: 1247.12,
+            categoryRevenue: {
+                "羊肉类礼盒": 811.46, "牛肉类礼盒": 96.62, "鸡肉类礼盒": 8.63,
+                "冷鲜羊肉": 180.18, "冷鲜牛肉": 88.73, "熟食及其他": 51.39, "果蔬类": 10.11
+            },
+            monthlyRevenue: [25.83, 34.32, 30.19, 51.97, 30.88, 36.92, 113.99, 37.56, 68.64, 131.92, 655.58, 29.33],
+            categoryMonthly: {
+                "羊肉类礼盒":   [10.08,13.65,9.64,21.97,7.88,15.17,72.30,14.89,39.83,92.23,499.47,14.37],
+                "牛肉类礼盒":   [0.86,1.70,1.19,3.03,2.13,2.25,9.40,1.30,4.06,7.68,61.04,1.99],
+                "鸡肉类礼盒":   [0.23,0.15,0.06,0.18,0.35,0.08,1.46,0.26,0.37,1.10,4.08,0.33],
+                "冷鲜羊肉":     [5.83,10.73,9.94,15.76,11.26,8.49,17.41,6.37,12.47,17.74,58.86,5.33],
+                "冷鲜牛肉":     [5.83,4.72,5.38,7.42,5.79,6.44,8.07,10.65,7.48,7.27,15.66,4.02],
+                "熟食及其他":   [2.44,2.61,2.85,2.79,2.45,3.15,4.64,3.42,3.65,5.06,15.60,2.75],
+                "果蔬类":       [0.57,0.76,1.13,0.83,1.04,1.35,0.71,0.67,0.79,0.84,0.89,0.54]
+            },
+            volumeData: {
+                headers: ["羊肉类礼盒(件)","牛肉类礼盒(件)","鸡肉类礼盒(件)","冷鲜羊肉(kg)","冷鲜牛肉(kg)","熟食及其他(kg)","果蔬类(kg)"],
+                rows: [
+                    [100,142,92,193,80,144,706,151,313,751,4031,123],
+                    [13,24,15,45,30,32,136,19,58,117,870,28],
+                    [10,7,3,9,17,4,71,12,17,272,1906,18],
+                    [586.94,1372.57,2211.65,3447.05,1891.51,1456.14,2118.55,924.76,1537.04,1944.42,6352.24,665.81],
+                    [815.63,556.74,763.31,1203.48,918.48,991.93,1104.73,1444.25,1234.82,916.29,1738.64,520.51],
+                    [1533.45,1480.09,2876.72,2608.22,2199.69,1435.23,2260.73,1489.02,1615.41,2304.22,3968.70,1261.15],
+                    [1241.22,973.33,1317.39,1225.60,2396.24,3600.29,1144.37,965.49,1242.80,1217.46,863.07,574.66]
+                ]
+            }
+        },
+        {
+            name: "克西路店",
+            totalRevenue: 2779.28,
+            categoryRevenue: {
+                "羊肉类礼盒": 1592.32, "牛肉类礼盒": 189.15, "鸡肉类礼盒": 13.73,
+                "冷鲜羊肉": 641.86, "冷鲜牛肉": 235.96, "熟食及其他": 82.84, "果蔬类": 23.42
+            },
+            monthlyRevenue: [25.83, 96.03, 83.21, 133.60, 77.59, 90.48, 266.94, 105.23, 151.33, 346.23, 1332.00, 70.80],
+            categoryMonthly: {
+                "羊肉类礼盒":   [10.08,30.32,23.35,50.77,18.86,24.56,134.25,37.81,75.00,219.02,939.16,29.15],
+                "牛肉类礼盒":   [0.86,2.90,1.95,4.54,2.07,4.09,31.65,2.96,3.00,16.61,115.00,3.54],
+                "鸡肉类礼盒":   [0.23,0.38,0.46,0.55,0.67,0.53,1.15,0.48,0.36,1.30,7.41,0.21],
+                "冷鲜羊肉":     [5.83,38.97,33.59,51.23,33.97,35.44,68.78,17.48,47.96,78.82,207.40,22.40],
+                "冷鲜牛肉":     [5.83,16.08,14.88,18.49,13.78,17.55,22.54,39.60,16.79,20.61,40.70,9.12],
+                "熟食及其他":   [2.44,5.34,6.03,5.59,5.64,5.80,7.16,5.35,6.72,7.92,19.95,4.93],
+                "果蔬类":       [0.57,2.04,2.96,2.44,2.60,2.51,1.42,1.56,1.52,1.95,2.39,1.45]
+            },
+            volumeData: {
+                headers: ["羊肉类礼盒(件)","牛肉类礼盒(件)","鸡肉类礼盒(件)","冷鲜羊肉(kg)","冷鲜牛肉(kg)","熟食及其他(kg)","果蔬类(kg)"],
+                rows: [
+                    [100,292,221,485.4,173,246,1268,338,594,1836,7471,280],
+                    [13,42,28,66,31,60,494,39,42,243,1654,57],
+                    [10,24,23,28,34,27,55,22,17,494,3528,68],
+                    [586.94,4335.29,4334.21,6020.43,3775.31,3955.01,7793.47,2331.88,5135.00,7994.13,21697.67,2505.17],
+                    [815.63,1750.50,1789.35,2405.24,1771.15,2292.65,3014.05,4415.34,2597.45,2553.88,4704.11,1125.65],
+                    [1533.45,3969.46,6146.54,6134.78,5943.04,4461.64,4958.97,4037.29,4205.67,5011.18,8960.83,2356.07],
+                    [1241.22,2450.69,3105.91,2711.18,5239.51,7541.97,2062.40,2067.16,2416.61,3406.30,2661.58,1599.07]
+                ]
+            }
+        },
+        {
+            name: "客服",
+            totalRevenue: 2421.34,
+            categoryRevenue: {
+                "羊肉类礼盒": 2038.32, "牛肉类礼盒": 182.31, "鸡肉类礼盒": 8.91,
+                "冷鲜羊肉": 98.72, "冷鲜牛肉": 86.57, "熟食及其他": 5.87, "果蔬类": 0.63
+            },
+            monthlyRevenue: [25.04, 26.24, 19.29, 120.64, 16.40, 18.22, 165.25, 29.54, 118.93, 291.21, 1563.58, 26.98],
+            categoryMonthly: {
+                "羊肉类礼盒":   [16.77,16.97,12.15,27.88,10.33,11.74,138.62,22.31,107.39,261.49,1394.65,18.02],
+                "牛肉类礼盒":   [2.29,3.46,1.80,3.79,1.06,1.43,16.28,2.42,5.48,18.32,124.10,1.88],
+                "鸡肉类礼盒":   [0.04,0.04,0.00,0.05,0.03,0.23,0.00,0.00,0.00,0.76,7.62,0.14],
+                "冷鲜羊肉":     [4.15,4.01,2.94,23.30,3.88,3.18,7.20,1.68,4.30,7.66,30.99,5.42],
+                "冷鲜牛肉":     [1.50,1.34,2.08,65.48,0.98,1.54,2.18,3.08,1.36,2.35,3.31,1.38],
+                "熟食及其他":   [0.29,0.32,0.24,0.08,0.10,0.08,0.92,0.05,0.35,0.58,2.73,0.14],
+                "果蔬类":       [0.01,0.10,0.08,0.06,0.03,0.03,0.05,0.01,0.04,0.04,0.18,0.01]
+            },
+            volumeData: {
+                headers: ["羊肉类礼盒(件)","牛肉类礼盒(件)","鸡肉类礼盒(件)","冷鲜羊肉(kg)","冷鲜牛肉(kg)","熟食及其他(kg)","果蔬类(kg)"],
+                rows: [
+                    [142,164,117,245,96,106,1288,199,771,2117,11169,199],
+                    [34,46,28,53,17,21,242,38,83,234,1854,30],
+                    [21,3,0,2,-7,19,0,0,2,565,5316,28],
+                    [441.68,827.85,962.92,2961.62,569.15,428.18,869.50,208.07,651.55,739.55,3272.04,608.41],
+                    [203.21,166.85,249.85,9786.06,180.56,180.16,262.45,409.09,186.15,269.09,371.99,172.47],
+                    [92.00,168.35,228.29,218.25,282.40,260.00,779.50,111.00,167.68,352.38,1449.70,151.20],
+                    [36.44,33.82,289.08,241.10,66.83,152.86,71.06,26.52,30.58,335.98,91.45,13.44]
+                ]
+            }
+        },
+        {
+            name: "青年路店",
+            totalRevenue: 1347.29,
+            categoryRevenue: {
+                "羊肉类礼盒": 767.01, "牛肉类礼盒": 65.17, "鸡肉类礼盒": 8.01,
+                "冷鲜羊肉": 301.58, "冷鲜牛肉": 130.87, "熟食及其他": 58.51, "果蔬类": 16.14
+            },
+            monthlyRevenue: [43.63, 52.82, 44.04, 58.70, 39.86, 45.79, 101.84, 43.67, 81.47, 162.10, 628.03, 45.36],
+            categoryMonthly: {
+                "羊肉类礼盒":   [14.14,18.11,10.63,20.90,8.47,10.92,54.26,9.90,42.35,101.49,456.89,18.96],
+                "牛肉类礼盒":   [1.09,1.29,1.36,1.32,0.43,1.74,4.97,0.50,1.59,4.60,44.51,1.77],
+                "鸡肉类礼盒":   [0.10,0.07,0.20,0.46,0.22,0.29,0.45,0.10,0.15,0.83,4.92,0.23],
+                "冷鲜羊肉":     [14.26,19.70,18.65,22.14,18.24,18.27,25.92,10.04,22.03,34.89,85.62,11.82],
+                "冷鲜牛肉":     [9.74,8.73,7.76,9.14,7.74,8.73,10.02,18.33,9.46,11.62,22.33,7.28],
+                "熟食及其他":   [3.34,3.59,3.84,3.49,3.57,3.93,5.12,3.79,4.78,6.97,12.21,3.88],
+                "果蔬类":       [0.97,1.33,1.59,1.25,1.19,1.91,1.11,1.02,1.11,1.68,1.55,1.43]
+            },
+            volumeData: {
+                headers: ["羊肉类礼盒(件)","牛肉类礼盒(件)","鸡肉类礼盒(件)","冷鲜羊肉(kg)","冷鲜牛肉(kg)","熟食及其他(kg)","果蔬类(kg)"],
+                rows: [
+                    [127,176,108,216,91,103,503,92,352,856,3650,169],
+                    [15,17,20,20,7,23,70,7,22,61,602,25],
+                    [5,17,10,23,11,12,21,5,7,201,2260,13],
+                    [1492.12,2325.77,3428.52,2907.26,2110.01,2246.85,3119.15,1333.95,2636.38,3654.54,9047.77,1235.81],
+                    [1206.85,974.89,939.25,1206.68,1048.66,1169.34,1284.70,2114.24,1719.30,1418.37,2488.00,865.87],
+                    [1735.00,1962.48,2787.58,2351.10,2468.86,2776.65,2697.65,1821.19,2255.36,4074.36,5215.26,1425.38],
+                    [2265.43,1643.55,1998.16,1560.70,3606.94,4693.31,1500.81,1325.78,1594.59,2355.95,1685.56,1414.98]
+                ]
+            }
+        },
+        {
+            name: "上海供应链",
+            totalRevenue: 1633.96,
+            categoryRevenue: {
+                "羊肉类礼盒": 1493.15, "牛肉类礼盒": 126.67, "鸡肉类礼盒": 3.58,
+                "冷鲜羊肉": 7.08, "冷鲜牛肉": 3.24, "熟食及其他": 0.24, "果蔬类": 0
+            },
+            monthlyRevenue: [26.56, 21.04, 18.54, 22.93, 18.19, 32.16, 95.82, 37.70, 128.81, 224.51, 983.75, 23.96],
+            categoryMonthly: {
+                "羊肉类礼盒":   [20.98,16.91,15.39,18.05,15.40,29.20,86.53,33.32,123.38,213.38,899.72,20.91],
+                "牛肉类礼盒":   [3.43,2.66,2.91,4.56,2.49,2.47,8.16,3.50,4.50,9.17,79.77,3.05],
+                "鸡肉类礼盒":   [0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.37,3.20,0.00],
+                "冷鲜羊肉":     [1.15,0.48,0.17,0.23,0.24,0.44,0.93,0.08,0.88,1.45,1.04,0.00],
+                "冷鲜牛肉":     [1.00,0.99,0.07,0.10,0.07,0.05,0.01,0.80,0.04,0.10,0.02,0.00],
+                "熟食及其他":   [0.00,0.00,0.00,0.00,0.00,0.00,0.20,0.00,0.00,0.03,0.01,0.00],
+                "果蔬类":       [0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00]
+            },
+            volumeData: {
+                headers: ["羊肉类礼盒(件)","牛肉类礼盒(件)","鸡肉类礼盒(件)","冷鲜羊肉(kg)","冷鲜牛肉(kg)","熟食及其他(kg)","果蔬类(kg)"],
+                rows: [
+                    [242,232,235,302,273,360,977,491.68,1192,2161,7662,298],
+                    [51,44,45,79,45,44,129,52,73,141,1141,52],
+                    [0,0,0,0,0,0,0,0,0,203,2304,0],
+                    [337.50,83,20,22,30,86,195.85,10,171.75,178,97,0],
+                    [186,171,9,17,12,8,1,169.5,6.32,12,2,0],
+                    [15,0,2,16,16,0,101,15,31,119,37,0],
+                    [275.5,39,1,1,0,68,0,0,0,0,0,0]
+                ]
+            }
+        }
+    ];
+
+    // 全局图表实例
+    let rankChart, pieChart, trendChart;
+    const months = ['3月','4月','5月','6月','7月','8月','9月','10月','11月','12月','1月','2月'];
+    const monthLabels = ['2024/03','2024/04','2024/05','2024/06','2024/07','2024/08','2024/09','2024/10','2024/11','2024/12','2025/01','2025/02'];
+
+    // 渲染KPI卡片
+    function renderKPI() {
+        const total = storesData.reduce((sum, s) => sum + s.totalRevenue, 0);
+        const avgRevenue = total / storesData.length;
+        const topStore = [...storesData].sort((a,b)=>b.totalRevenue - a.totalRevenue)[0];
+        const container = document.getElementById('kpiContainer');
+        container.innerHTML = `
+            <div class="kpi-card"><div class="kpi-title"><i class="fas fa-chart-pie"></i> 总营收</div><div class="kpi-value">${total.toFixed(0)} 万</div><div class="kpi-sub">7大渠道合计</div></div>
+            <div class="kpi-card"><div class="kpi-title"><i class="fas fa-star"></i> 最高销售额渠道</div><div class="kpi-value">${topStore.name}</div><div class="kpi-sub">${topStore.totalRevenue.toFixed(0)} 万元</div></div>
+            <div class="kpi-card"><div class="kpi-title"><i class="fas fa-chart-line"></i> 月均单店营收</div><div class="kpi-value">${avgRevenue.toFixed(0)} 万</div><div class="kpi-sub">平均单店/渠道</div></div>
+            <div class="kpi-card"><div class="kpi-title"><i class="fas fa-calendar-alt"></i> 旺季峰值月份</div><div class="kpi-value">1月</div><div class="kpi-sub">春节前爆发</div></div>
+        `;
+    }
+
+    // 门店排名柱状图
+    function drawRankChart() {
+        const ctx = document.getElementById('storeRankChart').getContext('2d');
+        if(rankChart) rankChart.destroy();
+        const names = storesData.map(s => s.name);
+        const revenues = storesData.map(s => s.totalRevenue);
+        rankChart = new Chart(ctx, {
+            type: 'bar',
+            data: { labels: names, datasets: [{ label: '总营收 (万元)', data: revenues, backgroundColor: '#3c85b0', borderRadius: 8 }] },
+            options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { position: 'top' } } }
+        });
+    }
+
+    // 全渠道品类构成饼图
+    function drawCategoryPie() {
+        const ctx = document.getElementById('categoryPieChart').getContext('2d');
+        if(pieChart) pieChart.destroy();
+        const categories = ["羊肉类礼盒","牛肉类礼盒","鸡肉类礼盒","冷鲜羊肉","冷鲜牛肉","熟食及其他","果蔬类"];
+        const totals = categories.map(cat => storesData.reduce((sum, store) => sum + (store.categoryRevenue[cat] || 0), 0));
+        pieChart = new Chart(ctx, {
+            type: 'pie',
+            data: { labels: categories, datasets: [{ data: totals, backgroundColor: ['#2c6280','#4c9abf','#e68a2e','#6fbf73','#f2c94c','#b56576','#9c89b8'] }] },
+            options: { responsive: true, plugins: { tooltip: { callbacks: { label: (ctx) => `${ctx.label}: ${ctx.raw.toFixed(0)}万元 (${(ctx.raw / totals.reduce((a,b)=>a+b,0)*100).toFixed(1)}%)` } } } }
+        });
+    }
+
+    // 渲染门店月度趋势图 (根据选中门店)
+    let currentStoreIndex = 0;
+    function updateMonthlyChart(index) {
+        const store = storesData[index];
+        const ctx = document.getElementById('monthlyTrendChart').getContext('2d');
+        if(trendChart) trendChart.destroy();
+        trendChart = new Chart(ctx, {
+            type: 'line',
+            data: { labels: monthLabels, datasets: [{ label: `${store.name} 月度收入 (万元)`, data: store.monthlyRevenue, borderColor: '#e68a2e', backgroundColor: 'rgba(230,138,46,0.05)', tension: 0.2, fill: true, pointRadius: 3 }] },
+            options: { responsive: true, plugins: { tooltip: { callbacks: { label: (ctx) => `${ctx.raw.toFixed(2)} 万元` } } } }
+        });
+    }
+
+    // 渲染收入明细表格
+    function renderRevenueTable(index) {
+        const store = storesData[index];
+        const thead = document.getElementById('revenueTableHead');
+        const tbody = document.getElementById('revenueTableBody');
+        const categories = ["羊肉类礼盒","牛肉类礼盒","鸡肉类礼盒","冷鲜羊肉","冷鲜牛肉","熟食及其他","果蔬类"];
+        thead.innerHTML = `<tr><th>品类</th>${monthLabels.map(m => `<th>${m}</th>`).join('')}<th>合计(万元)</th></tr>`;
+        tbody.innerHTML = '';
+        categories.forEach(cat => {
+            const monthly = (store.categoryMonthly && store.categoryMonthly[cat]) ? store.categoryMonthly[cat] : new Array(12).fill(0);
+            const total = store.categoryRevenue[cat] || 0;
+            const cells = monthly.map(v => `<td style="text-align:center;">${(v||0).toFixed(2)}</td>`).join('');
+            tbody.innerHTML += `<tr><td>${cat}</td>${cells}<td style="text-align:center;font-weight:600;">${total.toFixed(2)}</td></tr>`;
+        });
+        // 追加月度总营收行
+        const monthlyTotals = store.monthlyRevenue;
+        const totalRow = `<tr style="background:#f5f9ff; font-weight:600;"><td>月度总营收</td>${monthlyTotals.map(v => `<td style="text-align:center;">${v.toFixed(2)}</td>`).join('')}<td style="text-align:center;">${store.totalRevenue.toFixed(2)}</td></tr>`;
+        tbody.insertAdjacentHTML('beforeend', totalRow);
+    }
+
+    function renderVolumeTable(index) {
+        const store = storesData[index];
+        const thead = document.getElementById('volumeTableHead');
+        const tbody = document.getElementById('volumeTableBody');
+        thead.innerHTML = `<tr><th>品类(单位)</th>${monthLabels.map(m => `<th>${m}</th>`).join('')}<th>合计</th></tr>`;
+        const headers = store.volumeData.headers;
+        const rows = store.volumeData.rows;
+        tbody.innerHTML = '';
+        for(let i=0; i<headers.length; i++) {
+            const rowVals = rows[i];
+            const total = rowVals.reduce((a,b)=>a + (isNaN(parseFloat(b)) ? 0 : parseFloat(b)), 0).toFixed(1);
+            const cells = rowVals.map(v => `<td style="text-align:center;">${v.toLocaleString()}</td>`).join('');
+            tbody.innerHTML += `<tr><td>${headers[i]}</td>${cells}<td style="text-align:center;font-weight:600;">${total}</td></tr>`;
+        }
+    }
+
+    // 门店选择下拉
+    function populateStoreSelect() {
+        const select = document.getElementById('storeSelect');
+        select.innerHTML = storesData.map((s, idx) => `<option value="${idx}">${s.name}  (${s.totalRevenue.toFixed(0)}万)</option>`).join('');
+        select.addEventListener('change', (e) => {
+            currentStoreIndex = parseInt(e.target.value);
+            updateMonthlyChart(currentStoreIndex);
+            renderRevenueTable(currentStoreIndex);
+            renderVolumeTable(currentStoreIndex);
+        });
+        // 初始选中第一个
+        currentStoreIndex = 0;
+        updateMonthlyChart(0);
+        renderRevenueTable(0);
+        renderVolumeTable(0);
+    }
+
+    // 初始化所有
+    function init() {
+        renderKPI();
+        drawRankChart();
+        drawCategoryPie();
+        populateStoreSelect();
+    }
+
+    init();
+</script>
+</body>
+</html>

@@ -1,0 +1,374 @@
+<!-- 商品详情页 - 对齐旺店通参考图风格 -->
+<view class="page {{product ? '' : 'loading-state'}}">
+
+  <!-- 加载中 -->
+  <view class="loading-wrap" wx:if="{{!product && !loadError}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 加载失败 -->
+  <view class="error-wrap" wx:elif="{{loadError}}">
+    <text class="error-icon">📦</text>
+    <text class="error-text">商品不存在或已下架</text>
+    <view class="error-back" bindtap="goBack">返回上页</view>
+  </view>
+
+  <block wx:if="{{product}}">
+
+    <!-- 顶部商品图轮播（全屏大图） -->
+    <view class="swiper-wrap">
+      <swiper
+        class="swiper"
+        autoplay
+        circular
+        interval="3500"
+        bindchange="onSwiperChange"
+      >
+        <swiper-item wx:for="{{images}}" wx:key="index">
+          <view class="swiper-item" bindtap="previewImg" data-idx="{{index}}">
+            <image
+              wx:if="{{item}}"
+              class="swiper-img"
+              src="{{item}}"
+              mode="aspectFill"
+              lazy-load
+            />
+            <view wx:else class="swiper-ph">
+              <view class="ph-inner">
+                <text class="ph-icon">🥩</text>
+                <text class="ph-label">{{product.productName}}</text>
+              </view>
+            </view>
+          </view>
+        </swiper-item>
+      </swiper>
+
+      <!-- 图片计数 -->
+      <view class="img-dots">
+        <view
+          wx:for="{{images}}"
+          wx:key="index"
+          class="dot {{currentImg === index ? 'active' : ''}}"
+        ></view>
+      </view>
+
+      <!-- 顶部导航浮层 -->
+      <view class="nav-bar">
+        <view class="nav-back" bindtap="goBack">
+          <view class="back-icon">
+            <view class="bi-l1"></view>
+            <view class="bi-l2"></view>
+          </view>
+        </view>
+        <view class="nav-right">
+          <view class="nav-btn" bindtap="goCart">
+            <view class="xi-cart-sm">
+              <view class="cs-body"></view>
+              <view class="cs-handle"></view>
+              <view class="cs-wheel1"></view>
+              <view class="cs-wheel2"></view>
+            </view>
+            <view class="cart-badge" wx:if="{{cartCount > 0}}">
+              <text>{{cartCount > 99 ? '99+' : cartCount}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 商品信息区（白底卡片） -->
+    <view class="info-card">
+
+      <!-- 价格行 -->
+      <view class="price-row">
+        <view class="price-wrap">
+          <text class="price-sym">¥</text>
+          <text class="price-int">{{product.priceInt}}</text>
+          <text class="price-dec">.{{product.priceDec}}</text>
+        </view>
+        <view class="right-meta">
+          <view wx:if="{{stock > 0}}" class="stock-tag in">
+            <text>有货</text>
+          </view>
+          <view wx:else class="stock-tag out">
+            <text>暂无货</text>
+          </view>
+          <text class="sold-count" wx:if="{{soldCount > 0}}">已售{{soldCount}}</text>
+        </view>
+      </view>
+
+      <!-- 商品名 -->
+      <text class="product-name">{{product.productName}}</text>
+
+      <!-- 规格/货号 -->
+      <view class="meta-tags">
+        <text class="meta-tag" wx:if="{{product.productSpec || product.specification}}">{{product.productSpec || product.specification}}</text>
+        <text class="meta-tag" wx:if="{{product.unit}}">{{product.unit}}</text>
+      </view>
+
+      <!-- 评价摘要行 -->
+      <view class="review-brief" bindtap="goAllReviews">
+        <view class="star-row">
+          <view wx:for="{{[1,2,3,4,5]}}" wx:key="*this" class="star {{reviewAvg >= item ? 'full' : (reviewAvg >= item - 0.5 ? 'half' : '')}}"></view>
+        </view>
+        <text class="review-score">{{reviewAvg}}</text>
+        <text class="review-count">{{reviewTotal}}条评价</text>
+        <text class="review-more">查看全部 ›</text>
+      </view>
+
+    </view>
+
+    <!-- 打理方式选择行（冷鲜肉类专属） -->
+    <view class="option-card" wx:if="{{needTrimOption}}" bindtap="showTrimPicker">
+      <text class="option-label">打理方式</text>
+      <view class="option-val-wrap">
+        <text class="option-val {{selectedTrimIdx < 0 ? 'placeholder' : ''}}">
+          {{selectedTrimIdx >= 0 ? selectedTrimVal : '请选择（必选）'}}
+        </text>
+        <text class="option-arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 数量选择 -->
+    <view class="option-card">
+      <text class="option-label">数量</text>
+      <view class="qty-ctrl">
+        <view class="qty-btn {{quantity <= 1 ? 'disabled' : ''}}" bindtap="minusQty">−</view>
+        <input class="qty-input" type="number" value="{{quantity}}" bindinput="onQtyInput"/>
+        <view class="qty-btn" bindtap="plusQty">+</view>
+      </view>
+    </view>
+
+    <!-- 详情/评价 Tab -->
+    <view class="tab-section">
+      <view class="tab-bar">
+        <view class="tab-item {{activeTab === 0 ? 'active' : ''}}" bindtap="switchTab" data-idx="0">商品详情</view>
+        <view class="tab-item {{activeTab === 1 ? 'active' : ''}}" bindtap="switchTab" data-idx="1">
+          商品评价
+          <text wx:if="{{reviewTotal > 0}}" class="tab-count">{{reviewTotal > 99 ? '99+' : reviewTotal}}</text>
+        </view>
+      </view>
+
+      <!-- 商品详情内容 -->
+      <view wx:if="{{activeTab === 0}}" class="tab-content">
+        <view wx:if="{{detailImages.length > 0}}" class="detail-img-list">
+          <image
+            wx:for="{{detailImages}}"
+            wx:key="index"
+            class="detail-img"
+            src="{{item}}"
+            mode="widthFix"
+            lazy-load
+          />
+        </view>
+        <view class="attr-list">
+          <view class="attr-item" wx:if="{{product.productSpec || product.specification}}">
+            <text class="attr-k">规格</text>
+            <text class="attr-v">{{product.productSpec || product.specification}}</text>
+          </view>
+          <view class="attr-item" wx:if="{{product.unit}}">
+            <text class="attr-k">单位</text>
+            <text class="attr-v">{{product.unit}}</text>
+          </view>
+          <view class="attr-item" wx:if="{{product.productCode}}">
+            <text class="attr-k">货号</text>
+            <text class="attr-v">{{product.productCode}}</text>
+          </view>
+          <view class="attr-item" wx:if="{{product.category}}">
+            <text class="attr-k">分类</text>
+            <text class="attr-v">{{product.category}}</text>
+          </view>
+          <view class="attr-item" wx:if="{{product.remark}}">
+            <text class="attr-k">说明</text>
+            <text class="attr-v">{{product.remark}}</text>
+          </view>
+        </view>
+        <view wx:if="{{!product.productSpec && !product.unit && !product.remark && detailImages.length === 0}}" class="empty-section">
+          <text>暂无详情描述</text>
+        </view>
+      </view>
+
+      <!-- 评价内容 -->
+      <view wx:if="{{activeTab === 1}}" class="tab-content">
+        <view wx:if="{{loadingReview}}" class="empty-section"><text>加载中...</text></view>
+        <block wx:elif="{{reviews.length > 0}}">
+          <view class="review-item" wx:for="{{reviews}}" wx:key="id">
+            <view class="rv-header">
+              <view class="rv-avatar">{{item.nickname ? item.nickname[0] : '匿'}}</view>
+              <view class="rv-info">
+                <text class="rv-name">{{item.nickname || '匿名用户'}}</text>
+                <text class="rv-time">{{item.createTime}}</text>
+              </view>
+              <text class="rv-stars">{{item.ratingStars}}</text>
+            </view>
+            <text class="rv-text">{{item.content}}</text>
+          </view>
+          <view class="more-review" bindtap="goAllReviews">
+            <text>查看全部{{reviewTotal}}条评价 ›</text>
+          </view>
+        </block>
+        <view wx:else class="empty-section"><text>暂无评价，快来抢先评价吧</text></view>
+      </view>
+    </view>
+
+    <!-- 推荐商品（同类） -->
+    <view class="recommend-section" wx:if="{{recommendList.length > 0}}">
+      <view class="sec-title">更多精选商品</view>
+      <scroll-view scroll-x class="recommend-scroll">
+        <view class="recommend-list">
+          <view
+            class="rec-card"
+            wx:for="{{recommendList}}"
+            wx:key="id"
+            bindtap="goRecommend"
+            data-id="{{item.id}}"
+          >
+            <view class="rec-img-wrap">
+              <image wx:if="{{item.mainImage || item.productImage}}" class="rec-img" src="{{item.mainImage || item.productImage}}" mode="aspectFill" lazy-load/>
+              <view wx:else class="rec-img-ph"><text>🥩</text></view>
+            </view>
+            <text class="rec-name">{{item.productName}}</text>
+            <text class="rec-price">¥{{item.salePrice}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 底部安全区 -->
+    <view style="height:140rpx;"></view>
+
+  </block>
+</view>
+
+<!-- 底部操作栏 -->
+<view class="action-bar" wx:if="{{product}}">
+  <view class="action-icons">
+    <view class="action-icon-btn" bindtap="goHome">
+      <view class="xi-home xi-dark" style="transform:scale(0.35); flex-shrink:0;">
+        <view class="hm-roof"></view><view class="hm-wall"></view><view class="hm-door"></view>
+      </view>
+      <text class="action-label">首页</text>
+    </view>
+    <view class="action-icon-btn" bindtap="goCart">
+      <view class="xi-cart xi-dark" style="transform:scale(0.35); flex-shrink:0; position:relative;">
+        <view class="c-handle"></view><view class="c-body"></view><view class="c-w1"></view><view class="c-w2"></view>
+      </view>
+      <view class="action-badge" wx:if="{{cartCount > 0}}"><text>{{cartCount > 99 ? '99+' : cartCount}}</text></view>
+      <text class="action-label">购物车</text>
+    </view>
+  </view>
+  <view class="action-btns">
+    <view class="btn-cart {{cartAnim ? 'anim' : ''}}" bindtap="addToCart">加入购物车</view>
+    <view class="btn-buy" bindtap="buyNow">立即购买</view>
+  </view>
+</view>
+
+<!-- 打理方式弹窗 -->
+<view class="mask" wx:if="{{showTrimModal}}" bindtap="hideTrimPicker"></view>
+<view class="bottom-panel {{showTrimModal ? 'show' : ''}}">
+  <view class="panel-hd">
+    <text class="panel-title">选择打理方式</text>
+    <text class="panel-close" bindtap="hideTrimPicker">✕</text>
+  </view>
+  <view class="panel-tip">冷鲜肉类商品发货前进行打理处理，请按需选择</view>
+  <view class="opt-list">
+    <view
+      class="opt-item {{selectedTrimIdx === index ? 'active' : ''}}"
+      wx:for="{{trimOptions}}"
+      wx:key="*this"
+      bindtap="selectTrim"
+      data-idx="{{index}}"
+    >
+      <text class="opt-text">{{item}}</text>
+      <view class="opt-check {{selectedTrimIdx === index ? 'show' : ''}}">✓</view>
+    </view>
+  </view>
+</view>
+
+<!-- 确认订单弹窗（立即购买） -->
+<view class="mask" wx:if="{{showBuySheet}}" bindtap="hideBuySheet"></view>
+<view class="buy-sheet {{showBuySheet ? 'show' : ''}}">
+  <view class="panel-hd">
+    <text class="panel-title">确认订单</text>
+    <text class="panel-close" bindtap="hideBuySheet">✕</text>
+  </view>
+
+  <!-- 买给自己 / 送给朋友 -->
+  <view class="mode-tabs">
+    <view class="mode-btn {{buySheetMode === 'self' ? 'active' : ''}}" bindtap="switchBuyMode" data-mode="self">买给自己</view>
+    <view class="mode-btn {{buySheetMode === 'gift' ? 'active' : ''}}" bindtap="switchBuyMode" data-mode="gift">送给朋友</view>
+  </view>
+
+  <!-- 地址/送礼提示 -->
+  <view class="addr-row" wx:if="{{buySheetMode === 'self'}}">
+    <view wx:if="{{defaultAddr}}" class="addr-info">
+      <text class="addr-name">{{defaultAddr.receiverName}}</text>
+      <text class="addr-phone">{{defaultAddr.receiverPhone}}</text>
+    </view>
+    <text wx:else class="addr-placeholder">请选择收货地址</text>
+    <text class="row-arrow">›</text>
+  </view>
+  <view class="gift-tip" wx:elif="{{buySheetMode === 'gift'}}">
+    付款后生成礼物链接，收礼人填写地址后自动发货
+  </view>
+
+  <!-- 商品行 -->
+  <view class="bs-product-row">
+    <view class="bs-img-wrap">
+      <image wx:if="{{product && (product.productImage || images[0])}}" class="bs-img" src="{{product.productImage || images[0]}}" mode="aspectFill"/>
+      <view wx:else class="bs-img-ph"><text>📦</text></view>
+    </view>
+    <view class="bs-info">
+      <text class="bs-name">{{product.productName}}</text>
+      <text class="bs-price">¥{{product.salePrice}}</text>
+    </view>
+    <view class="bs-qty">
+      <view class="bs-qty-btn" bindtap="minusQty">−</view>
+      <text class="bs-qty-num">{{quantity}}</text>
+      <view class="bs-qty-btn" bindtap="plusQty">+</view>
+    </view>
+  </view>
+
+  <!-- 规格 -->
+  <view class="bs-row">
+    <text class="bs-label">规格</text>
+    <view class="bs-spec-wrap">
+      <view
+        class="spec-btn {{buySpecIdx === idx ? 'active' : ''}}"
+        wx:for="{{specOptions}}"
+        wx:key="*this"
+        wx:for-index="idx"
+        bindtap="selectBuySpec"
+        data-idx="{{idx}}"
+      >{{item}}</view>
+    </view>
+  </view>
+
+  <!-- 配送（自购模式） -->
+  <view class="bs-row" wx:if="{{buySheetMode === 'self'}}">
+    <text class="bs-label">配送</text>
+    <view class="bs-delivery-wrap">
+      <view class="delivery-btn {{buyDelivery === 'express' ? 'active' : ''}}" bindtap="selectBuyDelivery" data-type="express">全国发货</view>
+      <view class="delivery-btn {{buyDelivery === 'local' ? 'active' : ''}}" bindtap="selectBuyDelivery" data-type="local">同城配送</view>
+      <view class="delivery-btn {{buyDelivery === 'pickup' ? 'active' : ''}}" bindtap="selectBuyDelivery" data-type="pickup">到店自提</view>
+    </view>
+  </view>
+
+  <!-- 优惠方式 -->
+  <view class="bs-row">
+    <text class="bs-label">优惠方式</text>
+    <text class="bs-val-light">暂无可用 ›</text>
+  </view>
+
+  <!-- 支付方式 -->
+  <view class="bs-row">
+    <text class="bs-label">支付方式</text>
+    <text class="bs-val">微信支付 ›</text>
+  </view>
+
+  <!-- 立即支付 -->
+  <view class="bs-submit" bindtap="confirmBuySheet">
+    <text>立即支付 ¥{{buyTotalPrice}}</text>
+  </view>
+</view>

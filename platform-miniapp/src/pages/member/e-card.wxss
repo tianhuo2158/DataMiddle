@@ -1,0 +1,27 @@
+@import "/static/icons/icon-library.wxss";
+.page { background: #f5f5f5; min-height: 100vh; }
+.page-header { background: #fff; padding: 48rpx 32rpx 32rpx; display: flex; flex-direction: column; align-items: center; gap: 16rpx; }
+.page-title { font-size: 36rpx; font-weight: 700; color: #111; }
+.page-sub { font-size: 24rpx; color: #999; }
+.ecard-display { padding: 24rpx; }
+.ecard-bg { background: linear-gradient(135deg, #1a1a1a 0%, #444 100%); border-radius: 20rpx; padding: 40rpx; min-height: 220rpx; position: relative; }
+.ecard-brand { font-size: 32rpx; font-weight: 700; color: #fff; letter-spacing: 4rpx; }
+.ecard-no-row { margin: 32rpx 0 24rpx; }
+.ecard-no { font-size: 30rpx; color: rgba(255,255,255,0.9); letter-spacing: 4rpx; font-family: monospace; }
+.ecard-bottom-row { display: flex; align-items: flex-end; justify-content: space-between; }
+.ecard-label-small { font-size: 18rpx; color: rgba(255,255,255,0.6); display: block; margin-bottom: 4rpx; }
+.ecard-holder { font-size: 24rpx; color: #fff; font-weight: 600; }
+.ecard-expire { font-size: 24rpx; color: #fff; }
+.ecard-level-tag { background: rgba(255,255,255,0.2); color: #fff; padding: 6rpx 16rpx; border-radius: 20rpx; font-size: 22rpx; }
+.card-stats { background: #fff; margin: 0 0 16rpx; display: flex; }
+.card-stat-item { flex: 1; text-align: center; padding: 32rpx 16rpx; }
+.csi-num { display: block; font-size: 36rpx; font-weight: 700; color: #111; margin-bottom: 6rpx; }
+.csi-label { font-size: 22rpx; color: #999; }
+.csi-divider { width: 1rpx; background: #f0f0f0; margin: 20rpx 0; }
+.actions-row { display: flex; gap: 24rpx; padding: 0 24rpx; }
+.action-btn { flex: 1; background: #1a1a1a; color: #fff; text-align: center; padding: 28rpx; border-radius: 12rpx; font-size: 28rpx; font-weight: 600; }
+.action-outline { background: #fff; color: #1a1a1a; border: 2rpx solid #1a1a1a; }
+.empty-state { display: flex; flex-direction: column; align-items: center; padding: 80rpx 40rpx; gap: 16rpx; }
+.empty-tip { font-size: 28rpx; color: #999; font-weight: 600; }
+.empty-sub { font-size: 24rpx; color: #bbb; }
+.safe-bottom { height: 60rpx; }

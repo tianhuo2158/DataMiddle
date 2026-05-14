@@ -1,0 +1,111 @@
+<!-- pages/member/account.wxml -->
+<view class="page">
+
+  <!-- 用户信息 -->
+  <view class="user-card">
+    <image class="avatar" src="{{userInfo.avatar || '/static/images/avatar.png'}}" mode="aspectFill" />
+    <view class="user-info">
+      <text class="user-name">{{userInfo.realName || userInfo.nickname || '未设置昵称'}}</text>
+      <text class="user-phone">{{maskedPhone || '未绑定手机'}}</text>
+    </view>
+  </view>
+
+  <!-- 账户设置 -->
+  <view class="section">
+    <view class="section-title">账户安全</view>
+    <view class="menu-list">
+      <view class="menu-item" bindtap="openPwdModal">
+        <view class="menu-left">
+          <text class="menu-icon">🔒</text>
+          <text class="menu-label">修改密码</text>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="openPhoneModal">
+        <view class="menu-left">
+          <text class="menu-icon">📱</text>
+          <text class="menu-label">更换手机号</text>
+        </view>
+        <view class="menu-right">
+          <text class="menu-value">{{maskedPhone || '未绑定'}}</text>
+          <text class="menu-arrow">›</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 其他设置 -->
+  <view class="section">
+    <view class="section-title">其他</view>
+    <view class="menu-list">
+      <view class="menu-item">
+        <view class="menu-left">
+          <text class="menu-icon">📢</text>
+          <text class="menu-label">消息推送</text>
+        </view>
+        <switch checked="{{true}}" color="#e84026" />
+      </view>
+      <view class="menu-item">
+        <view class="menu-left">
+          <text class="menu-icon">🔒</text>
+          <text class="menu-label">隐私设置</text>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="clearCache">
+        <view class="menu-left">
+          <text class="menu-icon">🗑️</text>
+          <text class="menu-label">清除缓存</text>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-btn" bindtap="logout">退出登录</view>
+
+  <!-- 修改密码弹窗 -->
+  <view class="modal-mask" wx:if="{{showPwdModal}}" bindtap="closePwdModal"></view>
+  <view class="bottom-modal" wx:if="{{showPwdModal}}">
+    <view class="modal-header">
+      <text class="modal-title">修改密码</text>
+      <text class="modal-close" bindtap="closePwdModal">✕</text>
+    </view>
+    <view class="form-group">
+      <text class="form-label">原密码</text>
+      <input class="form-input" password type="text" placeholder="请输入原密码" value="{{oldPwd}}" bindinput="onOldPwdInput" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">新密码</text>
+      <input class="form-input" password type="text" placeholder="请输入新密码（至少6位）" value="{{newPwd}}" bindinput="onNewPwdInput" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">确认密码</text>
+      <input class="form-input" password type="text" placeholder="再次输入新密码" value="{{confirmPwd}}" bindinput="onConfirmPwdInput" />
+    </view>
+    <view class="modal-submit" bindtap="submitChangePwd">确认修改</view>
+  </view>
+
+  <!-- 更换手机弹窗 -->
+  <view class="modal-mask" wx:if="{{showPhoneModal}}" bindtap="closePhoneModal"></view>
+  <view class="bottom-modal" wx:if="{{showPhoneModal}}">
+    <view class="modal-header">
+      <text class="modal-title">更换手机号</text>
+      <text class="modal-close" bindtap="closePhoneModal">✕</text>
+    </view>
+    <view class="form-group">
+      <text class="form-label">新手机号</text>
+      <input class="form-input" type="number" placeholder="请输入新手机号" maxlength="11" value="{{newPhone}}" bindinput="onNewPhoneInput" />
+    </view>
+    <view class="form-group code-group">
+      <text class="form-label">验证码</text>
+      <input class="form-input code-input" type="number" placeholder="请输入验证码" maxlength="6" value="{{verifyCode}}" bindinput="onCodeInput" />
+      <view class="send-code-btn {{countdown > 0 ? 'disabled' : ''}}" bindtap="sendCode">
+        {{countdown > 0 ? countdown + 's' : '发送验证码'}}
+      </view>
+    </view>
+    <view class="modal-submit" bindtap="submitChangePhone">确认更换</view>
+  </view>
+
+</view>

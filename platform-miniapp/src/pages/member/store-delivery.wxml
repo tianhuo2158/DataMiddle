@@ -1,0 +1,48 @@
+<!-- 门店配送 -->
+<view class="page">
+  <view class="page-header">
+    <view class="xi-delivery xi-lg xi-dark"><view class="dl-roof"></view><view class="dl-wall"></view><view class="dl-door"></view><view class="dl-arrow"></view><view class="dl-arrt"></view></view>
+    <text class="page-title">门店配送</text>
+    <text class="page-sub">从门店直接配送到您家</text>
+  </view>
+
+  <view class="info-card">
+    <view class="info-row">
+      <text class="info-label">配送范围</text>
+      <text class="info-val">门店周边5公里</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">配送时效</text>
+      <text class="info-val">当日下单，当日送达</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">起送金额</text>
+      <text class="info-val">满99元免配送费</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">服务时间</text>
+      <text class="info-val">周一至周日 9:00 - 21:00</text>
+    </view>
+  </view>
+
+  <view class="section-title-row">
+    <text class="sec-title">配送记录</text>
+  </view>
+
+  <view wx:if="{{deliveryList.length > 0}}">
+    <view class="delivery-item" wx:for="{{deliveryList}}" wx:key="id">
+      <text class="delivery-no">配送单：{{item.deliveryNo}}</text>
+      <text class="delivery-meta">{{item.createTime}} · {{item.statusText}}</text>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:elif="{{!loading}}">
+    <view class="xi-receive xi-lg xi-gray"><view class="rv-cargo"></view><view class="rv-cab"></view><view class="rv-win"></view><view class="rv-chassis"></view><view class="rv-wl"></view><view class="rv-wli"></view><view class="rv-wr"></view><view class="rv-wri"></view></view>
+    <text class="empty-tip">暂无配送记录</text>
+  </view>
+
+  <view class="apply-btn-wrap">
+    <view class="apply-btn" bindtap="applyDelivery">申请配送</view>
+  </view>
+  <view class="safe-bottom"></view>
+</view>

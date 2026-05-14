@@ -1,0 +1,7 @@
+.page{background:#F5F5F5;min-height:100vh;}
+.page-header{background:#fff;padding:32rpx;border-bottom:1rpx solid #EBEBEB;}
+.page-title{font-size:36rpx;font-weight:700;color:#111;}
+.empty-state{padding:200rpx 60rpx;display:flex;flex-direction:column;align-items:center;gap:20rpx;}
+.empty-icon{font-size:100rpx;filter:grayscale(100%);}
+.empty-text{font-size:30rpx;color:#555;font-weight:600;}
+.empty-sub{font-size:26rpx;color:#aaa;}

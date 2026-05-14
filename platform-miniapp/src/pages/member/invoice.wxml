@@ -1,0 +1,184 @@
+<!-- pages/member/invoice.wxml -->
+<view class="page">
+
+  <!-- 标签栏 -->
+  <view class="tabs-bar">
+    <view class="tab-item {{activeTab === idx ? 'active' : ''}}"
+      wx:for="{{tabs}}" wx:key="value" wx:for-index="idx"
+      bindtap="switchTab" data-idx="{{idx}}">
+      {{item.label}}
+    </view>
+  </view>
+
+  <!-- 发票抬头 -->
+  <view class="tab-content" wx:if="{{activeTab === 0}}">
+    <!-- 骨架屏 -->
+    <view wx:if="{{loadingTitles}}">
+      <view class="sk-title" wx:for="{{[1,2]}}" wx:key="*this"></view>
+    </view>
+
+    <!-- 抬头列表 -->
+    <view class="title-list" wx:if="{{!loadingTitles}}">
+      <view class="title-card" wx:for="{{titles}}" wx:key="id">
+        <view class="title-header">
+          <view class="title-type-badge {{item.titleType === 1 ? 'company' : 'personal'}}">
+            {{item.titleType === 1 ? '单位' : '个人'}}
+          </view>
+          <text class="title-name">{{item.titleName}}</text>
+          <view class="default-tag" wx:if="{{item.isDefault}}">默认</view>
+        </view>
+        <view class="title-detail" wx:if="{{item.taxNo}}">
+          <text class="detail-label">税号：</text>
+          <text class="detail-value">{{item.taxNo}}</text>
+        </view>
+        <view class="title-detail" wx:if="{{item.bankName}}">
+          <text class="detail-label">开户行：</text>
+          <text class="detail-value">{{item.bankName}}</text>
+        </view>
+        <view class="title-actions">
+          <view class="action-btn edit" bindtap="openEditModal" data-id="{{item.id}}">编辑</view>
+          <view class="action-btn delete" bindtap="deleteTitle" data-id="{{item.id}}">删除</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{!loadingTitles && titles.length === 0}}">
+      <text class="empty-icon">🧾</text>
+      <text class="empty-text">暂无发票抬头</text>
+      <text class="empty-sub">添加发票抬头，方便开票使用</text>
+    </view>
+
+    <!-- 添加按钮 -->
+    <view class="add-btn" bindtap="openAddModal">+ 添加发票抬头</view>
+  </view>
+
+  <!-- 开票记录 -->
+  <view class="tab-content" wx:if="{{activeTab === 1}}">
+    <view wx:if="{{loadingRecords}}">
+      <view class="sk-record" wx:for="{{[1,2,3]}}" wx:key="*this"></view>
+    </view>
+
+    <view class="record-list" wx:if="{{!loadingRecords && records.length > 0}}">
+      <view class="record-card" wx:for="{{records}}" wx:key="id"
+            bindtap="goInvoiceDetail" data-record="{{item}}">
+        <view class="record-header">
+          <text class="record-title">{{item.titleName}}</text>
+          <view class="status-tag {{item.status === 'ISSUED' ? 'issued' : item.status === 'PENDING' ? 'pending' : 'fail'}}">
+            {{item.status === 'ISSUED' ? '已开具' : item.status === 'PENDING' ? '开具中' : '开具失败'}}
+          </view>
+        </view>
+        <view class="record-row">
+          <text class="rec-label">发票号码</text>
+          <text class="rec-value">{{item.invoiceNo || '待生成'}}</text>
+        </view>
+        <view class="record-row">
+          <text class="rec-label">发票类型</text>
+          <text class="rec-value">{{item.invoiceType || '增值税普通发票'}}</text>
+        </view>
+        <view class="record-row">
+          <text class="rec-label">开票金额</text>
+          <text class="rec-value amount">¥{{item.amount}}</text>
+        </view>
+        <view class="record-row">
+          <text class="rec-label">申请时间</text>
+          <text class="rec-value">{{item.createTime ? item.createTime.slice(0,16) : ''}}</text>
+        </view>
+        <!-- 换开/人工申请按钮（已开具状态才显示） -->
+        <view class="record-actions" wx:if="{{item.status === 'ISSUED'}}">
+          <view class="rec-action-btn reissue" catchtap="openReissue" data-record="{{item}}">申请换开</view>
+          <view class="rec-action-btn manual" catchtap="openManual" data-record="{{item}}">人工处理</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{!loadingRecords && records.length === 0}}">
+      <text class="empty-icon">🧾</text>
+      <text class="empty-text">暂无开票记录</text>
+    </view>
+  </view>
+
+  <!-- 编辑弹窗 -->
+  <view class="modal-mask" wx:if="{{showEditModal}}" bindtap="closeModal"></view>
+  <view class="edit-modal" wx:if="{{showEditModal}}">
+    <view class="modal-header">
+      <text class="modal-title">{{editMode === 'add' ? '添加发票抬头' : '编辑发票抬头'}}</text>
+      <text class="modal-close" bindtap="closeModal">✕</text>
+    </view>
+    <scroll-view scroll-y class="modal-scroll">
+      <view class="form-group">
+        <text class="form-label">抬头类型</text>
+        <radio-group bindchange="onTitleTypeChange">
+          <label class="radio-label">
+            <radio value="0" checked="{{form.titleType === 0}}" color="#e84026" />个人/非企业
+          </label>
+          <label class="radio-label">
+            <radio value="1" checked="{{form.titleType === 1}}" color="#e84026" />单位
+          </label>
+        </radio-group>
+      </view>
+      <view class="form-group">
+        <text class="form-label">发票抬头 *</text>
+        <input class="form-input" placeholder="请输入发票抬头" value="{{form.titleName}}" bindinput="onInput" data-field="titleName" />
+      </view>
+      <view class="form-group" wx:if="{{form.titleType === 1}}">
+        <text class="form-label">单位税号 *</text>
+        <input class="form-input" placeholder="请输入税号" value="{{form.taxNo}}" bindinput="onInput" data-field="taxNo" />
+      </view>
+      <view class="form-group" wx:if="{{form.titleType === 1}}">
+        <text class="form-label">开户银行</text>
+        <input class="form-input" placeholder="请输入开户银行名称" value="{{form.bankName}}" bindinput="onInput" data-field="bankName" />
+      </view>
+      <view class="form-group" wx:if="{{form.titleType === 1}}">
+        <text class="form-label">银行账号</text>
+        <input class="form-input" type="number" placeholder="请输入银行账号" value="{{form.bankAccount}}" bindinput="onInput" data-field="bankAccount" />
+      </view>
+      <view class="form-group" wx:if="{{form.titleType === 1}}">
+        <text class="form-label">注册地址</text>
+        <input class="form-input" placeholder="请输入注册地址" value="{{form.address}}" bindinput="onInput" data-field="address" />
+      </view>
+      <view class="form-group" wx:if="{{form.titleType === 1}}">
+        <text class="form-label">注册电话</text>
+        <input class="form-input" type="number" placeholder="请输入注册电话" value="{{form.tel}}" bindinput="onInput" data-field="tel" />
+      </view>
+      <view class="form-group switch-group">
+        <text class="form-label">设为默认</text>
+        <switch checked="{{form.isDefault}}" color="#e84026" bindchange="onDefaultChange" />
+      </view>
+    </scroll-view>
+    <view class="modal-submit" bindtap="saveTitle">保存</view>
+  </view>
+
+  <!-- 换开/人工申请弹窗 -->
+  <view class="modal-mask" wx:if="{{showChangeModal}}" bindtap="closeChangeModal"></view>
+  <view class="edit-modal" wx:if="{{showChangeModal}}">
+    <view class="modal-header">
+      <text class="modal-title">{{changeType === 'REISSUE' ? '申请换开发票' : '申请人工处理'}}</text>
+      <text class="modal-close" bindtap="closeChangeModal">✕</text>
+    </view>
+    <view class="change-modal-body">
+      <view wx:if="{{changingRecord}}" class="change-record-info">
+        <text class="cr-label">发票号码</text>
+        <text class="cr-val">{{changingRecord.invoiceNo || '—'}}</text>
+        <text class="cr-label">开票金额</text>
+        <text class="cr-val">¥{{changingRecord.amount}}</text>
+      </view>
+      <view class="form-group">
+        <text class="form-label">{{changeType === 'REISSUE' ? '换开原因' : '处理说明'}} *</text>
+        <textarea class="change-textarea"
+                  placeholder="{{changeType === 'REISSUE' ? '请说明换开原因（如信息有误、需要专票等）' : '请描述您遇到的问题，客服将尽快联系您'}}"
+                  value="{{changeReason}}"
+                  bindinput="onChangeReasonInput"
+                  maxlength="200" auto-height/>
+      </view>
+      <view class="change-notice" wx:if="{{changeType === 'REISSUE'}}">
+        提示：换开申请提交后，客服将在1-3个工作日内处理，原发票将作废。
+      </view>
+      <view class="change-notice" wx:if="{{changeType === 'MANUAL'}}">
+        提示：提交后客服将主动联系您处理，请保持手机畅通。
+      </view>
+    </view>
+    <view class="modal-submit" bindtap="submitChangeRequest">提交申请</view>
+  </view>
+
+</view>

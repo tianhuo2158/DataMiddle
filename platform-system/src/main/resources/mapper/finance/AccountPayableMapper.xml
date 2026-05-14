@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.platform.module.finance.mapper.AccountPayableMapper">
+
+    <!-- 分页查询应付账款 -->
+    <select id="selectPayablePage" resultType="com.platform.module.finance.entity.AccountPayable">
+        SELECT * FROM tb_account_payable
+        WHERE is_deleted = 0
+        <if test="query.supplierId != null">
+            AND supplier_id = #{query.supplierId}
+        </if>
+        <if test="query.supplierName != null and query.supplierName != ''">
+            AND supplier_name LIKE CONCAT('%', #{query.supplierName}, '%')
+        </if>
+        <if test="query.legalEntityId != null">
+            AND legal_entity_id = #{query.legalEntityId}
+        </if>
+        <if test="query.status != null and query.status != ''">
+            AND status = #{query.status}
+        </if>
+        <if test="query.apType != null and query.apType != ''">
+            AND ap_type = #{query.apType}
+        </if>
+        <if test="query.sourceNo != null and query.sourceNo != ''">
+            AND source_no LIKE CONCAT('%', #{query.sourceNo}, '%')
+        </if>
+        <if test="query.dueDateStart != null">
+            AND due_date >= #{query.dueDateStart}
+        </if>
+        <if test="query.dueDateEnd != null">
+            AND due_date &lt;= #{query.dueDateEnd}
+        </if>
+        <if test="query.apDateStart != null">
+            AND ap_date >= #{query.apDateStart}
+        </if>
+        <if test="query.apDateEnd != null">
+            AND ap_date &lt;= #{query.apDateEnd}
+        </if>
+        <if test="query.isOverdue != null">
+            AND is_overdue = #{query.isOverdue}
+        </if>
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- 账龄分析（按供应商汇总） -->
+    <select id="selectAgingAnalysis" resultType="com.platform.module.finance.vo.PayableAgingVO">
+        SELECT
+            supplier_id,
+            supplier_name,
+            COUNT(*) AS ap_count,
+            SUM(unpaid_amount) AS total_unpaid,
+            SUM(CASE WHEN due_date >= CURDATE() THEN unpaid_amount ELSE 0 END) AS not_due_amount,
+            SUM(CASE WHEN due_date &lt; CURDATE() AND DATEDIFF(CURDATE(), due_date) &lt;= 30 THEN unpaid_amount ELSE 0 END) AS overdue0to30,
+            SUM(CASE WHEN DATEDIFF(CURDATE(), due_date) BETWEEN 31 AND 60 THEN unpaid_amount ELSE 0 END) AS overdue31to60,
+            SUM(CASE WHEN DATEDIFF(CURDATE(), due_date) BETWEEN 61 AND 90 THEN unpaid_amount ELSE 0 END) AS overdue61to90,
+            SUM(CASE WHEN DATEDIFF(CURDATE(), due_date) > 90 THEN unpaid_amount ELSE 0 END) AS overdueOver90
+        FROM tb_account_payable
+        WHERE is_deleted = 0
+          AND status IN ('UNPAID', 'PARTIAL', 'OVERDUE')
+        <if test="legalEntityId != null">
+            AND legal_entity_id = #{legalEntityId}
+        </if>
+        GROUP BY supplier_id, supplier_name
+        ORDER BY total_unpaid DESC
+    </select>
+
+    <!-- 更新逾期状态 -->
+    <update id="updateOverdueStatus">
+        UPDATE tb_account_payable
+        SET
+            is_overdue = CASE WHEN due_date &lt; CURDATE() AND status IN ('UNPAID','PARTIAL') THEN 1 ELSE 0 END,
+            overdue_days = CASE WHEN due_date &lt; CURDATE() AND status IN ('UNPAID','PARTIAL') THEN DATEDIFF(CURDATE(), due_date) ELSE 0 END,
+            status = CASE WHEN due_date &lt; CURDATE() AND status = 'UNPAID' THEN 'OVERDUE'
+                         WHEN due_date &lt; CURDATE() AND status = 'PARTIAL' THEN 'OVERDUE'
+                         ELSE status END
+        WHERE is_deleted = 0
+          AND status IN ('UNPAID', 'PARTIAL', 'OVERDUE')
+    </update>
+
+    <!-- 统计供应商未付总额 -->
+    <select id="sumUnpaidBySupplierId" resultType="java.math.BigDecimal">
+        SELECT COALESCE(SUM(unpaid_amount), 0)
+        FROM tb_account_payable
+        WHERE is_deleted = 0
+          AND supplier_id = #{supplierId}
+          AND status IN ('UNPAID', 'PARTIAL', 'OVERDUE')
+    </select>
+
+</mapper>

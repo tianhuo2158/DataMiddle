@@ -1,0 +1,98 @@
+<!-- pages/exchange/detail.wxml -->
+<view class="container">
+
+  <!-- 加载中骨架屏 -->
+  <view class="loading-page" wx:if="{{loading}}">
+    <view class="sk-image"></view>
+    <view class="sk-info">
+      <view class="sk-line long"></view>
+      <view class="sk-line short"></view>
+      <view class="sk-line mid"></view>
+    </view>
+  </view>
+
+  <!-- 商品详情 -->
+  <scroll-view wx:elif="{{product}}" scroll-y class="content-scroll">
+
+    <!-- 商品图片 -->
+    <view class="product-image-wrap">
+      <image wx:if="{{product.productImage}}" src="{{product.productImage}}" mode="aspectFill" class="product-image"/>
+      <view wx:else class="product-image-placeholder">
+        <text>{{product.productName ? product.productName.substring(0, 2) : 'GP'}}</text>
+      </view>
+    </view>
+
+    <!-- 商品信息卡片 -->
+    <view class="product-info-card">
+      <view class="points-cost">
+        <text class="cost-val">{{product.requiredPoints}}</text>
+        <text class="cost-unit">积分</text>
+      </view>
+      <text class="product-name">{{product.productName}}</text>
+      <text class="product-desc" wx:if="{{product.description}}">{{product.description}}</text>
+      <view class="product-meta">
+        <view class="meta-item">
+          <text class="meta-label">剩余库存</text>
+          <text class="meta-val {{(product.stockQuantity || 0) < 10 ? 'low' : ''}}">{{product.stockQuantity || 0}}件</text>
+        </view>
+        <view class="meta-item" wx:if="{{product.limitPerPerson}}">
+          <text class="meta-label">限购</text>
+          <text class="meta-val">每人{{product.limitPerPerson}}件</text>
+        </view>
+        <view class="meta-item">
+          <text class="meta-label">我的积分</text>
+          <text class="meta-val points">{{myPoints}}分</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 数量选择 -->
+    <view class="quantity-card">
+      <text class="card-title">兑换数量</text>
+      <view class="quantity-selector">
+        <view class="qty-btn minus {{quantity <= 1 ? 'disabled' : ''}}" bindtap="decreaseQty">－</view>
+        <text class="qty-val">{{quantity}}</text>
+        <view class="qty-btn plus {{quantity >= maxQty ? 'disabled' : ''}}" bindtap="increaseQty">＋</view>
+      </view>
+      <text class="qty-hint">需消耗 {{product.requiredPoints * quantity}} 积分</text>
+    </view>
+
+    <!-- 收货地址 -->
+    <view class="address-card" bindtap="selectAddress">
+      <view wx:if="{{selectedAddress}}" class="address-info">
+        <view class="address-top">
+          <text class="addr-name">{{selectedAddress.receiverName}}</text>
+          <text class="addr-phone">{{selectedAddress.receiverPhone}}</text>
+        </view>
+        <text class="addr-detail">{{selectedAddress.province}}{{selectedAddress.city}}{{selectedAddress.district}}{{selectedAddress.detailAddress}}</text>
+      </view>
+      <view wx:else class="address-placeholder">
+        <text class="addr-icon">📍</text>
+        <text class="addr-tip">选择收货地址</text>
+      </view>
+      <text class="addr-arrow">›</text>
+    </view>
+
+    <view style="height: 160rpx;"></view>
+  </scroll-view>
+
+  <!-- 空状态 -->
+  <view wx:else class="empty-state">
+    <text class="empty-icon">❌</text>
+    <text class="empty-text">商品不存在或已下架</text>
+    <view class="go-back-btn" bindtap="goBack">返回</view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view wx:if="{{product}}" class="bottom-bar">
+    <view class="points-summary">
+      <text class="summary-label">共需</text>
+      <text class="summary-points">{{product.requiredPoints * quantity}}</text>
+      <text class="summary-unit">积分</text>
+    </view>
+    <view class="exchange-btn {{isBtnDisabled ? 'disabled' : ''}}" bindtap="doExchange">
+      {{btnText}}
+    </view>
+  </view>
+
+</view>

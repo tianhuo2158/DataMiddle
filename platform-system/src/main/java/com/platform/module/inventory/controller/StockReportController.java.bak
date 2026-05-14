@@ -1,0 +1,90 @@
+package com.platform.module.inventory.controller;
+
+import com.platform.common.web.domain.Result;
+import com.platform.module.inventory.service.StockReportService;
+import com.platform.module.inventory.vo.*;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.ApiParam;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.web.bind.annotation.*;
+
+import java.time.LocalDate;
+import java.util.List;
+
+/**
+ * 库存报表控制器
+ *
+ * @author platform
+ * @since 2026-01-09
+ */
+@Api(tags = "库存报表管理")
+@RestController
+@RequestMapping("/api/inventory/report")
+public class StockReportController {
+
+    @Autowired
+    private StockReportService stockReportService;
+
+    @ApiOperation("查询库存日报")
+    @GetMapping("/daily")
+    public Result<List<StockDailyReportVO>> queryDailyReport(
+            @ApiParam("报表日期") @RequestParam(required = false) @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate reportDate,
+            @ApiParam("仓库编码") @RequestParam(required = false) String warehouseCode,
+            @ApiParam("商品编码") @RequestParam(required = false) String productCode) {
+        if (reportDate == null) {
+            reportDate = LocalDate.now();
+        }
+        List<StockDailyReportVO> report = stockReportService.queryDailyReport(reportDate, warehouseCode, productCode);
+        return Result.success(report);
+    }
+
+    @ApiOperation("查询库存月报")
+    @GetMapping("/monthly")
+    public Result<List<StockMonthlyReportVO>> queryMonthlyReport(
+            @ApiParam("报表月份(格式:yyyy-MM)") @RequestParam(required = false) String reportMonth,
+            @ApiParam("仓库编码") @RequestParam(required = false) String warehouseCode,
+            @ApiParam("商品编码") @RequestParam(required = false) String productCode) {
+        if (reportMonth == null) {
+            reportMonth = LocalDate.now().toString().substring(0, 7);
+        }
+        List<StockMonthlyReportVO> report = stockReportService.queryMonthlyReport(reportMonth, warehouseCode, productCode);
+        return Result.success(report);
+    }
+
+    @ApiOperation("库龄分析")
+    @GetMapping("/age-analysis")
+    public Result<List<StockAgeAnalysisVO>> analyzeStockAge(
+            @ApiParam("仓库编码") @RequestParam(required = false) String warehouseCode,
+            @ApiParam("商品编码") @RequestParam(required = false) String productCode,
+            @ApiParam("最小库龄天数") @RequestParam(required = false, defaultValue = "30") Integer minDays) {
+        List<StockAgeAnalysisVO> analysis = stockReportService.analyzeStockAge(warehouseCode, productCode, minDays);
+        return Result.success(analysis);
+    }
+
+    @ApiOperation("周转率分析")
+    @GetMapping("/turnover-analysis")
+    public Result<List<StockTurnoverReportVO>> analyzeTurnover(
+            @ApiParam("开始日期") @RequestParam(required = false) String startDate,
+            @ApiParam("结束日期") @RequestParam(required = false) String endDate,
+            @ApiParam("仓库编码") @RequestParam(required = false) String warehouseCode,
+            @ApiParam("商品编码") @RequestParam(required = false) String productCode) {
+        // 默认查询最近30天
+        if (startDate == null || endDate == null) {
+            LocalDate now = LocalDate.now();
+            endDate = now.toString();
+            startDate = now.minusDays(30).toString();
+        }
+        List<StockTurnoverReportVO> analysis = stockReportService.analyzeTurnover(startDate, endDate, warehouseCode, productCode);
+        return Result.success(analysis);
+    }
+
+    @ApiOperation("生成库存汇总报表")
+    @GetMapping("/summary")
+    public Result<StockReportVO> generateSummaryReport(
+            @ApiParam("仓库编码") @RequestParam(required = false) String warehouseCode) {
+        StockReportVO report = stockReportService.generateSummaryReport(warehouseCode);
+        return Result.success(report);
+    }
+}

@@ -1,0 +1,101 @@
+/* pages/exchange/index.wxss */
+.container { background: #F5F5F5; display: flex; flex-direction: column; height: 100vh; }
+
+/* 积分头部 */
+.points-banner {
+  background: #222; padding: 28rpx 24rpx;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.banner-label { font-size: 24rpx; color: rgba(255,255,255,0.7); display: block; margin-bottom: 8rpx; }
+.banner-points { font-size: 48rpx; font-weight: 700; color: #fff; }
+.banner-actions { display: flex; gap: 16rpx; }
+.banner-btn {
+  background: #fff; color: #222; padding: 12rpx 24rpx;
+  border-radius: 30rpx; font-size: 24rpx; font-weight: 500;
+}
+.banner-btn.outline {
+  background: transparent; color: #fff;
+  border: 1rpx solid rgba(255,255,255,0.5);
+}
+
+/* 筛选栏 */
+.filter-bar { background: #fff; border-bottom: 1rpx solid #F0F0F0; }
+.filter-scroll { width: 100%; white-space: nowrap; }
+.filter-inner { display: inline-flex; padding: 16rpx 16rpx; gap: 16rpx; }
+.filter-item {
+  display: inline-block; padding: 12rpx 28rpx;
+  border-radius: 30rpx; font-size: 26rpx; color: #666;
+  border: 1rpx solid #E8E8E8; background: #fff;
+  white-space: nowrap;
+}
+.filter-item.active { background: #222; color: #fff; border-color: #222; }
+
+/* 网格滚动 */
+.grid-scroll { flex: 1; }
+
+/* 商品网格 */
+.product-grid { display: flex; flex-wrap: wrap; padding: 16rpx; gap: 16rpx; }
+.ex-card { width: calc(50% - 8rpx); background: #fff; border-radius: 12rpx; overflow: hidden; }
+.ex-img-wrap { position: relative; width: 100%; aspect-ratio: 1; overflow: hidden; background: #F5F5F5; }
+.ex-img { width: 100%; height: 100%; }
+.ex-img-ph { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 60rpx; }
+.stock-badge {
+  position: absolute; top: 12rpx; right: 12rpx;
+  background: #E65100; color: #fff; font-size: 20rpx;
+  padding: 4rpx 12rpx; border-radius: 20rpx;
+}
+.sold-out-badge {
+  position: absolute; inset: 0; background: rgba(0,0,0,0.4);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 28rpx; font-weight: 600;
+}
+.ex-info { padding: 16rpx; }
+.ex-name { font-size: 26rpx; color: #222; display: block; margin-bottom: 16rpx; line-height: 1.5; height: 78rpx; overflow: hidden; }
+.ex-bottom { display: flex; align-items: center; justify-content: space-between; }
+.ex-points-wrap { display: flex; align-items: baseline; }
+.ex-pts-num { font-size: 30rpx; font-weight: 700; color: #E65100; }
+.ex-pts-unit { font-size: 22rpx; color: #E65100; margin-left: 4rpx; }
+.ex-btn {
+  background: #222; color: #fff; padding: 10rpx 20rpx;
+  border-radius: 30rpx; font-size: 22rpx; font-weight: 500;
+}
+.ex-btn.disabled { background: #bbb; }
+
+/* 空/加载 */
+.empty-state { display: flex; flex-direction: column; align-items: center; padding-top: 120rpx; }
+.empty-icon { font-size: 100rpx; margin-bottom: 24rpx; }
+.empty-text { font-size: 28rpx; color: #999; }
+.sk-grid { display: flex; flex-wrap: wrap; padding: 16rpx; gap: 16rpx; }
+.sk-card { width: calc(50% - 8rpx); height: 320rpx; background: #fff; border-radius: 12rpx; animation: shimmer 1.2s infinite; }
+@keyframes shimmer { 0%,100%{opacity:1} 50%{opacity:0.5} }
+.load-more, .no-more { text-align: center; padding: 28rpx; font-size: 24rpx; color: #bbb; }
+
+/* 确认弹窗 */
+.confirm-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 100; }
+.confirm-panel {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 101;
+  background: #fff; border-radius: 24rpx 24rpx 0 0;
+  transform: translateY(100%); transition: transform 0.3s ease;
+}
+.confirm-panel.show { transform: translateY(0); }
+.panel-header { display: flex; align-items: center; justify-content: space-between; padding: 28rpx 24rpx; border-bottom: 1rpx solid #F0F0F0; }
+.panel-title { font-size: 30rpx; font-weight: 600; color: #222; }
+.panel-close { font-size: 32rpx; color: #999; }
+.confirm-body { padding: 24rpx; }
+.confirm-item-info { display: flex; margin-bottom: 28rpx; }
+.confirm-img-wrap { width: 120rpx; height: 120rpx; border-radius: 12rpx; overflow: hidden; background: #F5F5F5; margin-right: 20rpx; flex-shrink: 0; }
+.confirm-img { width: 100%; height: 100%; }
+.confirm-img-ph { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 48rpx; }
+.confirm-text { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.confirm-name { font-size: 28rpx; color: #222; font-weight: 500; margin-bottom: 12rpx; }
+.confirm-pts { font-size: 26rpx; color: #E65100; font-weight: 600; margin-bottom: 8rpx; }
+.confirm-remain { font-size: 24rpx; color: #999; }
+.qty-row { display: flex; align-items: center; justify-content: space-between; padding: 16rpx 0; border-top: 1rpx solid #F5F5F5; }
+.qty-label { font-size: 28rpx; color: #333; }
+.qty-control { display: flex; align-items: center; }
+.qty-btn { width: 56rpx; height: 56rpx; border-radius: 50%; border: 1rpx solid #ddd; display: flex; align-items: center; justify-content: center; font-size: 32rpx; color: #333; }
+.qty-num { font-size: 30rpx; font-weight: 600; color: #222; margin: 0 28rpx; }
+.confirm-footer { display: flex; align-items: center; justify-content: space-between; padding: 20rpx 24rpx; padding-bottom: calc(20rpx + env(safe-area-inset-bottom)); border-top: 1rpx solid #F0F0F0; }
+.total-pts { font-size: 28rpx; color: #E65100; font-weight: 600; }
+.confirm-btn { background: #222; color: #fff; padding: 22rpx 56rpx; border-radius: 50rpx; font-size: 28rpx; font-weight: 600; }
+.confirm-btn.disabled { background: #999; }

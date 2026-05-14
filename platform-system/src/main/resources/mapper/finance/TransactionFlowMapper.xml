@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.platform.module.finance.mapper.TransactionFlowMapper">
+
+    <!-- 交易流水结果映射 -->
+    <resultMap id="FlowVOMap" type="com.platform.module.finance.vo.TransactionFlowVO">
+        <id     column="id"               property="id"/>
+        <result column="flow_no"           property="flowNo"/>
+        <result column="source_type"       property="sourceType"/>
+        <result column="source_type_name"  property="sourceTypeName"/>
+        <result column="source_order_no"   property="sourceOrderNo"/>
+        <result column="customer_name"     property="customerName"/>
+        <result column="product_name"      property="productName"/>
+        <result column="gross_amount"      property="grossAmount"/>
+        <result column="discount_amount"   property="discountAmount"/>
+        <result column="coupon_amount"     property="couponAmount"/>
+        <result column="freight_amount"    property="freightAmount"/>
+        <result column="net_amount"        property="netAmount"/>
+        <result column="currency"          property="currency"/>
+        <result column="channel"           property="channel"/>
+        <result column="status"            property="status"/>
+        <result column="status_name"       property="statusName"/>
+        <result column="payment_method"    property="paymentMethod"/>
+        <result column="payment_method_name" property="paymentMethodName"/>
+        <result column="flow_time"         property="flowTime"/>
+        <result column="legal_entity_name" property="legalEntityName"/>
+    </resultMap>
+
+    <!-- 分页查询 -->
+    <select id="selectFlowPage" resultMap="FlowVOMap">
+        SELECT
+            f.id,
+            f.flow_no,
+            f.source_type,
+            CASE f.source_type
+                WHEN 'MALL'    THEN '线上商城'
+                WHEN 'SALES'   THEN 'B2B销售'
+                WHEN 'OMS'     THEN '电商平台'
+                WHEN 'PRESALE' THEN '预售订单'
+                WHEN 'POS'     THEN '门店POS'
+                ELSE f.source_type
+            END AS source_type_name,
+            f.source_order_no,
+            f.customer_name,
+            f.product_name,
+            f.gross_amount,
+            f.discount_amount,
+            f.coupon_amount,
+            f.freight_amount,
+            f.net_amount,
+            f.currency,
+            f.channel,
+            f.status,
+            CASE f.status
+                WHEN 'PAID'      THEN '已支付'
+                WHEN 'PENDING'   THEN '待支付'
+                WHEN 'REFUNDED'  THEN '已退款'
+                WHEN 'CANCELLED' THEN '已取消'
+                ELSE f.status
+            END AS status_name,
+            f.payment_method,
+            CASE f.payment_method
+                WHEN 'ALIPAY'  THEN '支付宝'
+                WHEN 'WECHAT'  THEN '微信支付'
+                WHEN 'BANK'    THEN '银行转账'
+                WHEN 'CASH'    THEN '现金'
+                ELSE f.payment_method
+            END AS payment_method_name,
+            f.flow_time,
+            f.legal_entity_name
+        FROM tb_transaction_flow f
+        WHERE f.is_deleted = 0
+        <if test="dto.flowNo != null and dto.flowNo != ''">
+            AND f.flow_no LIKE CONCAT('%', #{dto.flowNo}, '%')
+        </if>
+        <if test="dto.sourceType != null and dto.sourceType != ''">
+            AND f.source_type = #{dto.sourceType}
+        </if>
+        <if test="dto.sourceOrderNo != null and dto.sourceOrderNo != ''">
+            AND f.source_order_no LIKE CONCAT('%', #{dto.sourceOrderNo}, '%')
+        </if>
+        <if test="dto.channel != null and dto.channel != ''">
+            AND f.channel = #{dto.channel}
+        </if>
+        <if test="dto.status != null and dto.status != ''">
+            AND f.status = #{dto.status}
+        </if>
+        <if test="dto.paymentMethod != null and dto.paymentMethod != ''">
+            AND f.payment_method = #{dto.paymentMethod}
+        </if>
+        <if test="dto.customerName != null and dto.customerName != ''">
+            AND f.customer_name LIKE CONCAT('%', #{dto.customerName}, '%')
+        </if>
+        <if test="dto.legalEntityId != null">
+            AND f.legal_entity_id = #{dto.legalEntityId}
+        </if>
+        <if test="dto.startTime != null and dto.startTime != ''">
+            AND f.flow_time >= #{dto.startTime}
+        </if>
+        <if test="dto.endTime != null and dto.endTime != ''">
+            AND f.flow_time &lt;= #{dto.endTime}
+        </if>
+        <if test="dto.minAmount != null">
+            AND f.net_amount >= #{dto.minAmount}
+        </if>
+        <if test="dto.maxAmount != null">
+            AND f.net_amount &lt;= #{dto.maxAmount}
+        </if>
+        ORDER BY f.flow_time DESC
+    </select>
+
+    <!-- 各渠道金额分布 -->
+    <select id="selectChannelDistribution" resultType="java.util.Map">
+        SELECT
+            channel,
+            COUNT(*) AS cnt,
+            SUM(net_amount) AS total_amount,
+            ROUND(COUNT(*) * 100.0 / SUM(COUNT(*)) OVER(), 2) AS pct
+        FROM tb_transaction_flow
+        WHERE is_deleted = 0
+          AND status = 'PAID'
+          <if test="startTime != null and startTime != ''">
+              AND flow_time >= #{startTime}
+          </if>
+          <if test="endTime != null and endTime != ''">
+              AND flow_time &lt;= #{endTime}
+          </if>
+        GROUP BY channel
+        ORDER BY total_amount DESC
+    </select>
+
+    <!-- 各来源类型金额分布 -->
+    <select id="selectSourceTypeDistribution" resultType="java.util.Map">
+        SELECT
+            source_type,
+            CASE source_type
+                WHEN 'MALL'    THEN '线上商城'
+                WHEN 'SALES'   THEN 'B2B销售'
+                WHEN 'OMS'     THEN '电商平台'
+                WHEN 'PRESALE' THEN '预售订单'
+                WHEN 'POS'     THEN '门店POS'
+                ELSE source_type
+            END AS source_type_name,
+            COUNT(*) AS cnt,
+            SUM(net_amount) AS total_amount,
+            ROUND(SUM(net_amount) * 100.0 / SUM(SUM(net_amount)) OVER(), 2) AS pct
+        FROM tb_transaction_flow
+        WHERE is_deleted = 0
+          AND status = 'PAID'
+          <if test="startTime != null and startTime != ''">
+              AND flow_time >= #{startTime}
+          </if>
+          <if test="endTime != null and endTime != ''">
+              AND flow_time &lt;= #{endTime}
+          </if>
+        GROUP BY source_type
+        ORDER BY total_amount DESC
+    </select>
+
+    <!-- 近N天每日交易趋势 -->
+    <select id="selectDailyTrend" resultType="java.util.Map">
+        SELECT
+            DATE(flow_time) AS flow_date,
+            COUNT(*) AS cnt,
+            SUM(CASE WHEN status = 'PAID' THEN net_amount ELSE 0 END) AS paid_amount,
+            SUM(CASE WHEN status = 'REFUNDED' THEN net_amount ELSE 0 END) AS refund_amount,
+            COUNT(CASE WHEN status = 'PAID' THEN 1 END) AS paid_count
+        FROM tb_transaction_flow
+        WHERE is_deleted = 0
+          AND flow_time >= DATE_SUB(NOW(), INTERVAL #{days} DAY)
+        GROUP BY DATE(flow_time)
+        ORDER BY flow_date ASC
+    </select>
+
+    <!-- 汇总统计 -->
+    <select id="selectSummaryStats" resultType="java.util.Map">
+        SELECT
+            SUM(CASE WHEN DATE(flow_time) = CURDATE() AND status = 'PAID' THEN net_amount ELSE 0 END)       AS today_amount,
+            COUNT(CASE WHEN DATE(flow_time) = CURDATE() AND status = 'PAID' THEN 1 END)                     AS today_count,
+            SUM(CASE WHEN DATE_FORMAT(flow_time,'%Y-%m') = DATE_FORMAT(NOW(),'%Y-%m') AND status = 'PAID' THEN net_amount ELSE 0 END) AS month_amount,
+            COUNT(CASE WHEN DATE_FORMAT(flow_time,'%Y-%m') = DATE_FORMAT(NOW(),'%Y-%m') AND status = 'PAID' THEN 1 END)               AS month_count,
+            SUM(CASE WHEN status = 'PENDING' THEN net_amount ELSE 0 END)                                    AS pending_amount,
+            COUNT(CASE WHEN status = 'PENDING' THEN 1 END)                                                  AS pending_count,
+            SUM(CASE WHEN status = 'REFUNDED' THEN net_amount ELSE 0 END)                                   AS refunded_amount,
+            COUNT(CASE WHEN status = 'REFUNDED' THEN 1 END)                                                  AS refunded_count
+        FROM tb_transaction_flow
+        WHERE is_deleted = 0
+    </select>
+
+</mapper>

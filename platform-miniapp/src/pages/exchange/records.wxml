@@ -1,0 +1,48 @@
+<!-- pages/exchange/records.wxml -->
+<view class="container">
+
+  <!-- 状态筛选 -->
+  <view class="tabs-wrap">
+    <view class="tab-item {{activeStatus === item.value ? 'active' : ''}}"
+      wx:for="{{tabs}}" wx:key="value"
+      bindtap="switchTab" data-value="{{item.value}}">{{item.label}}</view>
+  </view>
+
+  <scroll-view scroll-y class="list-scroll" bindscrolltolower="loadMore" refresher-enabled="{{true}}" bindrefresherrefresh="onRefresh" refresher-triggered="{{refreshing}}">
+
+    <view class="record-list" wx:if="{{records.length > 0}}">
+      <view class="record-card" wx:for="{{records}}" wx:key="id">
+        <view class="record-left">
+          <view class="record-img-wrap">
+            <image class="record-img" src="{{item.imageUrl}}" mode="aspectFill" wx:if="{{item.imageUrl}}"/>
+            <view class="record-img-ph" wx:else><text>🎁</text></view>
+          </view>
+          <view class="record-info">
+            <text class="record-name">{{item.productName}}</text>
+            <text class="record-pts">-{{item.usedPoints || item.requiredPoints}}积分</text>
+            <text class="record-time">{{item.createTime}}</text>
+          </view>
+        </view>
+        <view class="record-right">
+          <text class="record-status status-{{item.status}}">{{statusMap[item.status] || item.status}}</text>
+          <text class="record-qty">×{{item.quantity || 1}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="load-more" wx:if="{{loadingMore}}"><text>加载中...</text></view>
+    <view class="no-more" wx:elif="{{!hasMore && records.length > 0}}"><text>— 没有更多了 —</text></view>
+
+    <view class="empty-state" wx:if="{{!loading && records.length === 0}}">
+      <text class="empty-icon">📋</text>
+      <text class="empty-text">暂无兑换记录</text>
+      <view class="go-exchange-btn" bindtap="goExchange">去兑换</view>
+    </view>
+
+    <view class="loading-state" wx:if="{{loading && records.length === 0}}">
+      <view class="sk-item" wx:for="{{[1,2,3]}}" wx:key="*this"></view>
+    </view>
+
+  </scroll-view>
+
+</view>

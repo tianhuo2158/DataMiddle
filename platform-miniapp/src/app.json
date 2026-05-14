@@ -1,0 +1,117 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/login/login",
+    "pages/product/list",
+    "pages/product/detail",
+    "pages/cart/index",
+    "pages/order/checkout",
+    "pages/order/confirm",
+    "pages/order/list",
+    "pages/order/detail",
+    "pages/member/index",
+    "pages/member/points",
+    "pages/member/coupon",
+    "pages/member/address",
+    "pages/member/address-edit",
+    "pages/member/sign",
+    "pages/member/message",
+    "pages/member/invoice",
+    "pages/member/account",
+    "pages/member/edit-profile",
+    "pages/member/qrcode",
+    "pages/member/points-transfer",
+    "pages/member/points-log",
+    "pages/member/postal-apply",
+    "pages/member/invoice-detail",
+    "pages/member/invoice-apply",
+    "pages/gift/send",
+    "pages/member/balance",
+    "pages/video/index",
+    "pages/gift/index",
+    "pages/activity/index",
+    "pages/exchange/index",
+    "pages/exchange/records",
+    "pages/exchange/detail",
+    "pages/aftersale/apply",
+    "pages/aftersale/list",
+    "pages/aftersale/detail",
+    "pages/activity/my-signups",
+    "pages/search/index",
+    "pages/pay-result/index",
+    "pages/presale/list",
+    "pages/presale/detail",
+    "pages/presale/my-orders",
+    "pages/seckill/index",
+    "pages/review/index",
+    "pages/group/index",
+    "pages/video/player",
+    "pages/order/proxy-checkout",
+    "pages/presale/order-detail",
+    "pages/store/index",
+    "pages/store/switch",
+    "pages/member/settings",
+    "pages/category/index",
+    "pages/member/locker",
+    "pages/member/store-delivery",
+    "pages/member/gift-card",
+    "pages/member/member-day",
+    "pages/member/birthday",
+    "pages/member/e-card",
+    "pages/guide/workbench",
+    "pages/guide/proxy-order",
+    "pages/guide/performance",
+    "pages/guide/stock-query",
+    "pages/guide/share-product"
+  ],
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#52b26b",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "static/tabbar/home.png",
+        "selectedIconPath": "static/tabbar/home-active.png"
+      },
+      {
+        "pagePath": "pages/category/index",
+        "text": "分类",
+        "iconPath": "static/tabbar/product.png",
+        "selectedIconPath": "static/tabbar/product-active.png"
+      },
+      {
+        "pagePath": "pages/video/index",
+        "text": "视频/直播",
+        "iconPath": "static/tabbar/video.png",
+        "selectedIconPath": "static/tabbar/video-active.png"
+      },
+      {
+        "pagePath": "pages/cart/index",
+        "text": "购物车",
+        "iconPath": "static/tabbar/cart.png",
+        "selectedIconPath": "static/tabbar/cart-active.png"
+      },
+      {
+        "pagePath": "pages/member/index",
+        "text": "我的",
+        "iconPath": "static/tabbar/member.png",
+        "selectedIconPath": "static/tabbar/member-active.png"
+      }
+    ]
+  },
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "backgroundColor": "#F5F5F5"
+  },
+  "sitemapLocation": "sitemap.json",
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于自动填写收货地址的省市区信息"
+    }
+  }
+}

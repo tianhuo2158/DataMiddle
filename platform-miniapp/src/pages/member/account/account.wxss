@@ -1,0 +1,7 @@
+.page{background:#F5F5F5;min-height:100vh;padding-top:20rpx;}
+.menu-card{background:#fff;margin:0 0 20rpx;}
+.menu-item{display:flex;align-items:center;padding:32rpx 32rpx;border-bottom:1rpx solid #F5F5F5;}
+.menu-item:last-child{border-bottom:none;}
+.menu-label{flex:1;font-size:28rpx;color:#222;}
+.menu-val{font-size:26rpx;color:#999;margin-right:12rpx;}
+.menu-arrow{font-size:32rpx;color:#ccc;}

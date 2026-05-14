@@ -1,0 +1,496 @@
+/**
+ * ============================================================
+ *  XiaoBaYi CSS Icon Library  v1.0
+ *  适用场景：零售 / 文旅 / 法律 / 农业 / 通用
+ *  使用方式：在页面 wxss 中 @import "/static/icons/icon-library.wxss";
+ *            在 wxml 中用对应 class 名称组合 view 元素
+ *  设计规范：黑白扁平，笔触粗细 4-6rpx，圆角 2-6rpx，水墨风格
+ *  画布尺寸：默认 80×80rpx（可用父容器 transform:scale 缩放）
+ * ============================================================
+ */
+
+/* ============================================================
+   基础工具类
+   ============================================================ */
+.xi-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+/* 尺寸预设 */
+.xi-sm  { width: 48rpx;  height: 48rpx; }
+.xi-md  { width: 80rpx;  height: 80rpx; }
+.xi-lg  { width: 120rpx; height: 120rpx; }
+.xi-xl  { width: 160rpx; height: 160rpx; }
+
+/* 颜色主题（改这一个变量即可换色） */
+.xi-dark  { --xi-c: #1a1a1a; --xi-w: #fff; --xi-m: #555; }
+.xi-light { --xi-c: #fff;    --xi-w: #1a1a1a; --xi-m: #ccc; }
+.xi-gray  { --xi-c: #888;    --xi-w: #fff; --xi-m: #bbb; }
+
+/* 内部通用 absolute 子元素 */
+.xi-abs { position: absolute; }
+.xi-r   { background: var(--xi-c, #1a1a1a); border-radius: 3rpx; }   /* rect */
+.xi-c   { background: var(--xi-c, #1a1a1a); border-radius: 50%; }    /* circle */
+.xi-w   { background: var(--xi-w, #fff); }                            /* white fill */
+.xi-g   { background: var(--xi-m, #555); }                            /* gray fill */
+
+
+/* ============================================================
+   一、通用电商 / 零售图标
+   ============================================================ */
+
+/* ── 购物车 ── */
+.xi-cart { position: relative; width: 80rpx; height: 80rpx; }
+.xi-cart .cart-body  { position:absolute; width:46rpx; height:32rpx; left:18rpx; top:26rpx; border:5rpx solid #1a1a1a; border-radius:0 0 6rpx 6rpx; background:transparent; border-top:none; }
+.xi-cart .cart-top   { position:absolute; width:14rpx; height:5rpx; left:14rpx; top:24rpx; background:#1a1a1a; border-radius:2rpx; transform:rotate(-30deg); transform-origin:right center; }
+.xi-cart .cart-bar   { position:absolute; width:26rpx; height:5rpx; left:24rpx; top:22rpx; background:#1a1a1a; border-radius:2rpx; }
+.xi-cart .cart-wl    { position:absolute; width:14rpx; height:14rpx; border-radius:50%; background:#1a1a1a; bottom:4rpx; left:22rpx; }
+.xi-cart .cart-wr    { position:absolute; width:14rpx; height:14rpx; border-radius:50%; background:#1a1a1a; bottom:4rpx; right:18rpx; }
+.xi-cart .cart-wli   { position:absolute; width:6rpx; height:6rpx; border-radius:50%; background:#fff; bottom:8rpx; left:26rpx; }
+.xi-cart .cart-wri   { position:absolute; width:6rpx; height:6rpx; border-radius:50%; background:#fff; bottom:8rpx; right:22rpx; }
+
+/* ── 搜索 ── */
+.xi-search { position:relative; width:80rpx; height:80rpx; }
+.xi-search .s-circle { position:absolute; width:38rpx; height:38rpx; border-radius:50%; border:6rpx solid #1a1a1a; top:10rpx; left:8rpx; background:transparent; }
+.xi-search .s-handle { position:absolute; width:18rpx; height:6rpx; background:#1a1a1a; border-radius:3rpx; bottom:14rpx; right:10rpx; transform:rotate(45deg); }
+
+/* ── 收藏/心 ── */
+.xi-heart { position:relative; width:80rpx; height:80rpx; }
+.xi-heart .h-left  { position:absolute; width:22rpx; height:36rpx; background:#1a1a1a; border-radius:22rpx 22rpx 0 0; top:18rpx; left:10rpx; transform:rotate(-30deg); transform-origin:bottom right; }
+.xi-heart .h-right { position:absolute; width:22rpx; height:36rpx; background:#1a1a1a; border-radius:22rpx 22rpx 0 0; top:18rpx; left:32rpx; transform:rotate(30deg); transform-origin:bottom left; }
+
+/* ── 用户/人 ── */
+.xi-user { position:relative; width:80rpx; height:80rpx; }
+.xi-user .u-head  { position:absolute; width:28rpx; height:28rpx; border-radius:50%; background:#1a1a1a; top:10rpx; left:26rpx; }
+.xi-user .u-body  { position:absolute; width:46rpx; height:22rpx; border-radius:22rpx 22rpx 0 0; background:#1a1a1a; bottom:10rpx; left:17rpx; }
+
+/* ── 定位/位置 ── */
+.xi-location { position:relative; width:80rpx; height:80rpx; }
+.xi-location .loc-pin   { position:absolute; width:36rpx; height:42rpx; border-radius:50% 50% 50% 50% / 60% 60% 40% 40%; background:#1a1a1a; top:8rpx; left:22rpx; }
+.xi-location .loc-hole  { position:absolute; width:16rpx; height:16rpx; border-radius:50%; background:#fff; top:20rpx; left:32rpx; }
+.xi-location .loc-tail  { position:absolute; width:0; height:0; border-left:10rpx solid transparent; border-right:10rpx solid transparent; border-top:16rpx solid #1a1a1a; bottom:12rpx; left:30rpx; }
+
+/* ── 电话 ── */
+.xi-phone { position:relative; width:80rpx; height:80rpx; }
+.xi-phone .ph-body   { position:absolute; width:38rpx; height:52rpx; border-radius:8rpx; border:6rpx solid #1a1a1a; background:transparent; top:14rpx; left:21rpx; }
+.xi-phone .ph-screen { position:absolute; width:24rpx; height:30rpx; background:#1a1a1a; top:22rpx; left:28rpx; border-radius:3rpx; }
+.xi-phone .ph-btn    { position:absolute; width:10rpx; height:10rpx; border-radius:50%; background:#1a1a1a; bottom:18rpx; left:35rpx; }
+
+/* ── 门店/商店 ── */
+.xi-store { position:relative; width:80rpx; height:80rpx; }
+.xi-store .st-roof  { position:absolute; width:0; height:0; border-left:38rpx solid transparent; border-right:38rpx solid transparent; border-bottom:22rpx solid #1a1a1a; top:8rpx; left:2rpx; }
+.xi-store .st-wall  { position:absolute; width:52rpx; height:32rpx; background:#1a1a1a; bottom:8rpx; left:14rpx; }
+.xi-store .st-door  { position:absolute; width:16rpx; height:22rpx; background:#fff; bottom:8rpx; left:32rpx; border-radius:8rpx 8rpx 0 0; }
+.xi-store .st-win   { position:absolute; width:12rpx; height:10rpx; background:#fff; top:38rpx; left:18rpx; border-radius:2rpx; }
+
+/* ── 星级/评分 ── */
+.xi-star { position:relative; width:80rpx; height:80rpx; }
+.xi-star .star-v  { position:absolute; width:12rpx; height:44rpx; background:#1a1a1a; top:18rpx; left:34rpx; }
+.xi-star .star-h  { position:absolute; width:44rpx; height:12rpx; background:#1a1a1a; top:30rpx; left:18rpx; }
+.xi-star .star-tl { position:absolute; width:10rpx; height:34rpx; background:#1a1a1a; top:20rpx; left:22rpx; transform:rotate(-45deg); }
+.xi-star .star-tr { position:absolute; width:10rpx; height:34rpx; background:#1a1a1a; top:20rpx; right:22rpx; transform:rotate(45deg); }
+
+/* ── 优惠券 ── */
+.xi-coupon { position:relative; width:80rpx; height:80rpx; }
+.xi-coupon .cp-body  { position:absolute; width:58rpx; height:38rpx; border:5rpx solid #1a1a1a; border-radius:6rpx; background:transparent; top:21rpx; left:11rpx; }
+.xi-coupon .cp-cut   { position:absolute; width:12rpx; height:12rpx; border-radius:50%; background:#F7F7F7; border:5rpx solid #1a1a1a; top:29rpx; left:6rpx; }
+.xi-coupon .cp-cut2  { position:absolute; width:12rpx; height:12rpx; border-radius:50%; background:#F7F7F7; border:5rpx solid #1a1a1a; top:29rpx; right:6rpx; }
+.xi-coupon .cp-line  { position:absolute; width:1rpx; height:26rpx; border-left:4rpx dashed #1a1a1a; top:27rpx; left:36rpx; opacity:0.4; }
+
+/* ── 通知/铃铛 ── */
+.xi-bell { position:relative; width:80rpx; height:80rpx; }
+.xi-bell .bl-bell  { position:absolute; width:38rpx; height:34rpx; border-radius:50% 50% 0 0; background:#1a1a1a; top:14rpx; left:21rpx; }
+.xi-bell .bl-base  { position:absolute; width:42rpx; height:8rpx; background:#1a1a1a; top:46rpx; left:19rpx; border-radius:2rpx; }
+.xi-bell .bl-ring  { position:absolute; width:14rpx; height:8rpx; border-radius:0 0 8rpx 8rpx; background:#1a1a1a; bottom:12rpx; left:33rpx; }
+.xi-bell .bl-dot   { position:absolute; width:8rpx; height:8rpx; border-radius:50%; background:#1a1a1a; top:10rpx; left:36rpx; }
+
+/* ── 订单/文件 ── */
+.xi-order { position:relative; width:80rpx; height:80rpx; }
+.xi-order .od-paper { position:absolute; width:46rpx; height:56rpx; border:5rpx solid #1a1a1a; border-radius:4rpx 4rpx 4rpx 4rpx; background:transparent; top:12rpx; left:17rpx; }
+.xi-order .od-fold  { position:absolute; width:14rpx; height:14rpx; border-right:5rpx solid #1a1a1a; border-bottom:5rpx solid #1a1a1a; top:12rpx; right:17rpx; background:#F7F7F7; }
+.xi-order .od-l1   { position:absolute; width:26rpx; height:4rpx; background:#1a1a1a; border-radius:2rpx; top:32rpx; left:27rpx; }
+.xi-order .od-l2   { position:absolute; width:26rpx; height:4rpx; background:#1a1a1a; border-radius:2rpx; top:42rpx; left:27rpx; }
+.xi-order .od-l3   { position:absolute; width:16rpx; height:4rpx; background:#1a1a1a; border-radius:2rpx; top:52rpx; left:27rpx; }
+
+/* ── 分享 ── */
+.xi-share { position:relative; width:80rpx; height:80rpx; }
+.xi-share .sh-tl  { position:absolute; width:14rpx; height:14rpx; border-radius:50%; background:#1a1a1a; top:14rpx; right:14rpx; }
+.xi-share .sh-bl  { position:absolute; width:14rpx; height:14rpx; border-radius:50%; background:#1a1a1a; bottom:20rpx; left:14rpx; }
+.xi-share .sh-br  { position:absolute; width:14rpx; height:14rpx; border-radius:50%; background:#1a1a1a; bottom:14rpx; right:20rpx; }
+.xi-share .sh-l1  { position:absolute; width:36rpx; height:4rpx; background:#1a1a1a; border-radius:2rpx; top:28rpx; left:20rpx; transform:rotate(30deg); }
+.xi-share .sh-l2  { position:absolute; width:36rpx; height:4rpx; background:#1a1a1a; border-radius:2rpx; bottom:30rpx; left:20rpx; transform:rotate(-30deg); }
+
+
+/* ============================================================
+   二、物流 / 配送图标（沿用首页风格）
+   ============================================================ */
+
+/* ── 小货车（已在首页使用，提取为通用组件） ── */
+.xi-truck { position:relative; width:130rpx; height:76rpx; }
+.xi-truck .tk-cargo   { position:absolute; width:78rpx; height:46rpx; left:0; top:8rpx; background:#1a1a1a; border-radius:5rpx 5rpx 0 0; }
+.xi-truck .tk-cab     { position:absolute; width:42rpx; height:42rpx; left:76rpx; top:12rpx; background:#1a1a1a; border-radius:4rpx 14rpx 0 0; }
+.xi-truck .tk-window  { position:absolute; width:22rpx; height:20rpx; left:88rpx; top:16rpx; background:#fff; border-radius:2rpx 10rpx 0 0; }
+.xi-truck .tk-door    { position:absolute; width:2rpx; height:40rpx; left:52rpx; top:8rpx; background:#fff; opacity:0.4; }
+.xi-truck .tk-chassis { position:absolute; width:120rpx; height:8rpx; left:0; top:54rpx; background:#1a1a1a; border-radius:2rpx; }
+.xi-truck .tk-wl      { position:absolute; width:26rpx; height:26rpx; border-radius:50%; background:#1a1a1a; border:5rpx solid #555; bottom:0; left:10rpx; box-sizing:border-box; }
+.xi-truck .tk-wli     { position:absolute; width:10rpx; height:10rpx; border-radius:50%; background:#fff; bottom:8rpx; left:18rpx; }
+.xi-truck .tk-wr      { position:absolute; width:26rpx; height:26rpx; border-radius:50%; background:#1a1a1a; border:5rpx solid #555; bottom:0; left:88rpx; box-sizing:border-box; }
+.xi-truck .tk-wri     { position:absolute; width:10rpx; height:10rpx; border-radius:50%; background:#fff; bottom:8rpx; left:96rpx; }
+.xi-truck .tk-light   { position:absolute; width:8rpx; height:10rpx; right:0; top:44rpx; background:#fff; border-radius:2rpx; }
+
+/* ── 外卖电动车（已在首页使用，提取为通用组件） ── */
+.xi-ebike { position:relative; width:130rpx; height:90rpx; }
+.xi-ebike .eb-bag      { position:absolute; width:40rpx; height:38rpx; left:2rpx; top:18rpx; background:#1a1a1a; border-radius:6rpx; }
+.xi-ebike .eb-bag-line { position:absolute; width:26rpx; height:3rpx; left:9rpx; top:34rpx; background:#fff; border-radius:2rpx; opacity:0.5; }
+.xi-ebike .eb-frame    { position:absolute; width:52rpx; height:8rpx; left:28rpx; top:44rpx; background:#1a1a1a; border-radius:4rpx; transform:rotate(-8deg); transform-origin:left center; }
+.xi-ebike .eb-fork     { position:absolute; width:7rpx; height:32rpx; left:94rpx; top:32rpx; background:#1a1a1a; border-radius:3rpx; transform:rotate(10deg); }
+.xi-ebike .eb-handle   { position:absolute; width:22rpx; height:6rpx; left:84rpx; top:30rpx; background:#1a1a1a; border-radius:3rpx; }
+.xi-ebike .eb-seat     { position:absolute; width:24rpx; height:6rpx; left:52rpx; top:28rpx; background:#1a1a1a; border-radius:3rpx; }
+.xi-ebike .eb-battery  { position:absolute; width:36rpx; height:16rpx; left:46rpx; top:44rpx; background:#333; border-radius:8rpx; }
+.xi-ebike .eb-wf       { position:absolute; width:28rpx; height:28rpx; border-radius:50%; background:#1a1a1a; border:5rpx solid #555; bottom:0; left:88rpx; box-sizing:border-box; }
+.xi-ebike .eb-wfi      { position:absolute; width:10rpx; height:10rpx; border-radius:50%; background:#fff; bottom:9rpx; left:96rpx; }
+.xi-ebike .eb-wr       { position:absolute; width:28rpx; height:28rpx; border-radius:50%; background:#1a1a1a; border:5rpx solid #555; bottom:0; left:10rpx; box-sizing:border-box; }
+.xi-ebike .eb-wri      { position:absolute; width:10rpx; height:10rpx; border-radius:50%; background:#fff; bottom:9rpx; left:18rpx; }
+.xi-ebike .eb-rider    { position:absolute; width:20rpx; height:24rpx; left:64rpx; top:14rpx; background:#1a1a1a; border-radius:4rpx 4rpx 6rpx 6rpx; }
+.xi-ebike .eb-helmet   { position:absolute; width:22rpx; height:20rpx; left:63rpx; top:0; background:#1a1a1a; border-radius:50% 50% 30% 30%; }
+
+/* ── 包裹/快递箱 ── */
+.xi-package { position:relative; width:80rpx; height:80rpx; }
+.xi-package .pkg-box  { position:absolute; width:50rpx; height:44rpx; border:5rpx solid #1a1a1a; border-radius:4rpx; background:transparent; top:20rpx; left:15rpx; }
+.xi-package .pkg-lid  { position:absolute; width:54rpx; height:14rpx; background:#1a1a1a; border-radius:4rpx 4rpx 0 0; top:16rpx; left:13rpx; }
+.xi-package .pkg-tape { position:absolute; width:12rpx; height:44rpx; background:#555; top:16rpx; left:34rpx; }
+.xi-package .pkg-h    { position:absolute; width:50rpx; height:5rpx; background:#555; top:36rpx; left:15rpx; }
+
+/* ── 飞机/航运 ── */
+.xi-plane { position:relative; width:80rpx; height:80rpx; }
+.xi-plane .pl-body  { position:absolute; width:52rpx; height:12rpx; background:#1a1a1a; border-radius:6rpx; top:34rpx; left:14rpx; }
+.xi-plane .pl-nose  { position:absolute; width:0; height:0; border-top:6rpx solid transparent; border-bottom:6rpx solid transparent; border-left:16rpx solid #1a1a1a; top:34rpx; right:8rpx; }
+.xi-plane .pl-wing  { position:absolute; width:36rpx; height:10rpx; background:#1a1a1a; border-radius:4rpx 4rpx 0 0; top:24rpx; left:22rpx; transform:skewX(-15deg); }
+.xi-plane .pl-tail  { position:absolute; width:16rpx; height:10rpx; background:#1a1a1a; border-radius:4rpx 4rpx 0 0; top:46rpx; left:16rpx; }
+
+
+/* ============================================================
+   三、文旅行业图标
+   ============================================================ */
+
+/* ── 景区/山峰 ── */
+.xi-mountain { position:relative; width:80rpx; height:80rpx; }
+.xi-mountain .mt-big  { position:absolute; width:0; height:0; border-left:30rpx solid transparent; border-right:30rpx solid transparent; border-bottom:44rpx solid #1a1a1a; bottom:12rpx; left:10rpx; }
+.xi-mountain .mt-sml  { position:absolute; width:0; height:0; border-left:18rpx solid transparent; border-right:18rpx solid transparent; border-bottom:30rpx solid #1a1a1a; bottom:12rpx; right:8rpx; }
+.xi-mountain .mt-snow { position:absolute; width:0; height:0; border-left:12rpx solid transparent; border-right:12rpx solid transparent; border-bottom:14rpx solid #fff; bottom:44rpx; left:28rpx; }
+
+/* ── 照相机 ── */
+.xi-camera { position:relative; width:80rpx; height:80rpx; }
+.xi-camera .cam-body { position:absolute; width:54rpx; height:36rpx; border:5rpx solid #1a1a1a; border-radius:6rpx; background:transparent; top:26rpx; left:13rpx; }
+.xi-camera .cam-bump { position:absolute; width:18rpx; height:10rpx; background:#1a1a1a; border-radius:4rpx 4rpx 0 0; top:18rpx; left:31rpx; }
+.xi-camera .cam-lens { position:absolute; width:20rpx; height:20rpx; border-radius:50%; border:5rpx solid #1a1a1a; background:transparent; top:33rpx; left:30rpx; }
+.xi-camera .cam-dot  { position:absolute; width:8rpx; height:8rpx; border-radius:50%; background:#1a1a1a; top:39rpx; left:36rpx; }
+.xi-camera .cam-fl   { position:absolute; width:8rpx; height:8rpx; border-radius:50%; border:3rpx solid #1a1a1a; top:30rpx; left:18rpx; background:transparent; }
+
+/* ── 帐篷/露营 ── */
+.xi-tent { position:relative; width:80rpx; height:80rpx; }
+.xi-tent .tn-left  { position:absolute; width:0; height:0; border-right:32rpx solid transparent; border-bottom:40rpx solid #1a1a1a; bottom:14rpx; left:8rpx; }
+.xi-tent .tn-right { position:absolute; width:0; height:0; border-left:32rpx solid transparent; border-bottom:40rpx solid #1a1a1a; bottom:14rpx; right:8rpx; }
+.xi-tent .tn-inner { position:absolute; width:0; height:0; border-left:16rpx solid transparent; border-right:16rpx solid transparent; border-bottom:26rpx solid #F7F7F7; bottom:14rpx; left:24rpx; }
+.xi-tent .tn-door  { position:absolute; width:14rpx; height:18rpx; background:#1a1a1a; border-radius:7rpx 7rpx 0 0; bottom:14rpx; left:33rpx; }
+.xi-tent .tn-ground{ position:absolute; width:64rpx; height:5rpx; background:#1a1a1a; border-radius:2rpx; bottom:10rpx; left:8rpx; }
+
+/* ── 地图 ── */
+.xi-map { position:relative; width:80rpx; height:80rpx; }
+.xi-map .map-body { position:absolute; width:54rpx; height:46rpx; border:5rpx solid #1a1a1a; border-radius:4rpx; background:transparent; top:17rpx; left:13rpx; }
+.xi-map .map-fold { position:absolute; width:5rpx; height:46rpx; background:#1a1a1a; top:17rpx; left:33rpx; }
+.xi-map .map-pin  { position:absolute; width:14rpx; height:16rpx; border-radius:50% 50% 50% 50% / 60% 60% 40% 40%; background:#1a1a1a; top:22rpx; left:38rpx; }
+.xi-map .map-pt   { position:absolute; width:0; height:0; border-left:5rpx solid transparent; border-right:5rpx solid transparent; border-top:7rpx solid #1a1a1a; top:36rpx; left:40rpx; }
+
+/* ── 门票 ── */
+.xi-ticket { position:relative; width:80rpx; height:80rpx; }
+.xi-ticket .tkt-body  { position:absolute; width:58rpx; height:36rpx; border:5rpx solid #1a1a1a; border-radius:4rpx; background:transparent; top:22rpx; left:11rpx; }
+.xi-ticket .tkt-cutl  { position:absolute; width:12rpx; height:12rpx; border-radius:50%; background:#F7F7F7; border:5rpx solid #1a1a1a; top:30rpx; left:6rpx; }
+.xi-ticket .tkt-cutr  { position:absolute; width:12rpx; height:12rpx; border-radius:50%; background:#F7F7F7; border:5rpx solid #1a1a1a; top:30rpx; right:6rpx; }
+.xi-ticket .tkt-dash  { position:absolute; width:1rpx; height:28rpx; border-left:4rpx dashed #1a1a1a; top:26rpx; left:38rpx; opacity:0.35; }
+.xi-ticket .tkt-star  { position:absolute; width:6rpx; height:6rpx; border-radius:50%; background:#1a1a1a; top:34rpx; left:20rpx; }
+.xi-ticket .tkt-l1    { position:absolute; width:16rpx; height:4rpx; background:#1a1a1a; border-radius:2rpx; top:34rpx; left:18rpx; }
+.xi-ticket .tkt-l2    { position:absolute; width:10rpx; height:4rpx; background:#1a1a1a; border-radius:2rpx; top:43rpx; left:18rpx; }
+
+
+/* ============================================================
+   四、法律行业图标
+   ============================================================ */
+
+/* ── 天平/公正 ── */
+.xi-scale { position:relative; width:80rpx; height:80rpx; }
+.xi-scale .sc-stand  { position:absolute; width:6rpx; height:44rpx; background:#1a1a1a; border-radius:3rpx; top:14rpx; left:37rpx; }
+.xi-scale .sc-base   { position:absolute; width:40rpx; height:6rpx; background:#1a1a1a; border-radius:3rpx; bottom:12rpx; left:20rpx; }
+.xi-scale .sc-arm    { position:absolute; width:54rpx; height:5rpx; background:#1a1a1a; border-radius:2rpx; top:18rpx; left:13rpx; }
+.xi-scale .sc-pl     { position:absolute; width:16rpx; height:5rpx; border-radius:50% 50% 0 0; border:4rpx solid #1a1a1a; border-bottom:none; background:transparent; top:26rpx; left:10rpx; }
+.xi-scale .sc-pr     { position:absolute; width:16rpx; height:5rpx; border-radius:50% 50% 0 0; border:4rpx solid #1a1a1a; border-bottom:none; background:transparent; top:26rpx; right:10rpx; }
+.xi-scale .sc-wl     { position:absolute; width:3rpx; height:10rpx; background:#1a1a1a; top:22rpx; left:17rpx; }
+.xi-scale .sc-wr     { position:absolute; width:3rpx; height:10rpx; background:#1a1a1a; top:22rpx; right:17rpx; }
+
+/* ── 盾牌/保障 ── */
+.xi-shield { position:relative; width:80rpx; height:80rpx; }
+.xi-shield .shd-body { position:absolute; width:48rpx; height:52rpx; background:#1a1a1a; border-radius:50% 50% 50% 50% / 40% 40% 60% 60%; top:10rpx; left:16rpx; }
+.xi-shield .shd-inner{ position:absolute; width:32rpx; height:36rpx; background:#F7F7F7; border-radius:50% 50% 50% 50% / 40% 40% 60% 60%; top:18rpx; left:24rpx; }
+.xi-shield .shd-check{ position:absolute; width:20rpx; height:10rpx; border-left:5rpx solid #1a1a1a; border-bottom:5rpx solid #1a1a1a; top:34rpx; left:30rpx; transform:rotate(-45deg); }
+
+/* ── 合同/文书 ── */
+.xi-contract { position:relative; width:80rpx; height:80rpx; }
+.xi-contract .ct-paper { position:absolute; width:48rpx; height:58rpx; border:5rpx solid #1a1a1a; border-radius:4rpx; background:transparent; top:11rpx; left:16rpx; }
+.xi-contract .ct-fold  { position:absolute; width:14rpx; height:14rpx; border-right:5rpx solid #1a1a1a; border-bottom:5rpx solid #1a1a1a; top:11rpx; right:16rpx; background:#F7F7F7; }
+.xi-contract .ct-l1   { position:absolute; width:28rpx; height:4rpx; background:#1a1a1a; border-radius:2rpx; top:30rpx; left:26rpx; }
+.xi-contract .ct-l2   { position:absolute; width:28rpx; height:4rpx; background:#1a1a1a; border-radius:2rpx; top:40rpx; left:26rpx; }
+.xi-contract .ct-l3   { position:absolute; width:18rpx; height:4rpx; background:#1a1a1a; border-radius:2rpx; top:50rpx; left:26rpx; }
+.xi-contract .ct-sign { position:absolute; width:22rpx; height:4rpx; background:#555; border-radius:2rpx; bottom:16rpx; left:26rpx; transform:rotate(-5deg); }
+
+/* ── 印章 ── */
+.xi-stamp { position:relative; width:80rpx; height:80rpx; }
+.xi-stamp .st-body  { position:absolute; width:42rpx; height:42rpx; border-radius:50%; border:6rpx solid #1a1a1a; background:transparent; top:16rpx; left:19rpx; }
+.xi-stamp .st-inner { position:absolute; width:28rpx; height:28rpx; border-radius:50%; border:4rpx solid #1a1a1a; background:transparent; top:22rpx; left:26rpx; }
+.xi-stamp .st-dot   { position:absolute; width:8rpx; height:8rpx; border-radius:50%; background:#1a1a1a; top:36rpx; left:36rpx; }
+.xi-stamp .st-handle{ position:absolute; width:10rpx; height:16rpx; background:#1a1a1a; border-radius:5rpx 5rpx 0 0; top:4rpx; left:35rpx; }
+
+
+/* ============================================================
+   五、农业 / 牧业图标
+   ============================================================ */
+
+/* ── 树/植物 ── */
+.xi-tree { position:relative; width:80rpx; height:80rpx; }
+.xi-tree .tr-trunk { position:absolute; width:12rpx; height:26rpx; background:#1a1a1a; border-radius:2rpx; bottom:8rpx; left:34rpx; }
+.xi-tree .tr-top   { position:absolute; width:0; height:0; border-left:24rpx solid transparent; border-right:24rpx solid transparent; border-bottom:30rpx solid #1a1a1a; top:10rpx; left:16rpx; }
+.xi-tree .tr-mid   { position:absolute; width:0; height:0; border-left:28rpx solid transparent; border-right:28rpx solid transparent; border-bottom:26rpx solid #1a1a1a; top:28rpx; left:12rpx; }
+
+/* ── 麦穗/粮食 ── */
+.xi-wheat { position:relative; width:80rpx; height:80rpx; }
+.xi-wheat .wt-stem  { position:absolute; width:5rpx; height:50rpx; background:#1a1a1a; border-radius:2rpx; top:18rpx; left:38rpx; }
+.xi-wheat .wt-gl    { position:absolute; width:14rpx; height:8rpx; background:#1a1a1a; border-radius:4rpx; left:24rpx; }
+.xi-wheat .wt-gr    { position:absolute; width:14rpx; height:8rpx; background:#1a1a1a; border-radius:4rpx; left:42rpx; }
+.xi-wheat .wt-g1l   { top:22rpx; }
+.xi-wheat .wt-g1r   { top:22rpx; }
+.xi-wheat .wt-g2l   { top:33rpx; }
+.xi-wheat .wt-g2r   { top:33rpx; }
+.xi-wheat .wt-g3l   { top:44rpx; }
+.xi-wheat .wt-g3r   { top:44rpx; }
+.xi-wheat .wt-top   { position:absolute; width:8rpx; height:14rpx; background:#1a1a1a; border-radius:4rpx; top:8rpx; left:36rpx; }
+
+/* ── 牛头（草原牧业） ── */
+.xi-cow { position:relative; width:80rpx; height:80rpx; }
+.xi-cow .cow-head  { position:absolute; width:36rpx; height:30rpx; background:#1a1a1a; border-radius:8rpx; top:24rpx; left:22rpx; }
+.xi-cow .cow-nose  { position:absolute; width:24rpx; height:14rpx; background:#555; border-radius:6rpx; top:40rpx; left:28rpx; }
+.xi-cow .cow-nl    { position:absolute; width:6rpx; height:6rpx; border-radius:50%; background:#fff; top:43rpx; left:31rpx; }
+.xi-cow .cow-nr    { position:absolute; width:6rpx; height:6rpx; border-radius:50%; background:#fff; top:43rpx; right:31rpx; }
+.xi-cow .cow-el    { position:absolute; width:10rpx; height:18rpx; background:#1a1a1a; border-radius:50%; top:18rpx; left:18rpx; transform:rotate(-20deg); }
+.xi-cow .cow-er    { position:absolute; width:10rpx; height:18rpx; background:#1a1a1a; border-radius:50%; top:18rpx; right:18rpx; transform:rotate(20deg); }
+.xi-cow .cow-hl    { position:absolute; width:5rpx; height:14rpx; background:#1a1a1a; border-radius:2rpx; top:8rpx; left:24rpx; transform:rotate(-15deg); }
+.xi-cow .cow-hr    { position:absolute; width:5rpx; height:14rpx; background:#1a1a1a; border-radius:2rpx; top:8rpx; right:24rpx; transform:rotate(15deg); }
+
+/* ── 温度计/新鲜冷链 ── */
+.xi-temp { position:relative; width:80rpx; height:80rpx; }
+.xi-temp .tp-tube  { position:absolute; width:14rpx; height:46rpx; border:5rpx solid #1a1a1a; border-radius:7rpx 7rpx 0 0; background:transparent; top:10rpx; left:33rpx; }
+.xi-temp .tp-ball  { position:absolute; width:22rpx; height:22rpx; border-radius:50%; background:#1a1a1a; bottom:8rpx; left:29rpx; }
+.xi-temp .tp-fill  { position:absolute; width:4rpx; height:22rpx; background:#1a1a1a; border-radius:2rpx; bottom:22rpx; left:38rpx; }
+.xi-temp .tp-tick1 { position:absolute; width:8rpx; height:4rpx; background:#1a1a1a; border-radius:2rpx; top:26rpx; right:22rpx; }
+.xi-temp .tp-tick2 { position:absolute; width:6rpx; height:4rpx; background:#1a1a1a; border-radius:2rpx; top:36rpx; right:22rpx; }
+
+/* ── 草原/牧场 ── */
+.xi-field { position:relative; width:80rpx; height:80rpx; }
+.xi-field .fd-sun    { position:absolute; width:22rpx; height:22rpx; border-radius:50%; background:#1a1a1a; top:8rpx; left:29rpx; }
+.xi-field .fd-ray1   { position:absolute; width:4rpx; height:10rpx; background:#1a1a1a; border-radius:2rpx; top:0; left:38rpx; }
+.xi-field .fd-ray2   { position:absolute; width:4rpx; height:10rpx; background:#1a1a1a; border-radius:2rpx; top:7rpx; right:14rpx; transform:rotate(45deg); }
+.xi-field .fd-ray3   { position:absolute; width:4rpx; height:10rpx; background:#1a1a1a; border-radius:2rpx; top:7rpx; left:14rpx; transform:rotate(-45deg); }
+.xi-field .fd-ground { position:absolute; width:64rpx; height:5rpx; background:#1a1a1a; border-radius:2rpx; bottom:16rpx; left:8rpx; }
+.xi-field .fd-grass1 { position:absolute; width:5rpx; height:14rpx; background:#1a1a1a; border-radius:3rpx 3rpx 0 0; bottom:20rpx; left:18rpx; }
+.xi-field .fd-grass2 { position:absolute; width:5rpx; height:18rpx; background:#1a1a1a; border-radius:3rpx 3rpx 0 0; bottom:20rpx; left:30rpx; }
+.xi-field .fd-grass3 { position:absolute; width:5rpx; height:12rpx; background:#1a1a1a; border-radius:3rpx 3rpx 0 0; bottom:20rpx; left:44rpx; }
+.xi-field .fd-grass4 { position:absolute; width:5rpx; height:16rpx; background:#1a1a1a; border-radius:3rpx 3rpx 0 0; bottom:20rpx; right:14rpx; }
+
+
+/* ============================================================
+   六、我的页面 / 订单 / 服务图标  v1.1
+   ============================================================ */
+
+/* ── 待付款（钱包/账单） ── */
+.xi-pay { position:relative; width:80rpx; height:80rpx; }
+.xi-pay .pay-body  { position:absolute; width:52rpx; height:40rpx; border:5rpx solid #1a1a1a; border-radius:6rpx; background:transparent; top:20rpx; left:14rpx; }
+.xi-pay .pay-top   { position:absolute; width:52rpx; height:5rpx; background:#1a1a1a; border-radius:2rpx; top:30rpx; left:14rpx; }
+.xi-pay .pay-coin  { position:absolute; width:18rpx; height:18rpx; border-radius:50%; border:4rpx solid #1a1a1a; background:transparent; top:38rpx; left:31rpx; }
+
+/* ── 待发货（仓库/箱子） ── */
+.xi-ship { position:relative; width:80rpx; height:80rpx; }
+.xi-ship .sp-box   { position:absolute; width:48rpx; height:36rpx; border:5rpx solid #1a1a1a; border-radius:4rpx; background:transparent; top:28rpx; left:16rpx; }
+.xi-ship .sp-lid   { position:absolute; width:52rpx; height:12rpx; background:#1a1a1a; border-radius:4rpx 4rpx 0 0; top:18rpx; left:14rpx; }
+.xi-ship .sp-tape  { position:absolute; width:10rpx; height:36rpx; background:#555; top:18rpx; left:35rpx; }
+.xi-ship .sp-h     { position:absolute; width:48rpx; height:4rpx; background:#555; top:38rpx; left:16rpx; }
+
+/* ── 待收货（货车） ── */
+.xi-receive { position:relative; width:80rpx; height:80rpx; }
+.xi-receive .rv-cargo  { position:absolute; width:38rpx; height:26rpx; background:#1a1a1a; border-radius:3rpx 3rpx 0 0; top:20rpx; left:6rpx; }
+.xi-receive .rv-cab    { position:absolute; width:22rpx; height:22rpx; background:#1a1a1a; border-radius:2rpx 10rpx 0 0; top:24rpx; left:44rpx; }
+.xi-receive .rv-win    { position:absolute; width:12rpx; height:11rpx; background:#fff; border-radius:1rpx 6rpx 0 0; top:26rpx; left:52rpx; }
+.xi-receive .rv-chassis{ position:absolute; width:66rpx; height:6rpx; background:#1a1a1a; border-radius:1rpx; top:46rpx; left:6rpx; }
+.xi-receive .rv-wl     { position:absolute; width:16rpx; height:16rpx; border-radius:50%; background:#1a1a1a; border:3rpx solid #555; bottom:8rpx; left:12rpx; box-sizing:border-box; }
+.xi-receive .rv-wli    { position:absolute; width:6rpx; height:6rpx; border-radius:50%; background:#fff; bottom:13rpx; left:17rpx; }
+.xi-receive .rv-wr     { position:absolute; width:16rpx; height:16rpx; border-radius:50%; background:#1a1a1a; border:3rpx solid #555; bottom:8rpx; left:52rpx; box-sizing:border-box; }
+.xi-receive .rv-wri    { position:absolute; width:6rpx; height:6rpx; border-radius:50%; background:#fff; bottom:13rpx; left:57rpx; }
+.xi-receive .rv-light  { position:absolute; width:5rpx; height:7rpx; background:#fff; border-radius:1rpx; top:32rpx; right:8rpx; }
+
+/* ── 待评价（对话气泡+星） ── */
+.xi-review { position:relative; width:80rpx; height:80rpx; }
+.xi-review .rv-bubble { position:absolute; width:50rpx; height:36rpx; border:5rpx solid #1a1a1a; border-radius:10rpx; background:transparent; top:12rpx; left:15rpx; }
+.xi-review .rv-tail   { position:absolute; width:0; height:0; border-left:8rpx solid transparent; border-right:8rpx solid transparent; border-top:10rpx solid #1a1a1a; top:44rpx; left:20rpx; }
+.xi-review .rv-star1  { position:absolute; width:6rpx; height:6rpx; border-radius:50%; background:#1a1a1a; top:28rpx; left:25rpx; }
+.xi-review .rv-star2  { position:absolute; width:6rpx; height:6rpx; border-radius:50%; background:#1a1a1a; top:28rpx; left:37rpx; }
+.xi-review .rv-star3  { position:absolute; width:6rpx; height:6rpx; border-radius:50%; background:#1a1a1a; top:28rpx; left:49rpx; }
+
+/* ── 退款/售后（返回箭头+圆圈） ── */
+.xi-refund { position:relative; width:80rpx; height:80rpx; }
+.xi-refund .rf-circle { position:absolute; width:42rpx; height:42rpx; border-radius:50%; border:5rpx solid #1a1a1a; background:transparent; top:16rpx; left:16rpx; }
+.xi-refund .rf-arrow  { position:absolute; width:18rpx; height:5rpx; background:#1a1a1a; border-radius:2rpx; top:28rpx; left:24rpx; }
+.xi-refund .rf-arrowt { position:absolute; width:0; height:0; border-top:8rpx solid transparent; border-bottom:8rpx solid transparent; border-right:12rpx solid #1a1a1a; top:24rpx; left:16rpx; }
+.xi-refund .rf-dollar { position:absolute; width:5rpx; height:20rpx; background:#1a1a1a; border-radius:2rpx; top:30rpx; left:38rpx; }
+.xi-refund .rf-dl     { position:absolute; width:14rpx; height:4rpx; background:#1a1a1a; border-radius:2rpx; top:34rpx; left:34rpx; }
+.xi-refund .rf-d2     { position:absolute; width:14rpx; height:4rpx; background:#1a1a1a; border-radius:2rpx; top:42rpx; left:34rpx; }
+
+/* ── 门店寄存（储物柜） ── */
+.xi-locker { position:relative; width:80rpx; height:80rpx; }
+.xi-locker .lk-body  { position:absolute; width:52rpx; height:50rpx; border:5rpx solid #1a1a1a; border-radius:4rpx; background:transparent; top:14rpx; left:14rpx; }
+.xi-locker .lk-mid   { position:absolute; width:42rpx; height:4rpx; background:#1a1a1a; border-radius:2rpx; top:36rpx; left:19rpx; }
+.xi-locker .lk-vtl   { position:absolute; width:4rpx; height:16rpx; background:#1a1a1a; border-radius:2rpx; top:18rpx; left:38rpx; }
+.xi-locker .lk-vtr   { position:absolute; width:4rpx; height:16rpx; background:#1a1a1a; border-radius:2rpx; top:40rpx; left:38rpx; }
+.xi-locker .lk-dotl  { position:absolute; width:7rpx; height:7rpx; border-radius:50%; border:3rpx solid #1a1a1a; background:transparent; top:26rpx; left:28rpx; }
+.xi-locker .lk-dotr  { position:absolute; width:7rpx; height:7rpx; border-radius:50%; border:3rpx solid #1a1a1a; background:transparent; top:48rpx; left:28rpx; }
+
+/* ── 代邮寄（邮箱/信封+箭头） ── */
+.xi-postal { position:relative; width:80rpx; height:80rpx; }
+.xi-postal .ps-env   { position:absolute; width:52rpx; height:36rpx; border:5rpx solid #1a1a1a; border-radius:4rpx; background:transparent; top:16rpx; left:14rpx; }
+.xi-postal .ps-vl    { position:absolute; width:28rpx; height:4rpx; background:#1a1a1a; border-radius:2rpx; top:28rpx; left:14rpx; transform:rotate(22deg); transform-origin:left center; }
+.xi-postal .ps-vr    { position:absolute; width:28rpx; height:4rpx; background:#1a1a1a; border-radius:2rpx; top:28rpx; right:14rpx; transform:rotate(-22deg); transform-origin:right center; }
+.xi-postal .ps-arrow { position:absolute; width:22rpx; height:4rpx; background:#1a1a1a; border-radius:2rpx; bottom:10rpx; left:44rpx; }
+.xi-postal .ps-arrt  { position:absolute; width:0; height:0; border-left:8rpx solid transparent; border-right:8rpx solid transparent; border-bottom:8rpx solid #1a1a1a; bottom:13rpx; right:8rpx; transform:rotate(90deg); }
+
+/* ── 门店配送（店+箭头） ── */
+.xi-delivery { position:relative; width:80rpx; height:80rpx; }
+.xi-delivery .dl-roof  { position:absolute; width:0; height:0; border-left:24rpx solid transparent; border-right:24rpx solid transparent; border-bottom:16rpx solid #1a1a1a; top:8rpx; left:16rpx; }
+.xi-delivery .dl-wall  { position:absolute; width:32rpx; height:22rpx; background:#1a1a1a; top:24rpx; left:24rpx; }
+.xi-delivery .dl-door  { position:absolute; width:10rpx; height:14rpx; background:#fff; top:32rpx; left:35rpx; border-radius:5rpx 5rpx 0 0; }
+.xi-delivery .dl-arrow { position:absolute; width:24rpx; height:4rpx; background:#1a1a1a; border-radius:2rpx; bottom:10rpx; right:4rpx; }
+.xi-delivery .dl-arrt  { position:absolute; width:0; height:0; border-top:7rpx solid transparent; border-bottom:7rpx solid transparent; border-left:10rpx solid #1a1a1a; bottom:8rpx; right:2rpx; }
+
+/* ── 兑换礼品卡（礼盒+卡片） ── */
+.xi-giftcard { position:relative; width:80rpx; height:80rpx; }
+.xi-giftcard .gc-box   { position:absolute; width:50rpx; height:36rpx; border:5rpx solid #1a1a1a; border-radius:4rpx; background:transparent; top:24rpx; left:15rpx; }
+.xi-giftcard .gc-lid   { position:absolute; width:54rpx; height:12rpx; background:#1a1a1a; border-radius:4rpx 4rpx 0 0; top:14rpx; left:13rpx; }
+.xi-giftcard .gc-bow   { position:absolute; width:5rpx; height:20rpx; background:#fff; border-radius:2rpx; top:8rpx; left:38rpx; }
+.xi-giftcard .gc-bowh  { position:absolute; width:20rpx; height:5rpx; background:#fff; border-radius:2rpx; top:16rpx; left:30rpx; }
+.xi-giftcard .gc-line  { position:absolute; width:28rpx; height:4rpx; background:#555; border-radius:2rpx; top:40rpx; left:26rpx; }
+
+/* ── 会员日礼（日历+礼品标签） ── */
+.xi-memberday { position:relative; width:80rpx; height:80rpx; }
+.xi-memberday .md-cal   { position:absolute; width:50rpx; height:44rpx; border:5rpx solid #1a1a1a; border-radius:4rpx; background:transparent; top:18rpx; left:15rpx; }
+.xi-memberday .md-top   { position:absolute; width:50rpx; height:12rpx; background:#1a1a1a; border-radius:4rpx 4rpx 0 0; top:18rpx; left:15rpx; }
+.xi-memberday .md-pin1  { position:absolute; width:5rpx; height:14rpx; background:#1a1a1a; border-radius:3rpx; top:10rpx; left:27rpx; }
+.xi-memberday .md-pin2  { position:absolute; width:5rpx; height:14rpx; background:#1a1a1a; border-radius:3rpx; top:10rpx; right:27rpx; }
+.xi-memberday .md-star  { position:absolute; width:20rpx; height:20rpx; top:36rpx; left:30rpx; }
+.xi-memberday .md-s1    { position:absolute; width:4rpx; height:18rpx; background:#1a1a1a; top:37rpx; left:38rpx; }
+.xi-memberday .md-s2    { position:absolute; width:18rpx; height:4rpx; background:#1a1a1a; top:44rpx; left:31rpx; }
+
+/* ── 生日管家（蛋糕） ── */
+.xi-birthday { position:relative; width:80rpx; height:80rpx; }
+.xi-birthday .bd-plate { position:absolute; width:54rpx; height:28rpx; border:5rpx solid #1a1a1a; border-radius:4rpx 4rpx 14rpx 14rpx; background:transparent; top:38rpx; left:13rpx; }
+.xi-birthday .bd-cream { position:absolute; width:42rpx; height:10rpx; background:#1a1a1a; border-radius:6rpx; top:30rpx; left:19rpx; }
+.xi-birthday .bd-c1    { position:absolute; width:5rpx; height:16rpx; background:#1a1a1a; border-radius:3rpx; top:14rpx; left:24rpx; }
+.xi-birthday .bd-c2    { position:absolute; width:5rpx; height:16rpx; background:#1a1a1a; border-radius:3rpx; top:14rpx; left:38rpx; }
+.xi-birthday .bd-c3    { position:absolute; width:5rpx; height:16rpx; background:#1a1a1a; border-radius:3rpx; top:14rpx; right:24rpx; }
+.xi-birthday .bd-fl1   { position:absolute; width:5rpx; height:8rpx; border-radius:50%; background:#1a1a1a; top:8rpx; left:22rpx; }
+.xi-birthday .bd-fl2   { position:absolute; width:5rpx; height:8rpx; border-radius:50%; background:#1a1a1a; top:8rpx; left:36rpx; }
+.xi-birthday .bd-fl3   { position:absolute; width:5rpx; height:8rpx; border-radius:50%; background:#1a1a1a; top:8rpx; right:22rpx; }
+
+/* ── 电子贸易卡（信用卡样式） ── */
+.xi-ecard { position:relative; width:80rpx; height:80rpx; }
+.xi-ecard .ec-body  { position:absolute; width:58rpx; height:40rpx; border:5rpx solid #1a1a1a; border-radius:6rpx; background:transparent; top:20rpx; left:11rpx; }
+.xi-ecard .ec-strip { position:absolute; width:58rpx; height:10rpx; background:#1a1a1a; border-radius:0; top:30rpx; left:11rpx; }
+.xi-ecard .ec-chip  { position:absolute; width:14rpx; height:10rpx; border:3rpx solid #1a1a1a; border-radius:2rpx; background:transparent; top:40rpx; left:20rpx; }
+.xi-ecard .ec-dot1  { position:absolute; width:7rpx; height:7rpx; border-radius:50%; border:3rpx solid #1a1a1a; background:transparent; top:43rpx; left:42rpx; }
+.xi-ecard .ec-dot2  { position:absolute; width:7rpx; height:7rpx; border-radius:50%; border:3rpx solid #1a1a1a; background:transparent; top:43rpx; left:50rpx; }
+
+/* ── 活动中心（彩带礼物） ── */
+.xi-activity { position:relative; width:80rpx; height:80rpx; }
+.xi-activity .ac-box   { position:absolute; width:46rpx; height:34rpx; border:5rpx solid #1a1a1a; border-radius:4rpx; background:transparent; top:28rpx; left:17rpx; }
+.xi-activity .ac-lid   { position:absolute; width:50rpx; height:10rpx; background:#1a1a1a; border-radius:4rpx 4rpx 0 0; top:19rpx; left:15rpx; }
+.xi-activity .ac-vbow  { position:absolute; width:4rpx; height:22rpx; background:#fff; top:14rpx; left:38rpx; }
+.xi-activity .ac-hbow  { position:absolute; width:22rpx; height:4rpx; background:#fff; top:24rpx; left:29rpx; }
+.xi-activity .ac-bl    { position:absolute; width:14rpx; height:14rpx; border-radius:50%; border:4rpx solid #1a1a1a; background:transparent; top:8rpx; left:20rpx; }
+.xi-activity .ac-br    { position:absolute; width:14rpx; height:14rpx; border-radius:50%; border:4rpx solid #1a1a1a; background:transparent; top:8rpx; right:20rpx; }
+
+/* ── 消息中心（信封） ── */
+.xi-message { position:relative; width:80rpx; height:80rpx; }
+.xi-message .mg-env  { position:absolute; width:52rpx; height:38rpx; border:5rpx solid #1a1a1a; border-radius:4rpx; background:transparent; top:21rpx; left:14rpx; }
+.xi-message .mg-vl   { position:absolute; width:30rpx; height:4rpx; background:#1a1a1a; border-radius:2rpx; top:32rpx; left:14rpx; transform:rotate(25deg); transform-origin:left center; }
+.xi-message .mg-vr   { position:absolute; width:30rpx; height:4rpx; background:#1a1a1a; border-radius:2rpx; top:32rpx; right:14rpx; transform:rotate(-25deg); transform-origin:right center; }
+
+/* ── 账号与安全（齿轮） ── */
+.xi-security { position:relative; width:80rpx; height:80rpx; }
+.xi-security .sc-outer { position:absolute; width:38rpx; height:38rpx; border-radius:50%; border:5rpx solid #1a1a1a; background:transparent; top:21rpx; left:21rpx; }
+.xi-security .sc-inner { position:absolute; width:18rpx; height:18rpx; border-radius:50%; background:#1a1a1a; top:31rpx; left:31rpx; }
+.xi-security .sc-t1  { position:absolute; width:8rpx; height:10rpx; background:#1a1a1a; border-radius:2rpx; top:12rpx; left:36rpx; }
+.xi-security .sc-t2  { position:absolute; width:8rpx; height:10rpx; background:#1a1a1a; border-radius:2rpx; bottom:12rpx; left:36rpx; }
+.xi-security .sc-t3  { position:absolute; width:10rpx; height:8rpx; background:#1a1a1a; border-radius:2rpx; top:36rpx; left:12rpx; }
+.xi-security .sc-t4  { position:absolute; width:10rpx; height:8rpx; background:#1a1a1a; border-radius:2rpx; top:36rpx; right:12rpx; }
+
+/* ── 定位导航（位置针） ── */
+.xi-nav { position:relative; width:80rpx; height:80rpx; }
+.xi-nav .nv-pin   { position:absolute; width:32rpx; height:36rpx; border-radius:50% 50% 50% 50% / 60% 60% 40% 40%; background:#1a1a1a; top:10rpx; left:24rpx; }
+.xi-nav .nv-hole  { position:absolute; width:14rpx; height:14rpx; border-radius:50%; background:#fff; top:22rpx; left:33rpx; }
+.xi-nav .nv-tail  { position:absolute; width:0; height:0; border-left:8rpx solid transparent; border-right:8rpx solid transparent; border-top:14rpx solid #1a1a1a; bottom:14rpx; left:32rpx; }
+
+/* ── 首页（房子） ── */
+.xi-home { position:relative; width:80rpx; height:80rpx; }
+.xi-home .hm-roof  { position:absolute; width:0; height:0; border-left:30rpx solid transparent; border-right:30rpx solid transparent; border-bottom:24rpx solid #1a1a1a; top:10rpx; left:10rpx; }
+.xi-home .hm-wall  { position:absolute; width:36rpx; height:28rpx; background:#1a1a1a; bottom:10rpx; left:22rpx; }
+.xi-home .hm-door  { position:absolute; width:14rpx; height:20rpx; background:#fff; bottom:10rpx; left:33rpx; border-radius:7rpx 7rpx 0 0; }
+
+/* ── 分类（九宫格） ── */
+.xi-category { position:relative; width:80rpx; height:80rpx; }
+.xi-category .ct-tl { position:absolute; width:22rpx; height:22rpx; border:5rpx solid #1a1a1a; border-radius:4rpx; background:transparent; top:12rpx; left:12rpx; }
+.xi-category .ct-tr { position:absolute; width:22rpx; height:22rpx; border:5rpx solid #1a1a1a; border-radius:4rpx; background:transparent; top:12rpx; right:12rpx; }
+.xi-category .ct-bl { position:absolute; width:22rpx; height:22rpx; border:5rpx solid #1a1a1a; border-radius:4rpx; background:transparent; bottom:12rpx; left:12rpx; }
+.xi-category .ct-br { position:absolute; width:22rpx; height:22rpx; border:5rpx solid #1a1a1a; border-radius:4rpx; background:transparent; bottom:12rpx; right:12rpx; }
+
+/* ── 视频/直播（播放圆圈） ── */
+.xi-video { position:relative; width:80rpx; height:80rpx; }
+.xi-video .vd-circle { position:absolute; width:52rpx; height:52rpx; border-radius:50%; border:5rpx solid #1a1a1a; background:transparent; top:14rpx; left:14rpx; }
+.xi-video .vd-play   { position:absolute; width:0; height:0; border-top:14rpx solid transparent; border-bottom:14rpx solid transparent; border-left:22rpx solid #1a1a1a; top:26rpx; left:32rpx; }
+
+/* ── 二维码（扫码） ── */
+.xi-qrcode { position:relative; width:80rpx; height:80rpx; }
+.xi-qrcode .qr-tl  { position:absolute; width:20rpx; height:20rpx; border:5rpx solid #1a1a1a; border-radius:2rpx; background:transparent; top:10rpx; left:10rpx; }
+.xi-qrcode .qr-tli { position:absolute; width:8rpx; height:8rpx; background:#1a1a1a; border-radius:1rpx; top:16rpx; left:16rpx; }
+.xi-qrcode .qr-tr  { position:absolute; width:20rpx; height:20rpx; border:5rpx solid #1a1a1a; border-radius:2rpx; background:transparent; top:10rpx; right:10rpx; }
+.xi-qrcode .qr-tri { position:absolute; width:8rpx; height:8rpx; background:#1a1a1a; border-radius:1rpx; top:16rpx; right:16rpx; }
+.xi-qrcode .qr-bl  { position:absolute; width:20rpx; height:20rpx; border:5rpx solid #1a1a1a; border-radius:2rpx; background:transparent; bottom:10rpx; left:10rpx; }
+.xi-qrcode .qr-bli { position:absolute; width:8rpx; height:8rpx; background:#1a1a1a; border-radius:1rpx; bottom:16rpx; left:16rpx; }
+.xi-qrcode .qr-d1  { position:absolute; width:5rpx; height:5rpx; background:#1a1a1a; border-radius:1rpx; bottom:26rpx; right:26rpx; }
+.xi-qrcode .qr-d2  { position:absolute; width:5rpx; height:5rpx; background:#1a1a1a; border-radius:1rpx; bottom:16rpx; right:16rpx; }
+.xi-qrcode .qr-d3  { position:absolute; width:5rpx; height:5rpx; background:#1a1a1a; border-radius:1rpx; bottom:16rpx; right:26rpx; }
+.xi-qrcode .qr-d4  { position:absolute; width:5rpx; height:5rpx; background:#1a1a1a; border-radius:1rpx; bottom:26rpx; right:16rpx; }
+
+/* ── 积分（五角星形态） ── */
+.xi-points { position:relative; width:80rpx; height:80rpx; }
+.xi-points .pt-circle { position:absolute; width:48rpx; height:48rpx; border-radius:50%; border:5rpx solid #1a1a1a; background:transparent; top:16rpx; left:16rpx; }
+.xi-points .pt-v  { position:absolute; width:4rpx; height:24rpx; background:#1a1a1a; border-radius:2rpx; top:28rpx; left:38rpx; }
+.xi-points .pt-h  { position:absolute; width:24rpx; height:4rpx; background:#1a1a1a; border-radius:2rpx; top:38rpx; left:28rpx; }
+
+/* ── 余额/钱包 ── */
+.xi-balance { position:relative; width:80rpx; height:80rpx; }
+.xi-balance .bl-body  { position:absolute; width:54rpx; height:38rpx; border:5rpx solid #1a1a1a; border-radius:4rpx 4rpx 6rpx 6rpx; background:transparent; top:24rpx; left:13rpx; }
+.xi-balance .bl-flap  { position:absolute; width:54rpx; height:16rpx; border:5rpx solid #1a1a1a; border-radius:6rpx 6rpx 0 0; background:#1a1a1a; top:14rpx; left:13rpx; }
+.xi-balance .bl-coin  { position:absolute; width:16rpx; height:16rpx; border-radius:50%; background:#fff; border:3rpx solid #555; top:36rpx; right:20rpx; }
+
+/* ── 收货地址（定位pin加对勾） ── */
+.xi-address { position:relative; width:80rpx; height:80rpx; }
+.xi-address .ad-pin   { position:absolute; width:34rpx; height:40rpx; border-radius:50% 50% 50% 50% / 60% 60% 40% 40%; background:#1a1a1a; top:8rpx; left:23rpx; }
+.xi-address .ad-hole  { position:absolute; width:15rpx; height:15rpx; border-radius:50%; background:#fff; top:20rpx; left:32rpx; }
+.xi-address .ad-tail  { position:absolute; width:0; height:0; border-left:9rpx solid transparent; border-right:9rpx solid transparent; border-top:13rpx solid #1a1a1a; bottom:14rpx; left:31rpx; }

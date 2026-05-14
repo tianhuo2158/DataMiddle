@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.platform.module.purchase.mapper.PurchaseReceiptMapper">
+
+    <!-- 根据订单ID查询收货单列表 -->
+    <select id="selectByOrderId" resultType="com.platform.module.purchase.entity.PurchaseReceipt">
+        SELECT *
+        FROM tb_purchase_receipt
+        WHERE order_id = #{orderId}
+          AND deleted = 0
+        ORDER BY created_time DESC
+    </select>
+
+    <!-- 根据供应商ID查询收货单列表 -->
+    <select id="selectBySupplierId" resultType="com.platform.module.purchase.entity.PurchaseReceipt">
+        SELECT *
+        FROM tb_purchase_receipt
+        WHERE supplier_id = #{supplierId}
+          AND deleted = 0
+        ORDER BY created_time DESC
+    </select>
+
+    <!-- 根据仓库ID查询收货单列表 -->
+    <select id="selectByWarehouseId" resultType="com.platform.module.purchase.entity.PurchaseReceipt">
+        SELECT *
+        FROM tb_purchase_receipt
+        WHERE warehouse_id = #{warehouseId}
+          AND deleted = 0
+        ORDER BY created_time DESC
+    </select>
+
+    <!-- 统计指定状态的收货单数量 -->
+    <select id="countByStatus" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM tb_purchase_receipt
+        WHERE status = #{status}
+          AND deleted = 0
+    </select>
+
+</mapper>

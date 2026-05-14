@@ -1,0 +1,570 @@
+/* 首页 - 小巴依 水墨黑白主题 对标肖君设计稿 */
+.page {
+  background: #F7F7F7;
+  min-height: 100vh;
+}
+
+/* ===== 顶部品牌区 ===== */
+.header {
+  background: #F7F7F7;
+  width: 100%;
+  padding: 60rpx 0 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.brand-block {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 品牌Logo图片 - 超大全宽，mix-blend-mode去除白色背景 */
+.logo-img {
+  width: 100%;
+  height: 360rpx;
+  mix-blend-mode: multiply;
+}
+
+/* 手绘栅栏插画 - 超大全宽，mix-blend-mode去除白色背景 */
+.fence-img {
+  width: 100%;
+  height: 220rpx;
+  margin-top: -20rpx;
+  mix-blend-mode: multiply;
+}
+
+/* ===== 功能入口（圆角卡片） ===== */
+.func-grid {
+  display: flex;
+  background: #fff;
+  margin: 36rpx 24rpx 0;
+  border-radius: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.06);
+}
+.func-card {
+  flex: 1;
+  padding: 44rpx 20rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.func-divider {
+  width: 1rpx;
+  background: #E8E8E8;
+  margin: 30rpx 0;
+}
+.func-en {
+  font-size: 20rpx;
+  color: #aaa;
+  letter-spacing: 4rpx;
+  font-weight: 600;
+  font-family: "Helvetica Neue", "Arial", sans-serif;
+}
+.func-zh {
+  font-size: 48rpx;
+  font-weight: 800;
+  color: #111;
+  margin-top: 10rpx;
+  font-family: "STKaiti", "Kaiti SC", serif;
+}
+.func-desc {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 12rpx;
+  line-height: 1.5;
+}
+
+/* ===== 配送卡片（圆角卡片，两列） ===== */
+.delivery-grid {
+  display: flex;
+  gap: 20rpx;
+  margin: 20rpx 24rpx 0;
+}
+.delivery-card {
+  flex: 1;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 36rpx 16rpx 32rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.06);
+}
+.delivery-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #111;
+}
+.delivery-icon-wrap {
+  margin: 20rpx 0 16rpx;
+  height: 100rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.deli-img { width: 90rpx; height: 70rpx; }
+
+/* ===== 小货车图标（CSS精绘，黑白水墨风） ===== */
+.truck-box {
+  position: relative;
+  width: 130rpx;
+  height: 76rpx;
+}
+
+/* 车厢主体（大矩形，偏左） */
+.tk-cargo {
+  position: absolute;
+  width: 78rpx; height: 46rpx;
+  left: 0; top: 8rpx;
+  background: #1a1a1a;
+  border-radius: 5rpx 5rpx 0 0;
+}
+
+/* 驾驶室（右侧，略高） */
+.tk-cab {
+  position: absolute;
+  width: 42rpx; height: 42rpx;
+  left: 76rpx; top: 12rpx;
+  background: #1a1a1a;
+  border-radius: 4rpx 14rpx 0 0;
+}
+
+/* 挡风玻璃（白色，驾驶室右上角） */
+.tk-window {
+  position: absolute;
+  width: 22rpx; height: 20rpx;
+  left: 88rpx; top: 16rpx;
+  background: #fff;
+  border-radius: 2rpx 10rpx 0 0;
+}
+
+/* 车厢门缝（白色细线） */
+.tk-door-line {
+  position: absolute;
+  width: 2rpx; height: 40rpx;
+  left: 52rpx; top: 8rpx;
+  background: #fff;
+  opacity: 0.4;
+}
+
+/* 底盘（连接车厢和驾驶室） */
+.tk-chassis {
+  position: absolute;
+  width: 120rpx; height: 8rpx;
+  left: 0; top: 54rpx;
+  background: #1a1a1a;
+  border-radius: 2rpx;
+}
+
+/* 车轮通用 */
+.tk-wheel {
+  position: absolute;
+  width: 26rpx; height: 26rpx;
+  border-radius: 50%;
+  background: #1a1a1a;
+  border: 5rpx solid #555;
+  bottom: 0;
+  box-sizing: border-box;
+}
+.tk-wheel-in {
+  position: absolute;
+  width: 10rpx; height: 10rpx;
+  border-radius: 50%;
+  background: #fff;
+  bottom: 8rpx;
+}
+
+/* 后轮（左） */
+.tk-wl  { left: 10rpx; }
+.tk-wli { left: 18rpx; }
+/* 前轮（右） */
+.tk-wr  { left: 88rpx; }
+.tk-wri { left: 96rpx; }
+
+/* 车头灯（驾驶室最右下角，白色小方块） */
+.tk-light {
+  position: absolute;
+  width: 8rpx; height: 10rpx;
+  right: 0; top: 44rpx;
+  background: #fff;
+  border-radius: 2rpx;
+  opacity: 0.9;
+}
+
+/* 排气管（底部左侧，小细管） */
+.tk-exhaust {
+  position: absolute;
+  width: 12rpx; height: 5rpx;
+  left: 0; bottom: 12rpx;
+  background: #555;
+  border-radius: 2rpx;
+}
+
+/* ===== 外卖电动车图标（CSS精绘，黑白水墨风） ===== */
+.ebike-box {
+  position: relative;
+  width: 130rpx;
+  height: 90rpx;
+}
+
+/* 车架主体（斜梁，用矩形旋转模拟） */
+.eb-frame {
+  position: absolute;
+  width: 52rpx; height: 8rpx;
+  left: 28rpx; top: 44rpx;
+  background: #1a1a1a;
+  border-radius: 4rpx;
+  transform: rotate(-8deg);
+  transform-origin: left center;
+}
+
+/* 车头管（前叉，竖向） */
+.eb-fork {
+  position: absolute;
+  width: 7rpx; height: 32rpx;
+  left: 94rpx; top: 32rpx;
+  background: #1a1a1a;
+  border-radius: 3rpx;
+  transform: rotate(10deg);
+}
+
+/* 车把（横向） */
+.eb-handle {
+  position: absolute;
+  width: 22rpx; height: 6rpx;
+  left: 84rpx; top: 30rpx;
+  background: #1a1a1a;
+  border-radius: 3rpx;
+}
+
+/* 车座 */
+.eb-seat {
+  position: absolute;
+  width: 24rpx; height: 6rpx;
+  left: 52rpx; top: 28rpx;
+  background: #1a1a1a;
+  border-radius: 3rpx;
+}
+
+/* 脚踏板 */
+.eb-pedal {
+  position: absolute;
+  width: 18rpx; height: 5rpx;
+  left: 56rpx; top: 54rpx;
+  background: #555;
+  border-radius: 2rpx;
+}
+
+/* 电池/车身中段（椭圆形腹部） */
+.eb-battery {
+  position: absolute;
+  width: 36rpx; height: 16rpx;
+  left: 46rpx; top: 44rpx;
+  background: #333;
+  border-radius: 8rpx;
+}
+
+/* 外卖保温箱（大正方形，后方） */
+.eb-bag {
+  position: absolute;
+  width: 40rpx; height: 38rpx;
+  left: 2rpx; top: 18rpx;
+  background: #1a1a1a;
+  border-radius: 6rpx;
+}
+
+/* 箱上装饰线（白色细线，logo感） */
+.eb-bag-line {
+  position: absolute;
+  width: 26rpx; height: 3rpx;
+  left: 9rpx; top: 34rpx;
+  background: #fff;
+  border-radius: 2rpx;
+  opacity: 0.5;
+}
+
+/* 车轮通用 */
+.eb-wheel {
+  position: absolute;
+  width: 28rpx; height: 28rpx;
+  border-radius: 50%;
+  background: #1a1a1a;
+  border: 5rpx solid #555;
+  bottom: 0;
+  box-sizing: border-box;
+}
+.eb-wheel-in {
+  position: absolute;
+  width: 10rpx; height: 10rpx;
+  border-radius: 50%;
+  background: #fff;
+  bottom: 9rpx;
+}
+
+/* 前轮 */
+.eb-wf  { left: 88rpx; }
+.eb-wfi { left: 96rpx; }
+/* 后轮 */
+.eb-wr  { left: 10rpx; }
+.eb-wri { left: 18rpx; }
+
+/* 骑手身体（简洁梯形） */
+.eb-rider-body {
+  position: absolute;
+  width: 20rpx; height: 24rpx;
+  left: 64rpx; top: 14rpx;
+  background: #1a1a1a;
+  border-radius: 4rpx 4rpx 6rpx 6rpx;
+}
+
+/* 骑手头盔（圆形） */
+.eb-helmet {
+  position: absolute;
+  width: 22rpx; height: 20rpx;
+  left: 63rpx; top: 0;
+  background: #1a1a1a;
+  border-radius: 50% 50% 30% 30%;
+}
+
+/* 头盔遮阳沿 */
+.eb-visor {
+  position: absolute;
+  width: 26rpx; height: 5rpx;
+  left: 61rpx; top: 16rpx;
+  background: #333;
+  border-radius: 0 0 4rpx 4rpx;
+}
+
+.delivery-desc { font-size: 24rpx; color: #999; line-height: 1.5; }
+
+/* ===== 商品区 ===== */
+.section {
+  background: #fff;
+  margin: 20rpx 24rpx 0;
+  border-radius: 20rpx;
+  padding: 32rpx 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.06);
+}
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28rpx;
+}
+.section-title { font-size: 34rpx; font-weight: 700; color: #111; }
+.section-more { font-size: 26rpx; color: #555; }
+
+/* ===== 商品网格 ===== */
+.product-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+.product-card {
+  width: calc(50% - 10rpx);
+  background: #F9F9F9;
+  border-radius: 14rpx;
+  overflow: hidden;
+}
+.product-img-wrap { width: 100%; height: 240rpx; background: #EBEBEB; }
+.product-img { width: 100%; height: 100%; }
+.product-img-ph {
+  width: 100%;
+  height: 240rpx;
+  background: #EBEBEB;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ph-icon { font-size: 64rpx; }
+.product-info { padding: 16rpx 18rpx 20rpx; }
+.product-name {
+  font-size: 26rpx;
+  color: #222;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.product-spec { font-size: 22rpx; color: #aaa; margin-top: 6rpx; display: block; }
+.price-row {
+  margin-top: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.price-text { font-size: 30rpx; font-weight: 700; color: #111; }
+.cart-add-btn {
+  width: 48rpx;
+  height: 48rpx;
+  background: #111;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  color: #fff;
+  line-height: 1;
+}
+
+/* ===== 空/加载状态 ===== */
+.loading-goods, .empty-goods {
+  padding: 60rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+}
+.loading-txt { font-size: 28rpx; color: #bbb; }
+.empty-tip { font-size: 28rpx; color: #999; }
+.empty-sub { font-size: 24rpx; color: #555; }
+
+.safe-bottom { height: 60rpx; }
+
+/* ===== 秒杀专区入口 ===== */
+.seckill-banner {
+  margin: 24rpx 24rpx 0;
+  border-radius: 20rpx;
+  background: linear-gradient(135deg, #FF2D55, #FF6B35);
+  padding: 32rpx 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4rpx 20rpx rgba(255, 45, 85, 0.3);
+}
+.seckill-left {
+  display: flex;
+  flex-direction: column;
+}
+.seckill-en {
+  font-size: 22rpx;
+  color: rgba(255,255,255,0.8);
+  letter-spacing: 2rpx;
+  font-weight: 500;
+}
+.seckill-zh {
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #fff;
+  margin: 4rpx 0;
+  letter-spacing: 2rpx;
+}
+.seckill-desc {
+  font-size: 22rpx;
+  color: rgba(255,255,255,0.85);
+}
+.seckill-right {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+.seckill-flame {
+  font-size: 56rpx;
+}
+.seckill-arrow {
+  font-size: 52rpx;
+  color: rgba(255,255,255,0.9);
+  font-weight: 300;
+}
+
+/* ===== 预售专区入口Banner ===== */
+.presale-banner {
+  margin: 20rpx 24rpx 0;
+  background: #1a1a1a;
+  border-radius: 20rpx;
+  padding: 32rpx 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.15);
+}
+.presale-left {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+.presale-en {
+  font-size: 20rpx;
+  color: #888;
+  letter-spacing: 6rpx;
+  font-family: "Helvetica Neue", "Arial", sans-serif;
+}
+.presale-zh {
+  font-size: 44rpx;
+  font-weight: 800;
+  color: #fff;
+  font-family: "STKaiti", "Kaiti SC", serif;
+  letter-spacing: 4rpx;
+}
+.presale-desc {
+  font-size: 24rpx;
+  color: #888;
+  margin-top: 4rpx;
+  letter-spacing: 2rpx;
+}
+.presale-right {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+/* 小羊CSS图标（白色线条，水墨感） */
+.presale-sheep {
+  position: relative;
+  width: 80rpx;
+  height: 60rpx;
+}
+.ps-body {
+  position: absolute;
+  width: 54rpx; height: 36rpx;
+  background: #555;
+  border-radius: 50%;
+  left: 14rpx; top: 16rpx;
+}
+.ps-head {
+  position: absolute;
+  width: 26rpx; height: 24rpx;
+  background: #555;
+  border-radius: 50% 50% 40% 40%;
+  right: 0; top: 8rpx;
+}
+.ps-ear-l {
+  position: absolute;
+  width: 8rpx; height: 12rpx;
+  background: #444;
+  border-radius: 50%;
+  right: 8rpx; top: 2rpx;
+  transform: rotate(-20deg);
+}
+.ps-ear-r {
+  position: absolute;
+  width: 8rpx; height: 12rpx;
+  background: #444;
+  border-radius: 50%;
+  right: 20rpx; top: 2rpx;
+  transform: rotate(20deg);
+}
+.ps-leg {
+  position: absolute;
+  width: 8rpx; height: 16rpx;
+  background: #444;
+  border-radius: 0 0 3rpx 3rpx;
+  bottom: 0;
+}
+.ps-leg1 { left: 18rpx; }
+.ps-leg2 { left: 30rpx; }
+.ps-leg3 { left: 42rpx; }
+.ps-leg4 { left: 52rpx; }
+
+.presale-arrow {
+  font-size: 48rpx;
+  color: #666;
+  line-height: 1;
+}

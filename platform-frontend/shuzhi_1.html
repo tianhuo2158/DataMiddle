@@ -1,0 +1,517 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>述职报告 | 年度复盘与26年战略规划 · 优化版</title>
+    <!-- 字体 & 图标库 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f4f8ff 0%, #eef2fa 100%);
+            font-family: 'Inter', sans-serif;
+            padding: 48px 32px;
+            color: #1a2c3e;
+            line-height: 1.5;
+        }
+
+        .report-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* 头部装饰 */
+        .header {
+            text-align: center;
+            margin-bottom: 48px;
+            position: relative;
+        }
+        .header h1 {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1E4768, #2C7AA0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -1px;
+            margin-bottom: 12px;
+        }
+        .header-sub {
+            font-size: 16px;
+            color: #5f7e9c;
+            background: rgba(44, 122, 160, 0.08);
+            display: inline-block;
+            padding: 8px 24px;
+            border-radius: 60px;
+            backdrop-filter: blur(2px);
+        }
+
+        /* 战略标语卡片 */
+        .strategy-banner {
+            background: linear-gradient(115deg, #1a3e58 0%, #1f597a 100%);
+            border-radius: 32px;
+            padding: 36px 32px;
+            margin-bottom: 56px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.25);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .strategy-banner::after {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -20%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+        }
+        .strategy-banner h2 {
+            font-size: 32px;
+            font-weight: 800;
+            color: white;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .strategy-banner p {
+            color: rgba(255,255,255,0.9);
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        /* 双栏卡片 */
+        .two-columns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 32px;
+            margin-bottom: 56px;
+        }
+        .card {
+            flex: 1;
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(0px);
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08), 0 1px 3px rgba(0,0,0,0.02);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(44, 122, 160, 0.15);
+        }
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 28px 40px -16px rgba(0,0,0,0.2);
+            border-color: rgba(44, 122, 160, 0.3);
+        }
+        .card-header {
+            padding: 28px 32px 16px 32px;
+            border-bottom: 2px solid rgba(44, 122, 160, 0.2);
+        }
+        .card-header h3 {
+            font-size: 26px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .success-header h3 { color: #1f7b4d; }
+        .success-header h3 i { color: #2b9348; background: #e6f4ea; padding: 8px; border-radius: 50%; }
+        .error-header h3 { color: #b13e3e; }
+        .error-header h3 i { color: #dc5a4a; background: #feece9; padding: 8px; border-radius: 50%; }
+
+        .card-content {
+            padding: 24px 32px 32px 32px;
+        }
+        .list-item {
+            margin-bottom: 28px;
+        }
+        .list-title {
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: #1f3b4c;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .list-title i {
+            font-size: 18px;
+            color: #2c7aa0;
+        }
+        .sub-list {
+            padding-left: 28px;
+            margin-top: 6px;
+            list-style: none;
+        }
+        .sub-list li {
+            margin-bottom: 10px;
+            font-size: 15px;
+            color: #3b5a76;
+            position: relative;
+            padding-left: 22px;
+            line-height: 1.45;
+        }
+        .sub-list li:before {
+            content: "▹";
+            color: #2c7aa0;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        .bold-text {
+            font-weight: 700;
+            color: #1f486b;
+        }
+        .error-detail {
+            background: #fff7f0;
+            border-radius: 24px;
+            padding: 20px 24px;
+            margin-top: 18px;
+            border-left: 5px solid #dc5a4a;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+        .error-detail p {
+            margin-bottom: 10px;
+            font-size: 14.5px;
+        }
+
+        /* 年度目标区域 */
+        .goals-section {
+            background: white;
+            border-radius: 32px;
+            border: 1px solid rgba(44, 122, 160, 0.2);
+            margin-bottom: 48px;
+            overflow: hidden;
+            box-shadow: 0 12px 28px -10px rgba(0,0,0,0.06);
+        }
+        .goals-header {
+            background: #f8fbfe;
+            padding: 28px 36px;
+            border-bottom: 1px solid #eef2f8;
+        }
+        .goals-header h2 {
+            font-size: 28px;
+            font-weight: 800;
+            color: #1f486b;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .goals-body {
+            padding: 32px 36px;
+        }
+        .milestone-block {
+            margin-bottom: 44px;
+        }
+        .milestone-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #e0e9f2;
+            display: inline-block;
+            color: #2c6280;
+        }
+        .digi-steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-top: 24px;
+        }
+        .phase-card {
+            flex: 1;
+            min-width: 240px;
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 24px;
+            border: 1px solid #eef2fa;
+            transition: all 0.2s;
+            box-shadow: 0 6px 12px -8px rgba(0,0,0,0.05);
+        }
+        .phase-card:hover {
+            border-color: #cbdde9;
+            transform: translateY(-3px);
+        }
+        .phase-card h4 {
+            font-weight: 700;
+            font-size: 20px;
+            margin-bottom: 18px;
+            color: #1f4b6e;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .phase-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .phase-card li {
+            margin-bottom: 12px;
+            font-size: 14px;
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            color: #3e5e7c;
+        }
+        .phase-card li i {
+            color: #2c7aa0;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+        .three-targets {
+            background: linear-gradient(110deg, #f8fcff, #ffffff);
+            border-radius: 28px;
+            padding: 28px;
+            margin: 28px 0 20px;
+            border: 1px solid #e2edf6;
+        }
+        .target-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+        .target-badge {
+            min-width: 56px;
+            height: 56px;
+            background: #eef2fa;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 18px;
+            color: #2c7aa0;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.02), 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .target-text {
+            flex: 1;
+        }
+        .target-text strong {
+            font-size: 17px;
+            display: block;
+            margin-bottom: 6px;
+            color: #1f3b4c;
+        }
+        .target-text p {
+            font-size: 14.5px;
+            color: #4b6b89;
+        }
+
+        /* 进度示意 */
+        .progress-flow {
+            background: #F8FBFE;
+            border-radius: 28px;
+            padding: 24px;
+            margin-top: 28px;
+            border: 1px solid #eef2f8;
+        }
+        .flow-items {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+        .flow-step {
+            flex: 1;
+            text-align: center;
+            padding: 12px 8px;
+        }
+        .flow-step i {
+            font-size: 32px;
+            color: #2c7aa0;
+            background: white;
+            padding: 12px;
+            border-radius: 60px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+        }
+        .arrow {
+            font-size: 24px;
+            color: #b8d0e0;
+        }
+
+        .footer-note {
+            margin-top: 48px;
+            text-align: right;
+            font-size: 13px;
+            color: #7f9bbc;
+            border-top: 1px solid #e2eaf1;
+            padding-top: 24px;
+        }
+
+        @media (max-width: 800px) {
+            body { padding: 28px 20px; }
+            .card-header h3 { font-size: 22px; }
+            .strategy-banner h2 { font-size: 24px; }
+            .phase-card { min-width: 100%; }
+            .goals-body { padding: 24px 20px; }
+            .flow-items .arrow { display: none; }
+        }
+    </style>
+</head>
+<body>
+<div class="report-container">
+    <!-- 头部 -->
+    <div class="header">
+        <h1>述职报告</h1>
+        <div class="header-sub">复盘 · 突破 · 重塑 | 财务与业务融合新篇章</div>
+    </div>
+
+    <!-- 26年战略标语 -->
+    <div class="strategy-banner">
+        <h2>稳底盘 · 提毛利 · 强体验 · 控风险</h2>
+        <p>2026年度经营纲领 | 数字化转型与精益管理双轮驱动</p>
+    </div>
+
+    <!-- 双栏：做对的事 / 做错的事 -->
+    <div class="two-columns">
+        <!-- 左边：做对了几件事 -->
+        <div class="card">
+            <div class="card-header success-header">
+                <h3><i class="fas fa-check-circle"></i> 做对了几件事</h3>
+            </div>
+            <div class="card-content">
+                <div class="list-item">
+                    <div class="list-title"><i class="fas fa-chart-line"></i> 编制了原辅料年度预算</div>
+                    <ul class="sub-list"><li>让采购有了参照标准，提升预算管控精度</li></ul>
+                </div>
+                <div class="list-item">
+                    <div class="list-title"><i class="fas fa-sitemap"></i> 理顺了业务线路</div>
+                    <ul class="sub-list">
+                        <li>将法人主体与业务板块相结合，新设玛挪亚、亚伯等销售公司，构建清晰对应关系。</li>
+                        <li>定义核心板块与支持板块的职责边界，前端后端对业务理解高度统一。</li>
+                    </ul>
+                </div>
+                <div class="list-item">
+                    <div class="list-title"><i class="fas fa-calculator"></i> 真实成本 · 告别估算时代</div>
+                    <ul class="sub-list">
+                        <li>打破以往各主体统一按75%估算成本的粗放模式，向合规迈出一大步。</li>
+                        <li>建立“料工费”成本卷积模式，统一全公司生产成本核算，让数据有据可依。</li>
+                    </ul>
+                </div>
+                <div class="list-item">
+                    <div class="list-title"><i class="fas fa-handshake"></i> 推动分账模式的设计</div>
+                    <ul class="sub-list"><li>与通联支付达成一致性合规业务流设计，为资金分账与业财一体化打下基础。</li></ul>
+                </div>
+                <div class="list-item">
+                    <div class="list-title"><i class="fas fa-project-diagram"></i> 理清了业务流程</div>
+                    <ul class="sub-list"><li>绘制完整的业务流程图，实现全链路可视化，降低沟通成本。</li></ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右边：做错了几件事 -->
+        <div class="card">
+            <div class="card-header error-header">
+                <h3><i class="fas fa-exclamation-triangle"></i> 做错了几件事</h3>
+            </div>
+            <div class="card-content">
+                <div class="list-title"><i class="fas fa-store"></i> 对于旺店通的判断错误</div>
+                <div class="error-detail">
+                    <p><strong>过于相信对方能力，容忍滞后</strong> — 9月4日前李森、蒋宇合作意愿积极，虽有滞后但本着项目达成的初衷容忍了不足。</p>
+                    <p><strong>依赖语言而非技术判断</strong> — 高工、小象侯总、用友陈老师均反馈旺店通技术能力不足，却试图通过倒逼高层获取更好资源，未意识到对方已无更优资源可投入，项目人员配置已是顶配。</p>
+                    <p style="margin-top: 8px;"><i class="fas fa-lightbulb" style="color:#dc5a4a;"></i> 教训：技术选型需以客观技术评估为准绳，而非合作关系驱动。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 26年年度目标 详细规划 -->
+    <div class="goals-section">
+        <div class="goals-header">
+            <h2><i class="fas fa-bullseye"></i> 2026年度目标 · 行动纲领</h2>
+        </div>
+        <div class="goals-body">
+
+            <!-- 财务部向全面数字化迈进 -->
+            <div class="milestone-block">
+                <div class="milestone-title"><i class="fas fa-database"></i> 财务部向全面数字化迈进</div>
+                <p style="margin-bottom: 20px; color:#3b5a76; font-size: 15px;">基于已开发的数据中心，分阶段实现业财税一体化闭环，打通全链路数据。</p>
+                <div class="digi-steps">
+                    <div class="phase-card">
+                        <h4><i class="fas fa-flask"></i> 一期 · 业务闭环测试</h4>
+                        <ul>
+                            <li><i class="fas fa-chevron-right"></i> 手动导入各业务单元业务单据，验证数据闭环</li>
+                            <li><i class="fas fa-chevron-right"></i> 前端业务单据闭环测试，确保单据流转一致</li>
+                        </ul>
+                    </div>
+                    <div class="phase-card">
+                        <h4><i class="fas fa-robot"></i> 二期 · 自动化与集成</h4>
+                        <ul>
+                            <li><i class="fas fa-chevron-right"></i> RPA工具定时取数同步</li>
+                            <li><i class="fas fa-chevron-right"></i> 开发小程序，接通通联分账+部分自动开票</li>
+                            <li><i class="fas fa-chevron-right"></i> 与生产系统、蔬菜系统对接，开放采购端口</li>
+                            <li><i class="fas fa-chevron-right"></i> 接通标品OMS/WMS，实现业务流端到端定时触发</li>
+                            <li><i class="fas fa-chevron-right"></i> 标品POS/会员系统接入或自研，完成闭环测试</li>
+                        </ul>
+                    </div>
+                    <div class="phase-card">
+                        <h4><i class="fas fa-chart-pie"></i> 成本卷积 & 智能化汇报</h4>
+                        <ul>
+                            <li><i class="fas fa-chevron-right"></i> 实现集团层成本系统自动卷积，各业务单元成本自动计算</li>
+                            <li><i class="fas fa-chevron-right"></i> 设计钉钉费用同步逻辑，获取审批流数据至数据中心</li>
+                            <li><i class="fas fa-chevron-right"></i> 第一步：财务数据汇报智能化</li>
+                            <li><i class="fas fa-chevron-right"></i> 第二步：各业务单元汇报智能化</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 解决旺店通遗留问题 -->
+            <div class="milestone-block">
+                <div class="milestone-title"><i class="fas fa-balance-scale"></i> 解决旺店通遗留问题 · 分级目标</div>
+                <div class="three-targets">
+                    <div class="target-item">
+                        <div class="target-badge">🎯 最高</div>
+                        <div class="target-text">
+                            <strong>返回全部付款 + 损失赔偿</strong>
+                            <p>争取最大化挽回项目投入及连带损失，维护公司权益</p>
+                        </div>
+                    </div>
+                    <div class="target-item">
+                        <div class="target-badge">⚖️ 预期</div>
+                        <div class="target-text">
+                            <strong>返回全部付款 + 已支付的其他方合作费用</strong>
+                            <p>确保核心资金回收，降低财务风险</p>
+                        </div>
+                    </div>
+                    <div class="target-item">
+                        <div class="target-badge">🛡️ 底线</div>
+                        <div class="target-text">
+                            <strong>接受POS和小程序，按合同金额结算</strong>
+                            <p>小程序18.6万 + POS 31万源码交付，合计49.6万；剩余款项退回：<strong class="bold-text">158.65万 - 49.6万 = 109.5万</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <p style="font-size:13px; color:#6f8eaa; margin-top:8px;"><i class="fas fa-info-circle"></i> 基于合同金额与已支付情况，底线方案确保核心资产交付并退回余款，降低沉没成本。</p>
+            </div>
+
+            <!-- 数字化推进简示 -->
+            <div class="progress-flow">
+                <div class="flow-items">
+                    <div class="flow-step"><i class="fas fa-database"></i><br><span style="font-size:12px;">数据中心</span></div>
+                    <div class="arrow"><i class="fas fa-arrow-right"></i></div>
+                    <div class="flow-step"><i class="fas fa-chart-line"></i><br><span style="font-size:12px;">RPA同步</span></div>
+                    <div class="arrow"><i class="fas fa-arrow-right"></i></div>
+                    <div class="flow-step"><i class="fas fa-calculator"></i><br><span style="font-size:12px;">成本卷积</span></div>
+                    <div class="arrow"><i class="fas fa-arrow-right"></i></div>
+                    <div class="flow-step"><i class="fas fa-chart-pie"></i><br><span style="font-size:12px;">智能汇报</span></div>
+                </div>
+                <p style="text-align:center; font-size:12px; margin-top:20px; color:#6f8eaa;">业财税一体化蓝图：从手工到自动，从记录到洞察</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-note">
+        <i class="fas fa-chalkboard-user"></i> 述职人：财务与业务融合推动 | 26年聚焦数字化底座、合规成本、风险化解
+    </div>
+</div>
+</body>
+</html>

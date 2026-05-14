@@ -1,0 +1,105 @@
+<!-- pages/exchange/index.wxml -->
+<view class="container">
+
+  <!-- 积分展示头部 -->
+  <view class="points-banner">
+    <view class="banner-left">
+      <text class="banner-label">我的积分</text>
+      <text class="banner-points">{{memberPoints}}</text>
+    </view>
+    <view class="banner-actions">
+      <view class="banner-btn" bindtap="goSign">去签到</view>
+      <view class="banner-btn outline" bindtap="goRecords">兑换记录</view>
+    </view>
+  </view>
+
+  <!-- 搜索/分类 -->
+  <view class="filter-bar">
+    <scroll-view scroll-x class="filter-scroll">
+      <view class="filter-inner">
+        <view class="filter-item {{activeType === '' ? 'active' : ''}}" bindtap="setType" data-type="">全部</view>
+        <view class="filter-item {{activeType === 'GOODS' ? 'active' : ''}}" bindtap="setType" data-type="GOODS">实物商品</view>
+        <view class="filter-item {{activeType === 'COUPON' ? 'active' : ''}}" bindtap="setType" data-type="COUPON">优惠券</view>
+        <view class="filter-item {{activeType === 'VIRTUAL' ? 'active' : ''}}" bindtap="setType" data-type="VIRTUAL">虚拟商品</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 商品网格 -->
+  <scroll-view scroll-y class="grid-scroll" bindscrolltolower="loadMore" refresher-enabled="{{true}}" bindrefresherrefresh="onRefresh" refresher-triggered="{{refreshing}}">
+
+    <view class="product-grid" wx:if="{{products.length > 0}}">
+      <view class="ex-card" wx:for="{{products}}" wx:key="id">
+        <view class="ex-img-wrap">
+          <image class="ex-img" src="{{item.imageUrl}}" mode="aspectFill" wx:if="{{item.imageUrl}}"/>
+          <view class="ex-img-ph" wx:else><text>🎁</text></view>
+          <view class="stock-badge" wx:if="{{item.stock <= 10 && item.stock > 0}}"><text>仅剩{{item.stock}}件</text></view>
+          <view class="sold-out-badge" wx:if="{{item.stock <= 0}}"><text>已兑完</text></view>
+        </view>
+        <view class="ex-info">
+          <text class="ex-name">{{item.productName}}</text>
+          <view class="ex-bottom">
+            <view class="ex-points-wrap">
+              <text class="ex-pts-num">{{item.requiredPoints}}</text>
+              <text class="ex-pts-unit">积分</text>
+            </view>
+            <view class="ex-btn {{item.stock <= 0 || memberPoints < item.requiredPoints ? 'disabled' : ''}}"
+              bindtap="showExchangeConfirm" data-item="{{item}}">
+              {{item.stock <= 0 ? '已兑完' : memberPoints < item.requiredPoints ? '积分不足' : '立即兑换'}}
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="load-more" wx:if="{{loadingMore}}"><text>加载中...</text></view>
+    <view class="no-more" wx:elif="{{!hasMore && products.length > 0}}"><text>— 没有更多了 —</text></view>
+
+    <view class="empty-state" wx:if="{{!loading && products.length === 0}}">
+      <text class="empty-icon">🎁</text>
+      <text class="empty-text">暂无可兑换商品</text>
+    </view>
+
+    <view class="loading-state" wx:if="{{loading && products.length === 0}}">
+      <view class="sk-grid">
+        <view class="sk-card" wx:for="{{[1,2,3,4]}}" wx:key="*this"></view>
+      </view>
+    </view>
+
+  </scroll-view>
+
+</view>
+
+<!-- 兑换确认弹窗 -->
+<view class="confirm-mask" wx:if="{{showConfirm}}" bindtap="hideConfirm"></view>
+<view class="confirm-panel {{showConfirm ? 'show' : ''}}">
+  <view class="panel-header">
+    <text class="panel-title">确认兑换</text>
+    <text class="panel-close" bindtap="hideConfirm">✕</text>
+  </view>
+  <view class="confirm-body" wx:if="{{confirmItem}}">
+    <view class="confirm-item-info">
+      <view class="confirm-img-wrap">
+        <image class="confirm-img" src="{{confirmItem.imageUrl}}" mode="aspectFill" wx:if="{{confirmItem.imageUrl}}"/>
+        <view class="confirm-img-ph" wx:else><text>🎁</text></view>
+      </view>
+      <view class="confirm-text">
+        <text class="confirm-name">{{confirmItem.productName}}</text>
+        <text class="confirm-pts">消耗 {{confirmItem.requiredPoints}} 积分</text>
+        <text class="confirm-remain">兑换后剩余：{{memberPoints - confirmItem.requiredPoints}} 积分</text>
+      </view>
+    </view>
+    <view class="qty-row">
+      <text class="qty-label">数量</text>
+      <view class="qty-control">
+        <view class="qty-btn" bindtap="decreaseQty">-</view>
+        <text class="qty-num">{{confirmQty}}</text>
+        <view class="qty-btn" bindtap="increaseQty">+</view>
+      </view>
+    </view>
+  </view>
+  <view class="confirm-footer">
+    <text class="total-pts">合计：{{confirmItem ? confirmItem.requiredPoints * confirmQty : 0}} 积分</text>
+    <view class="confirm-btn {{exchanging ? 'disabled' : ''}}" bindtap="doExchange">{{exchanging ? '兑换中...' : '确认兑换'}}</view>
+  </view>
+</view>

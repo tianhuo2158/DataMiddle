@@ -1,0 +1,296 @@
+<!-- 个人中心 - 参考图重构 v2 -->
+<view class="page">
+
+  <!-- 未登录 -->
+  <view class="login-area" wx:if="{{!isLogin}}">
+    <view class="avatar-ph">
+      <view class="xi-user xi-md xi-dark"><view class="u-head"></view><view class="u-body"></view></view>
+    </view>
+    <text class="login-tip">登录享受会员权益</text>
+    <view class="btn-login" bindtap="goLogin">立即登录</view>
+  </view>
+
+  <!-- 已登录 -->
+  <view wx:else>
+
+    <!-- 顶部用户信息区 -->
+    <view class="user-section">
+      <view class="user-row">
+        <view class="avatar-wrap" bindtap="goEditProfile">
+          <image class="avatar" src="{{userInfo.avatar}}" mode="aspectFill" wx:if="{{userInfo.avatar}}"/>
+          <view class="avatar-ph" wx:else>
+            <view class="xi-user xi-dark" style="transform:scale(0.7)"><view class="u-head"></view><view class="u-body"></view></view>
+          </view>
+        </view>
+        <view class="user-mid">
+          <view class="user-name-row">
+            <text class="user-name">Hi，{{userInfo.realName || userInfo.nickname || userInfo.username || '用户'}}</text>
+            <view class="qr-btn" bindtap="showQrCode">
+              <view class="xi-qrcode xi-dark" style="transform:scale(0.45)">
+                <view class="qr-tl"></view><view class="qr-tli"></view>
+                <view class="qr-tr"></view><view class="qr-tri"></view>
+                <view class="qr-bl"></view><view class="qr-bli"></view>
+                <view class="qr-d1"></view><view class="qr-d2"></view>
+                <view class="qr-d3"></view><view class="qr-d4"></view>
+              </view>
+            </view>
+          </view>
+          <view class="level-tag" wx:if="{{levelInfo.levelName}}">
+            <text class="level-text">{{levelInfo.levelName}}</text>
+          </view>
+        </view>
+        <view class="edit-btn" bindtap="goEditProfile">
+          <text class="edit-text">编辑资料</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 余额/积分/寄存/优惠券 四列数据 -->
+    <view class="stats-card">
+      <view class="stats-item" bindtap="goBalance">
+        <text class="stats-num">{{balance || '0.00'}}</text>
+        <text class="stats-label">余额</text>
+      </view>
+      <view class="stats-divider"></view>
+      <view class="stats-item" bindtap="goPoints">
+        <text class="stats-num">{{pointsInfo.availablePoints || 0}}</text>
+        <text class="stats-label">积分</text>
+      </view>
+      <view class="stats-divider"></view>
+      <view class="stats-item" bindtap="goLocker">
+        <text class="stats-num">{{lockerCount || 0}}</text>
+        <text class="stats-label">寄存</text>
+      </view>
+      <view class="stats-divider"></view>
+      <view class="stats-item" bindtap="goCoupon">
+        <text class="stats-num">{{couponCount || 0}}</text>
+        <text class="stats-label">优惠券/码</text>
+      </view>
+    </view>
+
+    <!-- 我的订单 -->
+    <view class="section-card">
+      <view class="section-head">
+        <text class="section-title">我的订单</text>
+        <text class="section-all" bindtap="goOrderList">查看更多 ›</text>
+      </view>
+      <view class="order-icons">
+
+        <view class="order-icon-item" bindtap="goOrder" data-status="PENDING">
+          <view class="order-icon-box">
+            <view class="xi-pay xi-md xi-dark"><view class="pay-body"></view><view class="pay-top"></view><view class="pay-coin"></view></view>
+            <view class="order-badge" wx:if="{{orderStats.pending > 0}}">{{orderStats.pending > 99 ? '99+' : orderStats.pending}}</view>
+          </view>
+          <text class="order-label">待付款</text>
+        </view>
+
+        <view class="order-icon-item" bindtap="goOrder" data-status="PAID">
+          <view class="order-icon-box">
+            <view class="xi-ship xi-md xi-dark"><view class="sp-box"></view><view class="sp-lid"></view><view class="sp-tape"></view><view class="sp-h"></view></view>
+            <view class="order-badge" wx:if="{{orderStats.paid > 0}}">{{orderStats.paid > 99 ? '99+' : orderStats.paid}}</view>
+          </view>
+          <text class="order-label">待发货</text>
+        </view>
+
+        <view class="order-icon-item" bindtap="goOrder" data-status="SHIPPED">
+          <view class="order-icon-box">
+            <view class="xi-receive xi-md xi-dark"><view class="rv-cargo"></view><view class="rv-cab"></view><view class="rv-win"></view><view class="rv-chassis"></view><view class="rv-wl"></view><view class="rv-wli"></view><view class="rv-wr"></view><view class="rv-wri"></view><view class="rv-light"></view></view>
+            <view class="order-badge" wx:if="{{orderStats.shipped > 0}}">{{orderStats.shipped > 99 ? '99+' : orderStats.shipped}}</view>
+          </view>
+          <text class="order-label">待收货</text>
+        </view>
+
+        <view class="order-icon-item" bindtap="goOrder" data-status="COMPLETED">
+          <view class="order-icon-box">
+            <view class="xi-review xi-md xi-dark"><view class="rv-bubble"></view><view class="rv-tail"></view><view class="rv-star1"></view><view class="rv-star2"></view><view class="rv-star3"></view></view>
+          </view>
+          <text class="order-label">待评价</text>
+        </view>
+
+        <view class="order-icon-item" bindtap="goAfterSaleList">
+          <view class="order-icon-box">
+            <view class="xi-refund xi-md xi-dark"><view class="rf-circle"></view><view class="rf-arrowt"></view><view class="rf-arrow"></view><view class="rf-dollar"></view><view class="rf-dl"></view><view class="rf-d2"></view></view>
+          </view>
+          <text class="order-label">退款/售后</text>
+        </view>
+
+      </view>
+    </view>
+
+    <!-- 我的服务 -->
+    <view class="section-card">
+      <view class="section-head">
+        <text class="section-title">我的服务</text>
+      </view>
+      <view class="service-grid">
+
+        <!-- 第一行：门店寄存 / 代邮寄 / 门店配送 / 收货地址 -->
+        <view class="service-item" bindtap="goLocker">
+          <view class="service-icon-box">
+            <view class="xi-locker xi-md xi-dark"><view class="lk-body"></view><view class="lk-mid"></view><view class="lk-vtl"></view><view class="lk-vtr"></view><view class="lk-dotl"></view><view class="lk-dotr"></view></view>
+          </view>
+          <text class="service-label">门店寄存</text>
+        </view>
+
+        <view class="service-item" bindtap="goPostalApply">
+          <view class="service-icon-box">
+            <view class="xi-postal xi-md xi-dark"><view class="ps-env"></view><view class="ps-vl"></view><view class="ps-vr"></view><view class="ps-arrow"></view><view class="ps-arrt"></view></view>
+          </view>
+          <text class="service-label">代邮寄</text>
+        </view>
+
+        <view class="service-item" bindtap="goStoreDelivery">
+          <view class="service-icon-box">
+            <view class="xi-delivery xi-md xi-dark"><view class="dl-roof"></view><view class="dl-wall"></view><view class="dl-door"></view><view class="dl-arrow"></view><view class="dl-arrt"></view></view>
+          </view>
+          <text class="service-label">门店配送</text>
+        </view>
+
+        <view class="service-item" bindtap="goAddress">
+          <view class="service-icon-box">
+            <view class="xi-address xi-md xi-dark"><view class="ad-pin"></view><view class="ad-hole"></view><view class="ad-tail"></view></view>
+          </view>
+          <text class="service-label">收货地址</text>
+        </view>
+
+        <!-- 第二行：兑换礼品卡 / 会员日礼 / 生日管家 / 电子贸易卡 -->
+        <view class="service-item" bindtap="goGiftCard">
+          <view class="service-icon-box">
+            <view class="xi-giftcard xi-md xi-dark"><view class="gc-box"></view><view class="gc-lid"></view><view class="gc-bow"></view><view class="gc-bowh"></view><view class="gc-line"></view></view>
+          </view>
+          <text class="service-label">兑换礼品卡</text>
+        </view>
+
+        <view class="service-item" bindtap="goMemberDay">
+          <view class="service-icon-box">
+            <view class="xi-memberday xi-md xi-dark"><view class="md-cal"></view><view class="md-top"></view><view class="md-pin1"></view><view class="md-pin2"></view><view class="md-s1"></view><view class="md-s2"></view></view>
+          </view>
+          <text class="service-label">会员日礼</text>
+        </view>
+
+        <view class="service-item" bindtap="goBirthday">
+          <view class="service-icon-box">
+            <view class="xi-birthday xi-md xi-dark"><view class="bd-plate"></view><view class="bd-cream"></view><view class="bd-c1"></view><view class="bd-c2"></view><view class="bd-c3"></view><view class="bd-fl1"></view><view class="bd-fl2"></view><view class="bd-fl3"></view></view>
+          </view>
+          <text class="service-label">生日管家</text>
+        </view>
+
+        <view class="service-item" bindtap="goECard">
+          <view class="service-icon-box">
+            <view class="xi-ecard xi-md xi-dark"><view class="ec-body"></view><view class="ec-strip"></view><view class="ec-chip"></view><view class="ec-dot1"></view><view class="ec-dot2"></view></view>
+          </view>
+          <text class="service-label">电子贸易卡</text>
+        </view>
+
+        <!-- 第三行：活动中心 / 消息中心 / 账号与安全 -->
+        <view class="service-item" bindtap="goActivity">
+          <view class="service-icon-box">
+            <view class="xi-activity xi-md xi-dark"><view class="ac-box"></view><view class="ac-lid"></view><view class="ac-vbow"></view><view class="ac-hbow"></view><view class="ac-bl"></view><view class="ac-br"></view></view>
+          </view>
+          <text class="service-label">活动中心</text>
+        </view>
+
+        <view class="service-item" bindtap="goMessage">
+          <view class="service-icon-box">
+            <view class="xi-message xi-md xi-dark"><view class="mg-env"></view><view class="mg-vl"></view><view class="mg-vr"></view></view>
+          </view>
+          <text class="service-label">消息中心</text>
+        </view>
+
+        <view class="service-item" bindtap="goSettings">
+          <view class="service-icon-box">
+            <view class="xi-security xi-md xi-dark"><view class="sc-outer"></view><view class="sc-inner"></view><view class="sc-t1"></view><view class="sc-t2"></view><view class="sc-t3"></view><view class="sc-t4"></view></view>
+          </view>
+          <text class="service-label">账号与安全</text>
+        </view>
+
+      </view>
+    </view>
+
+    <!-- 更多菜单 -->
+    <view class="menu-card">
+
+      <!-- 导购工作台入口（仅导购员可见）-->
+      <view class="menu-item menu-item-guide" bindtap="goWorkbench" wx:if="{{isGuide}}">
+        <view class="menu-icon-wrap">
+          <view class="guide-wb-icon">
+            <view class="gwi-badge"></view>
+            <view class="gwi-body"></view>
+            <view class="gwi-top"></view>
+          </view>
+        </view>
+        <view class="menu-text-wrap">
+          <text class="menu-text">导购工作台</text>
+          <text class="menu-sub-text">{{guideInfo.storeName || '点击进入工作台'}}</text>
+        </view>
+        <view class="guide-badge-tag">导购专属</view>
+        <text class="menu-arrow">›</text>
+      </view>
+
+      <view class="menu-item" bindtap="goSign">
+        <view class="menu-icon-wrap">
+          <view class="xi-bell xi-dark" style="transform:scale(0.55)"><view class="bl-bell"></view><view class="bl-base"></view><view class="bl-ring"></view><view class="bl-dot"></view></view>
+        </view>
+        <text class="menu-text">每日签到</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="goExchange">
+        <view class="menu-icon-wrap">
+          <view class="xi-ticket xi-dark" style="transform:scale(0.55)"><view class="tkt-body"></view><view class="tkt-cutl"></view><view class="tkt-cutr"></view><view class="tkt-dash"></view><view class="tkt-l1"></view><view class="tkt-l2"></view></view>
+        </view>
+        <text class="menu-text">积分兑换</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="goPointsLog">
+        <view class="menu-icon-wrap">
+          <view class="xi-order xi-dark" style="transform:scale(0.55)"><view class="od-paper"></view><view class="od-fold"></view><view class="od-l1"></view><view class="od-l2"></view><view class="od-l3"></view></view>
+        </view>
+        <text class="menu-text">积分明细</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="goPointsTransfer">
+        <view class="menu-icon-wrap">
+          <view class="xi-share xi-dark" style="transform:scale(0.55)"><view class="sh-tl"></view><view class="sh-bl"></view><view class="sh-br"></view><view class="sh-l1"></view><view class="sh-l2"></view></view>
+        </view>
+        <text class="menu-text">转积分</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="goSendGift">
+        <view class="menu-icon-wrap">
+          <view class="xi-activity xi-dark" style="transform:scale(0.55)"><view class="ac-box"></view><view class="ac-lid"></view><view class="ac-vbow"></view><view class="ac-hbow"></view><view class="ac-bl"></view><view class="ac-br"></view></view>
+        </view>
+        <text class="menu-text">送礼给朋友</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="goStoreHome">
+        <view class="menu-icon-wrap">
+          <view class="xi-store xi-dark" style="transform:scale(0.55)"><view class="st-roof"></view><view class="st-wall"></view><view class="st-door"></view><view class="st-win"></view></view>
+        </view>
+        <text class="menu-text">门店主页</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="goSwitchStore">
+        <view class="menu-icon-wrap">
+          <view class="xi-store xi-dark" style="transform:scale(0.55)"><view class="st-roof"></view><view class="st-wall"></view><view class="st-door"></view><view class="st-win"></view></view>
+        </view>
+        <text class="menu-text">切换门店</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="goInvoice">
+        <view class="menu-icon-wrap">
+          <view class="xi-contract xi-dark" style="transform:scale(0.55)"><view class="ct-paper"></view><view class="ct-fold"></view><view class="ct-l1"></view><view class="ct-l2"></view><view class="ct-l3"></view><view class="ct-sign"></view></view>
+        </view>
+        <text class="menu-text">发票中心</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 退出登录 -->
+    <view class="logout-btn" bindtap="logout">
+      <text class="logout-text">退出登录</text>
+    </view>
+
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

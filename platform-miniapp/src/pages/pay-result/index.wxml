@@ -1,0 +1,64 @@
+<!-- pages/pay-result/index.wxml -->
+<view class="page">
+
+  <!-- 成功状态 -->
+  <view class="result-wrap" wx:if="{{status === 'success'}}">
+    <view class="icon-circle success">
+      <text class="icon-text">✓</text>
+    </view>
+    <text class="result-title">支付成功</text>
+    <text class="result-amount">¥{{orderAmount}}</text>
+    <view class="info-card">
+      <view class="info-row" wx:if="{{orderNo}}">
+        <text class="info-label">订单编号</text>
+        <text class="info-value">{{orderNo}}</text>
+      </view>
+      <view class="info-row" wx:if="{{productName}}">
+        <text class="info-label">商品名称</text>
+        <text class="info-value ellipsis">{{productName}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">支付时间</text>
+        <text class="info-value">{{payTime}}</text>
+      </view>
+    </view>
+    <text class="auto-redirect">{{countdown}}秒后自动跳转到订单页</text>
+    <view class="btn-group">
+      <view class="btn-outline" bindtap="goHome">返回首页</view>
+      <view class="btn-primary" bindtap="goOrderDetail">查看订单</view>
+    </view>
+  </view>
+
+  <!-- 失败状态 -->
+  <view class="result-wrap" wx:if="{{status === 'fail'}}">
+    <view class="icon-circle fail">
+      <text class="icon-text">✕</text>
+    </view>
+    <text class="result-title">支付失败</text>
+    <text class="result-sub">请检查余额后重试，或联系客服</text>
+    <view class="info-card" wx:if="{{orderNo}}">
+      <view class="info-row">
+        <text class="info-label">订单编号</text>
+        <text class="info-value">{{orderNo}}</text>
+      </view>
+    </view>
+    <view class="btn-group">
+      <view class="btn-outline" bindtap="goHome">返回首页</view>
+      <view class="btn-primary" bindtap="retryPay">重新支付</view>
+    </view>
+  </view>
+
+  <!-- 处理中状态 -->
+  <view class="result-wrap" wx:if="{{status === 'pending'}}">
+    <view class="icon-circle pending">
+      <text class="icon-text">⋯</text>
+    </view>
+    <text class="result-title">支付处理中</text>
+    <text class="result-sub">请稍候，我们正在确认您的支付结果</text>
+    <view class="btn-group">
+      <view class="btn-outline" bindtap="goHome">返回首页</view>
+      <view class="btn-primary" bindtap="goOrderDetail">查看订单</view>
+    </view>
+  </view>
+
+</view>

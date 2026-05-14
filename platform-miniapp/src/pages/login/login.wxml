@@ -1,0 +1,56 @@
+<!-- 登录页 - 小巴依商城 -->
+<view class="page">
+
+  <!-- 背景装饰 -->
+  <view class="bg-deco">
+    <view class="bg-circle bg-c1"></view>
+    <view class="bg-circle bg-c2"></view>
+  </view>
+
+  <!-- Logo区域 -->
+  <view class="logo-section">
+    <image class="logo-img" src="/static/logo.jpg" mode="aspectFit"/>
+    <text class="logo-main">小巴依商城</text>
+    <text class="logo-sub">新疆优质食材 · 直供全国</text>
+    <view class="logo-divider"></view>
+  </view>
+
+  <!-- 微信手机号授权登录（正式模式） -->
+  <block wx:if="{{loginMode === 'phone'}}">
+    <view class="login-tip">{{phoneAuthTip}}</view>
+
+    <button
+      class="btn-wx-login"
+      open-type="getPhoneNumber"
+      bindgetphonenumber="onGetPhoneNumber"
+      loading="{{loading}}"
+    >
+      <text class="btn-wx-icon">💬</text>
+      <text>微信一键登录</text>
+    </button>
+
+    <view class="privacy-tip">
+      <text>登录即同意</text>
+      <text class="link-text">《用户服务协议》</text>
+      <text>和</text>
+      <text class="link-text">《隐私政策》</text>
+    </view>
+
+    <view class="dev-link" bindtap="switchToDevMode">
+      <text>手机号授权失败？点此使用微信快捷登录</text>
+    </view>
+  </block>
+
+  <!-- 微信快捷登录（体验成员/无法手机授权时使用） -->
+  <block wx:if="{{loginMode === 'dev'}}">
+    <view class="dev-badge"><text>微信快捷登录</text></view>
+
+    <button class="btn-login" bindtap="doDevLogin" loading="{{loading}}">微信一键进入</button>
+
+    <view class="hint-text">
+      <text>使用微信身份快速登录，无需手机号授权</text>
+    </view>
+  </block>
+
+  <view class="safe-bottom"></view>
+</view>

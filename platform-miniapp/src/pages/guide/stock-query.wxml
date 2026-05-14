@@ -1,0 +1,112 @@
+<view class="page">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input-wrap">
+      <text class="search-icon">🔍</text>
+      <input
+        class="search-input"
+        placeholder="Search product name"
+        value="{{keyword}}"
+        bindinput="onKeywordInput"
+        bindconfirm="onSearch"
+        confirm-type="search"
+      />
+      <text wx:if="{{keyword}}" class="clear-btn" bindtap="onClear">✕</text>
+    </view>
+    <text class="search-btn" bindtap="onSearch">Search</text>
+  </view>
+
+  <!-- 商品列表 -->
+  <view class="product-list">
+    <view wx:if="{{loading && products.length === 0}}" class="empty-tip">Loading...</view>
+    <view wx:elif="{{products.length === 0}}" class="empty-tip">No products found</view>
+
+    <view
+      wx:for="{{products}}"
+      wx:key="id"
+      class="product-item"
+      bindtap="viewStock"
+      data-product="{{item}}"
+    >
+      <view class="product-info">
+        <text class="product-name">{{item.productName}}</text>
+        <text class="product-code">{{item.productCode}}</text>
+      </view>
+      <view class="query-btn">
+        <text>View Stock ›</text>
+      </view>
+    </view>
+
+    <view wx:if="{{hasMore}}" class="load-more" bindtap="loadMore">
+      <text>{{loading ? 'Loading...' : 'Load more'}}</text>
+    </view>
+  </view>
+
+  <!-- 库存详情弹窗 -->
+  <view wx:if="{{showDetail}}" class="modal-mask" bindtap="closeDetail">
+    <view class="modal-card" catchtap="noop">
+      <view class="modal-header">
+        <text class="modal-title">Stock Details</text>
+        <text class="modal-close" bindtap="closeDetail">✕</text>
+      </view>
+
+      <view wx:if="{{detailLoading}}" class="modal-loading">Loading stock data...</view>
+
+      <view wx:elif="{{detail}}" class="modal-body">
+        <text class="detail-name">{{detail.productName}}</text>
+        <text wx:if="{{detail.productCode}}" class="detail-code">Code: {{detail.productCode}}</text>
+
+        <!-- 总库存汇总 -->
+        <view class="stock-summary">
+          <view class="summary-item">
+            <text class="summary-num available">{{detail.totalAvailable}}</text>
+            <text class="summary-label">Available</text>
+          </view>
+          <view class="summary-divider"></view>
+          <view class="summary-item">
+            <text class="summary-num locked">{{detail.totalLocked}}</text>
+            <text class="summary-label">Locked</text>
+          </view>
+          <view class="summary-divider"></view>
+          <view class="summary-item">
+            <text class="summary-num total">{{detail.totalQty}}</text>
+            <text class="summary-label">Total</text>
+          </view>
+        </view>
+
+        <!-- 状态标签 -->
+        <view class="status-row">
+          <view class="status-badge {{detail.overallCls}}">
+            <text>{{detail.overallTxt}}</text>
+          </view>
+        </view>
+
+        <!-- 各仓库明细 -->
+        <view wx:if="{{detail.warehouseList.length > 0}}" class="warehouse-list">
+          <text class="warehouse-title">Warehouse Breakdown</text>
+          <view
+            wx:for="{{detail.warehouseList}}"
+            wx:key="warehouseName"
+            class="warehouse-item"
+          >
+            <view class="wh-left">
+              <text class="wh-name">{{item.warehouseName}}</text>
+              <text class="wh-status {{item.statusCls}}">{{item.statusTxt}}</text>
+            </view>
+            <view class="wh-right">
+              <text class="wh-avail">{{item.availableQty}} avail</text>
+              <text class="wh-locked">{{item.lockedQty}} locked</text>
+            </view>
+          </view>
+        </view>
+        <view wx:else class="empty-tip">No warehouse data</view>
+
+        <!-- 操作按钮 -->
+        <view class="modal-actions">
+          <button class="btn-replenish" bindtap="notifyReplenish">Request Replenishment</button>
+          <button class="btn-close" bindtap="closeDetail">Close</button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

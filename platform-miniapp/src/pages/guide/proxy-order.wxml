@@ -1,0 +1,148 @@
+<!-- pages/guide/proxy-order.wxml -->
+<view class="page">
+
+  <!-- ===== STEP 1: 选商品 ===== -->
+  <view wx:if="{{step === 'select'}}">
+    <view class="search-bar">
+      <view class="search-input-wrap">
+        <text class="search-icon">🔍</text>
+        <input class="search-input" placeholder="搜索商品" value="{{keyword}}"
+          bindinput="onKeywordInput" bindconfirm="onSearch" />
+        <text wx:if="{{keyword}}" class="clear-btn" bindtap="onClearKeyword">✕</text>
+      </view>
+      <text class="search-btn" bindtap="onSearch">搜索</text>
+    </view>
+    <view class="product-list">
+      <view wx:if="{{loading && products.length === 0}}" class="empty-tip">加载中...</view>
+      <view wx:elif="{{products.length === 0}}" class="empty-tip">暂无商品</view>
+      <view wx:for="{{products}}" wx:key="id" class="product-item">
+        <view class="prd-info">
+          <text class="prd-name">{{item.productName}}</text>
+          <text class="prd-price">¥{{item.salePriceStr}}</text>
+        </view>
+        <view class="add-btn" bindtap="addToCart" data-product="{{item}}">+ 加入</view>
+      </view>
+      <view wx:if="{{hasMore}}" class="load-more" bindtap="loadMore">
+        <text>{{loading ? '加载中...' : '加载更多'}}</text>
+      </view>
+    </view>
+    <!-- 购物车悬浮按钮 -->
+    <view wx:if="{{cart.length > 0}}" class="cart-fab" bindtap="goToCart">
+      <text class="cart-fab-icon">🛒</text>
+      <text class="cart-fab-text">购物车 ({{cartCount}})</text>
+      <text class="cart-fab-total">¥{{totalAmount}}</text>
+    </view>
+  </view>
+
+  <!-- ===== STEP 2: 购物车 ===== -->
+  <view wx:if="{{step === 'cart'}}">
+    <view class="step-header">
+      <text class="back-btn" bindtap="backToSelect">‹ 返回</text>
+      <text class="step-title">购物车</text>
+    </view>
+    <view class="cart-list">
+      <view wx:for="{{cart}}" wx:key="id" class="cart-item">
+        <view class="cart-item-info">
+          <text class="cart-item-name">{{item.productName}}</text>
+          <text class="cart-item-price">¥{{item.salePriceStr}}</text>
+        </view>
+        <view class="cart-item-right">
+          <view class="qty-ctrl">
+            <text class="qty-btn" bindtap="changeQty" data-idx="{{index}}" data-delta="{{-1}}">－</text>
+            <text class="qty-num">{{item.qty}}</text>
+            <text class="qty-btn" bindtap="changeQty" data-idx="{{index}}" data-delta="{{1}}">＋</text>
+          </view>
+          <text class="remove-btn" bindtap="removeItem" data-idx="{{index}}">删除</text>
+        </view>
+      </view>
+    </view>
+    <view class="cart-footer">
+      <text class="cart-total-label">合计：<text class="cart-total-amount">¥{{totalAmount}}</text></text>
+      <button class="btn-primary" bindtap="goToCustomer">下一步：填写客户信息</button>
+    </view>
+  </view>
+
+  <!-- ===== STEP 3: 客户信息 ===== -->
+  <view wx:if="{{step === 'customer'}}">
+    <view class="step-header">
+      <text class="back-btn" bindtap="backToCart">‹ 返回</text>
+      <text class="step-title">客户信息</text>
+    </view>
+    <view class="form-card">
+      <view class="form-item">
+        <text class="form-label">姓名 *</text>
+        <input class="form-input" placeholder="客户姓名"
+          value="{{customer.name}}" bindinput="onNameInput" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">手机号 *</text>
+        <input class="form-input" placeholder="手机号码" type="number"
+          value="{{customer.phone}}" bindinput="onPhoneInput" maxlength="11" />
+      </view>
+      <view class="form-item form-item-tall">
+        <text class="form-label">收货地址 *</text>
+        <textarea class="form-textarea" placeholder="详细收货地址（省市区+详细地址）"
+          value="{{customer.address}}" bindinput="onAddressInput" />
+      </view>
+      <view class="form-item form-item-tall">
+        <text class="form-label">备注</text>
+        <textarea class="form-textarea" placeholder="特殊要求（选填）"
+          value="{{remark}}" bindinput="onRemarkInput" />
+      </view>
+    </view>
+    <view class="form-footer">
+      <button class="btn-primary" bindtap="goToConfirm">确认订单信息</button>
+    </view>
+  </view>
+
+  <!-- ===== STEP 4: 确认订单 ===== -->
+  <view wx:if="{{step === 'confirm'}}">
+    <view class="step-header">
+      <text class="back-btn" bindtap="backToCustomer">‹ 返回</text>
+      <text class="step-title">确认订单</text>
+    </view>
+    <view class="confirm-card">
+      <text class="confirm-section-title">客户信息</text>
+      <view class="confirm-row"><text class="confirm-label">姓名</text><text class="confirm-val">{{customer.name}}</text></view>
+      <view class="confirm-row"><text class="confirm-label">手机</text><text class="confirm-val">{{customer.phone}}</text></view>
+      <view class="confirm-row"><text class="confirm-label">地址</text><text class="confirm-val">{{customer.address}}</text></view>
+      <view wx:if="{{remark}}" class="confirm-row"><text class="confirm-label">备注</text><text class="confirm-val">{{remark}}</text></view>
+    </view>
+    <view class="confirm-card">
+      <text class="confirm-section-title">商品明细</text>
+      <view wx:for="{{cart}}" wx:key="id" class="confirm-item">
+        <text class="confirm-item-name">{{item.productName}}</text>
+        <text class="confirm-item-qty">x{{item.qty}}</text>
+        <text class="confirm-item-price">¥{{item.salePriceStr}}</text>
+      </view>
+      <view class="confirm-total-row">
+        <text class="confirm-total-label">总计</text>
+        <text class="confirm-total-amount">¥{{totalAmount}}</text>
+      </view>
+    </view>
+    <view class="form-footer">
+      <button class="btn-primary btn-submit" bindtap="submitOrder">提交订单</button>
+    </view>
+  </view>
+
+  <!-- ===== STEP 5: 完成 ===== -->
+  <view wx:if="{{step === 'done'}}" class="done-page">
+    <view class="done-icon">✅</view>
+    <text class="done-title">下单成功！</text>
+    <text class="done-sub">请通知客户完成支付</text>
+    <view class="order-no-card">
+      <text class="order-no-label">订单号</text>
+      <text class="order-no">{{orderNo}}</text>
+      <text class="copy-btn" bindtap="copyOrderNo">复制</text>
+    </view>
+    <view class="done-tip">
+      <text>将订单号告知客户，</text>
+      <text>客户可在小程序订单列表中完成支付。</text>
+    </view>
+    <view class="done-actions">
+      <button class="btn-outline" bindtap="goWorkbench">返回工作台</button>
+      <button class="btn-primary" bindtap="newOrder">继续下单</button>
+    </view>
+  </view>
+
+</view>

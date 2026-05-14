@@ -1,0 +1,64 @@
+<!-- pages/member/message.wxml -->
+<view class="page">
+
+  <!-- 顶部操作栏 -->
+  <view class="top-bar">
+    <scroll-view scroll-x class="tabs-scroll" show-scrollbar="{{false}}">
+      <view class="tabs-inner">
+        <view class="tab-item {{activeTab === idx ? 'active' : ''}}"
+          wx:for="{{tabs}}" wx:key="value" wx:for-index="idx"
+          bindtap="switchTab" data-idx="{{idx}}">
+          {{item.label}}
+        </view>
+      </view>
+    </scroll-view>
+    <view class="read-all-btn" bindtap="readAll" wx:if="{{unreadCount > 0}}">全部已读</view>
+  </view>
+
+  <!-- 消息列表 -->
+  <scroll-view scroll-y class="list-scroll"
+    refresher-enabled="{{true}}"
+    bindrefresherrefresh="onRefresh"
+    refresher-triggered="{{refreshing}}"
+    bindscrolltolower="onReachBottom">
+
+    <!-- 骨架屏 -->
+    <view wx:if="{{loading && messages.length === 0}}">
+      <view class="sk-item" wx:for="{{[1,2,3,4,5]}}" wx:key="*this"></view>
+    </view>
+
+    <!-- 消息列表 -->
+    <view class="msg-list" wx:if="{{messages.length > 0}}">
+      <view class="msg-item {{!item.isRead ? 'unread' : ''}}"
+        wx:for="{{messages}}" wx:key="id" wx:for-index="idx"
+        bindtap="readMessage" data-id="{{item.id}}" data-idx="{{idx}}">
+        <view class="msg-icon-wrap">
+          <view class="msg-icon {{item.msgType}}">
+            <text wx:if="{{item.msgType === 'ORDER'}}">📦</text>
+            <text wx:elif="{{item.msgType === 'PROMO'}}">🎉</text>
+            <text wx:else>🔔</text>
+          </view>
+          <view class="unread-dot" wx:if="{{!item.isRead}}"></view>
+        </view>
+        <view class="msg-body">
+          <view class="msg-header">
+            <text class="msg-title">{{item.title}}</text>
+            <text class="msg-time">{{item.createTime ? item.createTime.slice(5,16) : ''}}</text>
+          </view>
+          <text class="msg-content">{{item.content}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{!loading && messages.length === 0}}">
+      <text class="empty-icon">🔔</text>
+      <text class="empty-text">暂无消息</text>
+    </view>
+
+    <view class="loading-more" wx:if="{{loadingMore}}"><text>加载中...</text></view>
+    <view class="no-more" wx:if="{{!hasMore && messages.length > 0}}"><text>— 没有更多了 —</text></view>
+
+  </scroll-view>
+
+</view>

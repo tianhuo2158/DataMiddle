@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>集团年度经营汇报看板 | 2023-2026战略复盘</title>
+    <!-- 字体与图表库 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f0f2f8;
+            font-family: 'Inter', sans-serif;
+            padding: 32px 24px;
+            color: #1a2634;
+        }
+
+        .dashboard-container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        /* 标题区 */
+        .header {
+            margin-bottom: 28px;
+        }
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1e3c72, #2b4c7c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+        .header p {
+            color: #5a6874;
+            font-size: 14px;
+            margin-top: 6px;
+            border-left: 3px solid #2b6e9e;
+            padding-left: 12px;
+        }
+
+        /* KPI卡片网格 */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+        .kpi-card {
+            background: white;
+            border-radius: 24px;
+            padding: 18px 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03), 0 1px 2px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s;
+            border: 1px solid #eef2f6;
+        }
+        .kpi-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+        }
+        .kpi-title {
+            font-size: 13px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #6c7a89;
+            margin-bottom: 12px;
+        }
+        .kpi-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1a2c3e;
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+        .kpi-trend {
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #f8f9fc;
+            padding: 4px 10px;
+            border-radius: 30px;
+        }
+        .trend-up { color: #2b7e3a; background: #e9f6ec; }
+        .trend-down { color: #c23d2b; background: #feece9; }
+        .trend-neutral { color: #e68a2e; background: #fff0e5; }
+        .sub-text {
+            font-size: 12px;
+            color: #8a99aa;
+            margin-top: 8px;
+        }
+
+        /* 图表双栏 */
+        .charts-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-bottom: 36px;
+        }
+        .chart-card {
+            flex: 1;
+            background: white;
+            border-radius: 24px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02), 0 1px 2px rgba(0,0,0,0.03);
+            border: 1px solid #eef2f8;
+        }
+        .chart-card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 18px;
+            color: #2c3e4e;
+            border-left: 4px solid #2b6e9e;
+            padding-left: 12px;
+        }
+        canvas {
+            max-height: 280px;
+            width: 100%;
+        }
+
+        /* 表格区域 */
+        .data-table-wrapper {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+            border: 1px solid #e9edf2;
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+        .section-badge {
+            padding: 16px 20px 8px 20px;
+            font-weight: 600;
+            font-size: 18px;
+            color: #1e4663;
+            border-bottom: 1px solid #eef2f8;
+            background: #fafcff;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            min-width: 1200px;
+        }
+        th {
+            background: #f8fafd;
+            padding: 14px 12px;
+            text-align: center;
+            font-weight: 600;
+            color: #1f3b4c;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 13px;
+        }
+        td {
+            padding: 12px 10px;
+            text-align: right;
+            border-bottom: 1px solid #edf2f7;
+            color: #2d3e50;
+        }
+        td:first-child, th:first-child { text-align: left; position: sticky; left: 0; background: inherit; z-index: 2; font-weight: 500; }
+        th:first-child { background: #f8fafd; }
+        tr:hover td {
+            background-color: #fafcff;
+        }
+        .indicator-category {
+            background-color: #f9fbfe;
+            font-weight: 600;
+            border-top: 1px solid #e2eaf1;
+        }
+        .badge-change {
+            font-weight: 600;
+            border-radius: 20px;
+            padding: 2px 8px;
+            display: inline-block;
+            font-size: 12px;
+        }
+        .negative {
+            color: #c23d2b;
+            background: #feece9;
+        }
+        .positive {
+            color: #2b7e3a;
+            background: #e6f4ea;
+        }
+        .target-cell {
+            background-color: #fff9e8;
+            font-weight: 600;
+            color: #b96f0f;
+        }
+        .attachment {
+            text-align: center;
+            font-size: 11px;
+            color: #6f8eaa;
+        }
+        .footer-note {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #6c86a3;
+            text-align: right;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 16px;
+        }
+        @media (max-width: 700px) {
+            body { padding: 20px 16px; }
+            .kpi-value { font-size: 26px; }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard-container">
+    <div class="header">
+        <h1>📊 生鲜食品事业部 · 年度经营复盘</h1>
+        <p>2023—2025 三年业绩对比 | 2026战略目标展望 | 数据驱动 · 韧性增长</p>
+    </div>
+
+    <!-- 关键指标卡片区域 -->
+    <div class="kpi-grid" id="kpiCards"></div>
+
+    <!-- 趋势图表区 -->
+    <div class="charts-row">
+        <div class="chart-card">
+            <h3>📈 营收 & 净利润趋势 (万元)</h3>
+            <canvas id="revenueProfitChart" width="400" height="250" style="max-height:260px"></canvas>
+        </div>
+        <div class="chart-card">
+            <h3>💰 毛利率 & 净利率演变 (%)</h3>
+            <canvas id="marginChart" width="400" height="250" style="max-height:260px"></canvas>
+        </div>
+    </div>
+
+    <!-- 全量数据表格（精细报表） -->
+    <div class="data-table-wrapper">
+        <div class="section-badge">📋 完整经营数据集 · 规模/盈利/健康指标 (含品类明细)</div>
+        <div style="overflow-x: auto;">
+            <table id="fullDataTable">
+                <thead>
+                    <tr><th>指标类别</th><th>项目</th><th>2023管理年度</th><th>2024管理年度</th><th>2025管理年度</th><th>24 vs 23</th><th>25 vs 24</th><th>附件</th><th>2026管理年度</th></tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- 动态JS渲染，保证数据精确 -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="footer-note">
+        ⚡ 同比变化红色为负向，绿色为正向；2026目标值高亮显示；存货周转持续优化，费用率需关注。
+    </div>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // 基于原始文档完整构建数据集 (确保每一行与提供MD一致)
+    // --------------------------------------------------------------
+    const rowsData = [
+        // 规模指标组
+        {cat:"规模指标", proj:"1、总营收", y23:"15,313.38", y24:"12,926.11", y25:"13,021.04", chg2423:"-15.59%", chg2524:"0.73%", attach:"1-1", target:"14,000.00"},
+        {cat:"规模指标", proj:"总销量（吨/只）", y23:"", y24:"", y25:"", chg2423:"", chg2524:"", attach:"1-2、1-3、1-4", target:""},
+        {cat:"规模指标", proj:"1、羊肉类礼盒（件）", y23:"97,677", y24:"78,890", y25:"76,955", chg2423:"", chg2524:"", attach:"", target:""},
+        {cat:"规模指标", proj:"2、牛肉类礼盒（件）", y23:"13,056", y24:"13,008", y25:"12,045", chg2423:"", chg2524:"", attach:"", target:""},
+        {cat:"规模指标", proj:"3、鸡肉类礼盒（件）", y23:"29,075", y24:"23,155", y25:"24,457", chg2423:"", chg2524:"", attach:"", target:""},
+        {cat:"规模指标", proj:"4、冷鲜羊肉（公斤）", y23:"214,731", y24:"196,641", y25:"195,045", chg2423:"", chg2524:"", attach:"", target:""},
+        {cat:"规模指标", proj:"5、冷鲜牛肉（公斤）", y23:"76,825", y24:"95,853", y25:"110,087", chg2423:"", chg2524:"", attach:"", target:""},
+        {cat:"规模指标", proj:"6、熟食及其他（公斤）", y23:"208,964", y24:"157,468", y25:"281,194", chg2423:"", chg2524:"", attach:"", target:""},
+        {cat:"规模指标", proj:"7、果蔬类（公斤）", y23:"73,051", y24:"106,411", y25:"122,685", chg2423:"", chg2524:"", attach:"", target:""},
+        {cat:"规模指标", proj:"2、总成本", y23:"7,153.88", y24:"6,310.01", y25:"6,789.75", chg2423:"-11.80%", chg2524:"47.97%", attach:"", target:"7210"},
+        {cat:"规模指标", proj:"原辅料等采购情况（万元）", y23:"7,835.60", y24:"6,372.72", y25:"7,390.89", chg2423:"", chg2524:"", attach:"2-3、2-4", target:""},
+        {cat:"规模指标", proj:"  羊肉类", y23:"5,950.35", y24:"4,675.62", y25:"5,364.67", chg2423:"", chg2524:"", attach:"2-1", target:""},
+        {cat:"规模指标", proj:"  牛肉类", y23:"1,029.55", y24:"1,029.79", y25:"1,205.82", chg2423:"", chg2524:"", attach:"2-2", target:""},
+        {cat:"规模指标", proj:"  禽类及其他", y23:"56.77", y24:"44.01", y25:"119.25", chg2423:"", chg2524:"", attach:"", target:""},
+        {cat:"规模指标", proj:"  有机蔬菜", y23:"12.04", y24:"64.38", y25:"92.71", chg2423:"", chg2524:"", attach:"", target:""},
+        {cat:"规模指标", proj:"  普通蔬菜", y23:"20.96", y24:"10.39", y25:"53.02", chg2423:"", chg2524:"", attach:"", target:""},
+        {cat:"规模指标", proj:"  包装辅材", y23:"551.09", y24:"433.51", y25:"432.04", chg2423:"", chg2524:"", attach:"", target:""},
+        {cat:"规模指标", proj:"  外采销售品", y23:"46.11", y24:"30.88", y25:"54.38", chg2423:"", chg2524:"", attach:"", target:""},
+        {cat:"规模指标", proj:"  行政办公及设备维修", y23:"25.26", y24:"13.08", y25:"18.27", chg2423:"", chg2524:"", attach:"", target:""},
+        {cat:"规模指标", proj:"  非销售耗材", y23:"88.58", y24:"41.43", y25:"10.81", chg2423:"", chg2524:"", attach:"", target:""},
+        {cat:"规模指标", proj:"  调料", y23:"47.86", y24:"29.58", y25:"39.93", chg2423:"", chg2524:"", attach:"", target:""},
+        {cat:"规模指标", proj:"  果蔬类", y23:"7.03", y24:"0.05", y25:"0", chg2423:"", chg2524:"", attach:"", target:""},
+        {cat:"规模指标", proj:"3、总毛利", y23:"8,159.50", y24:"6,616.09", y25:"6,231.29", chg2423:"", chg2524:"", attach:"", target:"6790"},
+        // 盈利指标
+        {cat:"盈利指标", proj:"4、毛利率", y23:"53.28%", y24:"51.18%", y25:"47.86%", chg2423:"-2.10%", chg2524:"-3.33%", attach:"", target:"49%"},
+        {cat:"盈利指标", proj:"5、总费用", y23:"4,009.86", y24:"4,137.02", y25:"4,394.95", chg2423:"3.17%", chg2524:"6.23%", attach:"", target:"32%"},
+        {cat:"盈利指标", proj:"扣除利息&折旧后总费用", y23:"3,419.16", y24:"3,477.84", y25:"3,632.93", chg2423:"1.72%", chg2524:"4.46%", attach:"155.08", target:""},
+        {cat:"盈利指标", proj:"利息费用", y23:"- 0", y24:"25.32", y25:"43.70", chg2423:"", chg2524:"", attach:"18.37", target:""},
+        {cat:"盈利指标", proj:"折旧", y23:"590.71", y24:"633.85", y25:"718.33", chg2423:"", chg2524:"", attach:"84.48", target:""},
+        {cat:"盈利指标", proj:"6、EBITDA", y23:"4,740.34", y24:"3,138.25", y25:"2,598.36", chg2423:"-33.80%", chg2524:"-17.20%", attach:"", target:""},
+        {cat:"盈利指标", proj:"利息费用(重复)", y23:"- 0", y24:"25.32", y25:"43.70", chg2423:"", chg2524:"", attach:"", target:""},
+        {cat:"盈利指标", proj:"折旧(重复)", y23:"590.71", y24:"633.85", y25:"718.33", chg2423:"", chg2524:"", attach:"", target:""},
+        {cat:"盈利指标", proj:"7、税金", y23:"41.48", y24:"105.02", y25:"71.65", chg2423:"", chg2524:"", attach:"", target:""},
+        {cat:"盈利指标", proj:"7、净利额", y23:"4,108.16", y24:"2,374.05", y25:"1,764.69", chg2423:"-42.21%", chg2524:"-25.67%", attach:"", target:"2310"},
+        {cat:"盈利指标", proj:"8、净利率", y23:"27%", y24:"18%", y25:"14%", chg2423:"-8.46%", chg2524:"-4.81%", attach:"", target:"17%"},
+        // 健康指标 (存货金额及明细)
+        {cat:"健康指标", proj:"9、存货（金额）", y23:"1,163", y24:"766", y25:"543", chg2423:"", chg2524:"", attach:"3-1、3-2", target:""},
+        {cat:"健康指标", proj:"1、羊肉类礼盒", y23:"808.75", y24:"175.05", y25:"137.99", chg2423:"", chg2524:"", attach:"", target:""},
+        {cat:"健康指标", proj:"2、牛肉类礼盒", y23:"25.4", y24:"26.88", y25:"10.17", chg2423:"", chg2524:"", attach:"", target:""},
+        {cat:"健康指标", proj:"3、鸡肉类礼盒", y23:"2.58", y24:"2.4", y25:"6.82", chg2423:"", chg2524:"", attach:"", target:""},
+        {cat:"健康指标", proj:"4、马肉类礼盒", y23:"0", y24:"0.03", y25:"0.16", chg2423:"", chg2524:"", attach:"", target:""},
+        {cat:"健康指标", proj:"5、冷鲜羊肉（含羊附件）", y23:"68.83", y24:"167.78", y25:"57.7", chg2423:"", chg2524:"", attach:"", target:""},
+        {cat:"健康指标", proj:"6、冷鲜牛肉（含牛附件）", y23:"19.27", y24:"53.12", y25:"33.58", chg2423:"", chg2524:"", attach:"", target:""},
+        {cat:"健康指标", proj:"牛羊肉卷（盒）", y23:"3.01", y24:"2.74", y25:"1.55", chg2423:"", chg2524:"", attach:"", target:""},
+        {cat:"健康指标", proj:"7、熟食及其他", y23:"30.57", y24:"32.15", y25:"23.4", chg2423:"", chg2524:"", attach:"", target:""},
+        {cat:"健康指标", proj:"8、进口牛排", y23:"1.03", y24:"0", y25:"0", chg2423:"", chg2524:"", attach:"", target:""},
+        {cat:"健康指标", proj:"9、生产废料", y23:"6.51", y24:"38.17", y25:"27.24", chg2423:"", chg2524:"", attach:"", target:""},
+        {cat:"健康指标", proj:"10、包装辅材", y23:"143.19", y24:"222.19", y25:"147.92", chg2423:"", chg2524:"", attach:"", target:""},
+        {cat:"健康指标", proj:"11、非销售耗材", y23:"33.94", y24:"18.63", y25:"5.98", chg2423:"", chg2524:"", attach:"", target:""},
+        {cat:"健康指标", proj:"12、生产原料及辅料", y23:"5.71", y24:"18.82", y25:"82.14", chg2423:"", chg2524:"", attach:"", target:""},
+        {cat:"健康指标", proj:"13、行政办公及设备维修", y23:"11.56", y24:"8.21", y25:"7.72", chg2423:"", chg2524:"", attach:"", target:""},
+        {cat:"健康指标", proj:"14、果蔬类", y23:"2.88", y24:"0.28", y25:"1.00", chg2423:"", chg2524:"", attach:"", target:""}
+    ];
+
+    // 渲染表格
+    function renderTable() {
+        const tbody = document.getElementById('tableBody');
+        tbody.innerHTML = '';
+        let lastCat = '';
+        rowsData.forEach(row => {
+            const tr = document.createElement('tr');
+            // 类别单元格视觉合并效果（不实际合并，但通过样式标识）
+            const catCell = document.createElement('td');
+            catCell.textContent = row.cat;
+            if (lastCat !== row.cat) {
+                catCell.style.fontWeight = '600';
+                catCell.style.backgroundColor = '#fafcff';
+                lastCat = row.cat;
+            } else {
+                catCell.style.color = '#7f8c8d';
+                catCell.style.fontSize = '12px';
+            }
+            tr.appendChild(catCell);
+
+            // 项目名称
+            const projCell = document.createElement('td');
+            projCell.textContent = row.proj;
+            projCell.style.textAlign = 'left';
+            projCell.style.fontWeight = row.proj.includes('、') ? '500' : '400';
+            tr.appendChild(projCell);
+
+            // 数值列
+            const val23 = createTd(row.y23, 'center');
+            const val24 = createTd(row.y24, 'center');
+            const val25 = createTd(row.y25, 'center');
+            const chg2423 = createTd(row.chg2423, 'center');
+            const chg2524 = createTd(row.chg2524, 'center');
+            const attachTd = createTd(row.attach, 'center');
+            attachTd.classList.add('attachment');
+            const targetTd = createTd(row.target, 'center');
+            if (row.target && row.target !== '') targetTd.classList.add('target-cell');
+
+            // 变化百分比加上badge风格
+            if (row.chg2423 && (row.chg2423.includes('-') || row.chg2423.includes('+'))) {
+                const span = document.createElement('span');
+                span.className = 'badge-change ' + (row.chg2423.includes('-') ? 'negative' : (row.chg2423 !== '0.00%' && !row.chg2423.includes('-') ? 'positive' : ''));
+                span.textContent = row.chg2423;
+                chg2423.innerHTML = '';
+                chg2423.appendChild(span);
+            }
+            if (row.chg2524 && (row.chg2524.includes('-') || row.chg2524.includes('+'))) {
+                const span2 = document.createElement('span');
+                span2.className = 'badge-change ' + (row.chg2524.includes('-') ? 'negative' : (row.chg2524 !== '0.00%' && !row.chg2524.includes('-') ? 'positive' : ''));
+                span2.textContent = row.chg2524;
+                chg2524.innerHTML = '';
+                chg2524.appendChild(span2);
+            }
+
+            tr.appendChild(val23);
+            tr.appendChild(val24);
+            tr.appendChild(val25);
+            tr.appendChild(chg2423);
+            tr.appendChild(chg2524);
+            tr.appendChild(attachTd);
+            tr.appendChild(targetTd);
+            tbody.appendChild(tr);
+        });
+    }
+
+    function createTd(content, align) {
+        const td = document.createElement('td');
+        td.textContent = content || '—';
+        td.style.textAlign = align;
+        return td;
+    }
+
+    // 构建KPI卡片 (最新年度及同比)
+    function buildKpiCards() {
+        // 核心数据从rows中提取
+        const getVal = (projName, year) => {
+            const row = rowsData.find(r => r.proj === projName);
+            if (!row) return null;
+            if (year === 'y25') return row.y25;
+            if (year === 'y24') return row.y24;
+            if (year === 'y23') return row.y23;
+            return null;
+        };
+        const rev25 = parseFloat(rowsData.find(r=>r.proj==="1、总营收")?.y25?.replace(/,/g,'') || 0);
+        const rev24 = parseFloat(rowsData.find(r=>r.proj==="1、总营收")?.y24?.replace(/,/g,'') || 0);
+        const profit25 = parseFloat(rowsData.find(r=>r.proj==="7、净利额")?.y25?.replace(/,/g,'') || 0);
+        const profit24 = parseFloat(rowsData.find(r=>r.proj==="7、净利额")?.y24?.replace(/,/g,'') || 0);
+        const gpRate25 = rowsData.find(r=>r.proj==="4、毛利率")?.y25 || "47.86%";
+        const gpRate24 = rowsData.find(r=>r.proj==="4、毛利率")?.y24 || "51.18%";
+        const expense25 = parseFloat(rowsData.find(r=>r.proj==="5、总费用")?.y25?.replace(/,/g,'') || 0);
+        const expenseRate = (expense25 / rev25 * 100).toFixed(1);
+        const inventory25 = rowsData.find(r=>r.proj==="9、存货（金额）")?.y25 || "543";
+
+        const revChange = ((rev25 - rev24)/rev24*100).toFixed(1);
+        const profitChange = ((profit25 - profit24)/profit24*100).toFixed(1);
+        const gpRaw25 = parseFloat(gpRate25);
+        const gpRaw24 = parseFloat(gpRate24);
+        const gpChange = (gpRaw25 - gpRaw24).toFixed(1);
+
+        const cards = [
+            { title:"总营收 (万元)", value:`${rev25.toFixed(0)}`, trend:`同比 ${revChange}%`, trendType: revChange>=0 ? 'up' : 'down', sub:`2024: ${rev24.toFixed(0)}万` },
+            { title:"净利润 (万元)", value:`${profit25.toFixed(0)}`, trend:`同比 ${profitChange}%`, trendType: profitChange>=0 ? 'up' : 'down', sub:`2024: ${profit24.toFixed(0)}万` },
+            { title:"毛利率", value:gpRate25, trend:`较去年 ${gpChange} pct`, trendType: gpChange>=0 ? 'up' : 'down', sub:`2024: ${gpRate24}` },
+            { title:"费用率 (费用/营收)", value:`${expenseRate}%`, trend:`总费用 ${expense25.toFixed(0)}万`, trendType: 'neutral', sub:`同比 +6.23% 需关注` },
+            { title:"存货周转(金额)", value:`${inventory25} 万`, trend:`较2024下降 ${(766-543).toFixed(0)}万`, trendType: 'up', sub:`优化库存成效显著` }
+        ];
+        const container = document.getElementById('kpiCards');
+        container.innerHTML = '';
+        cards.forEach(c => {
+            const card = document.createElement('div');
+            card.className = 'kpi-card';
+            let trendClass = 'trend-neutral';
+            if (c.trendType === 'up') trendClass = 'trend-up';
+            if (c.trendType === 'down') trendClass = 'trend-down';
+            card.innerHTML = `
+                <div class="kpi-title">${c.title}</div>
+                <div class="kpi-value">${c.value}</div>
+                <div class="kpi-trend ${trendClass}">📈 ${c.trend}</div>
+                <div class="sub-text">${c.sub}</div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    // 图表渲染 (营收/净利 + 毛利率/净利率)
+    function initCharts() {
+        const years = ['2023', '2024', '2025'];
+        const revenue = [15313.38, 12926.11, 13021.04];
+        const netProfit = [4108.16, 2374.05, 1764.69];
+        const grossMargin = [53.28, 51.18, 47.86];
+        const netMargin = [27, 18, 14];
+
+        const ctx1 = document.getElementById('revenueProfitChart').getContext('2d');
+        new Chart(ctx1, {
+            type: 'line',
+            data: {
+                labels: years,
+                datasets: [
+                    { label: '总营收 (万元)', data: revenue, borderColor: '#2b6e9e', backgroundColor: 'rgba(43,110,158,0.05)', tension: 0.2, fill: true, pointBackgroundColor: '#1e5a7d', pointRadius: 4, borderWidth: 2.5 },
+                    { label: '净利润 (万元)', data: netProfit, borderColor: '#e68a2e', backgroundColor: 'rgba(230,138,46,0.05)', tension: 0.2, fill: true, pointBackgroundColor: '#c5722a', borderWidth: 2.5 }
+                ]
+            },
+            options: { responsive: true, maintainAspectRatio: true, plugins: { tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${ctx.raw.toFixed(2)} 万元` } } } }
+        });
+
+        const ctx2 = document.getElementById('marginChart').getContext('2d');
+        new Chart(ctx2, {
+            type: 'line',
+            data: {
+                labels: years,
+                datasets: [
+                    { label: '毛利率 (%)', data: grossMargin, borderColor: '#2c7a4a', backgroundColor: 'rgba(44,122,74,0.05)', tension: 0.2, pointRadius: 4, borderWidth: 2.5, yAxisID: 'y' },
+                    { label: '净利率 (%)', data: netMargin, borderColor: '#c05e2e', backgroundColor: 'rgba(192,94,46,0.05)', tension: 0.2, pointRadius: 4, borderWidth: 2.5, yAxisID: 'y' }
+                ]
+            },
+            options: { responsive: true, plugins: { tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${ctx.raw}%` } } }, scales: { y: { title: { display: true, text: '百分比 (%)' } } } }
+        });
+    }
+
+    renderTable();
+    buildKpiCards();
+    initCharts();
+</script>
+</body>
+</html>

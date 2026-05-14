@@ -1,0 +1,79 @@
+<view class="page">
+  <view class="search-bar">
+    <view class="search-input-wrap">
+      <text class="search-icon">🔍</text>
+      <input class="search-input" placeholder="搜索要分享的商品"
+        value="{{keyword}}" bindinput="onKeywordInput" bindconfirm="onSearch" confirm-type="search"/>
+      <text wx:if="{{keyword}}" class="clear-btn" bindtap="onClearKeyword">✕</text>
+    </view>
+    <text class="search-btn" bindtap="onSearch">搜索</text>
+  </view>
+
+  <view class="tip-bar">
+    <text class="tip-text">选择商品，生成带专属推荐链接的分享卡片</text>
+  </view>
+
+  <view class="product-list">
+    <view wx:if="{{loading && products.length === 0}}" class="empty-tip">加载中...</view>
+    <view wx:elif="{{products.length === 0}}" class="empty-tip">暂无商品</view>
+    <view wx:for="{{products}}" wx:key="id" class="product-item" bindtap="selectProduct" data-product="{{item}}">
+      <view class="prd-info">
+        <text class="prd-name">{{item.productName}}</text>
+        <text class="prd-price">¥{{item.salePrice}}</text>
+        <text wx:if="{{item.productCode}}" class="prd-code">{{item.productCode}}</text>
+      </view>
+      <view class="share-hint">分享 ›</view>
+    </view>
+    <view wx:if="{{hasMore}}" class="load-more" bindtap="loadMore">
+      <text>{{loading ? '加载中...' : '加载更多'}}</text>
+    </view>
+  </view>
+
+  <!-- 分享预览弹窗 -->
+  <view wx:if="{{showPreview}}" class="modal-mask" bindtap="closePreview">
+    <view class="modal-card" catchtap="noop">
+      <view class="modal-header">
+        <text class="modal-title">分享卡片</text>
+        <text class="modal-close" bindtap="closePreview">✕</text>
+      </view>
+
+      <view wx:if="{{selected}}" class="preview-body">
+        <!-- 分享卡片预览 -->
+        <view class="share-card">
+          <view class="share-card-top">
+            <view class="share-card-avatar">
+              <text class="avatar-text">{{staffInitial}}</text>
+            </view>
+            <view class="share-card-guide">
+              <text class="guide-name">{{staffName}}</text>
+              <text class="guide-label">专属推荐</text>
+            </view>
+          </view>
+          <view class="share-card-product">
+            <text class="share-prd-name">{{selected.productName}}</text>
+            <text class="share-prd-price">¥{{selected.salePriceStr}}</text>
+          </view>
+          <view class="share-card-footer">
+            <text class="share-card-tag">扫码查看并下单</text>
+          </view>
+        </view>
+
+        <!-- 操作按钮 -->
+        <view class="preview-actions">
+          <button class="action-btn btn-share" open-type="share" bindtap="shareToFriend">
+            <text class="action-icon">📤</text>
+            <text>发给好友</text>
+          </button>
+          <button class="action-btn btn-copy" bindtap="copyShareText">
+            <text class="action-icon">📋</text>
+            <text>复制文案</text>
+          </button>
+          <button class="action-btn btn-detail" bindtap="goToDetail">
+            <text class="action-icon">👁</text>
+            <text>预览页面</text>
+          </button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

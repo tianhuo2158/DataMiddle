@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.platform.module.oms.stock.sync.mapper.PlatformStockConfigMapper">
+    
+    <!-- 基础结果映射 -->
+    <resultMap id="BaseResultMap" type="com.platform.module.oms.stock.sync.entity.PlatformStockConfig">
+        <id column="id" property="id"/>
+        <result column="platform_code" property="platformCode"/>
+        <result column="platform_name" property="platformName"/>
+        <result column="enabled" property="enabled"/>
+        <result column="sync_mode" property="syncMode"/>
+        <result column="sync_interval" property="syncInterval"/>
+        <result column="batch_size" property="batchSize"/>
+        <result column="retry_times" property="retryTimes"/>
+        <result column="retry_interval" property="retryInterval"/>
+        <result column="api_url" property="apiUrl"/>
+        <result column="api_key" property="apiKey"/>
+        <result column="api_secret" property="apiSecret"/>
+        <result column="config_json" property="configJson"/>
+        <result column="created_by" property="createdBy"/>
+        <result column="created_time" property="createdTime"/>
+        <result column="updated_by" property="updatedBy"/>
+        <result column="updated_time" property="updatedTime"/>
+    </resultMap>
+
+</mapper>

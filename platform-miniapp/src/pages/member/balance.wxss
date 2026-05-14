@@ -1,0 +1,225 @@
+/* pages/member/balance.wxss */
+page { background: #f5f5f5; }
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 余额卡片 */
+.balance-card {
+  background: linear-gradient(135deg, #ff6b35 0%, #e84026 100%);
+  padding: 48rpx 40rpx 40rpx;
+  color: #fff;
+}
+.balance-main {
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+.balance-label {
+  display: block;
+  font-size: 26rpx;
+  opacity: 0.85;
+  margin-bottom: 16rpx;
+}
+.balance-amount {
+  display: block;
+  font-size: 72rpx;
+  font-weight: 800;
+  letter-spacing: 2rpx;
+}
+
+.balance-stats {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 40rpx;
+  background: rgba(255,255,255,0.15);
+  border-radius: 16rpx;
+  padding: 24rpx 0;
+}
+.stat-item {
+  flex: 1;
+  text-align: center;
+}
+.stat-label {
+  display: block;
+  font-size: 24rpx;
+  opacity: 0.8;
+  margin-bottom: 8rpx;
+}
+.stat-value {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 700;
+}
+.stat-divider {
+  width: 1rpx;
+  height: 60rpx;
+  background: rgba(255,255,255,0.3);
+}
+
+.recharge-btn {
+  text-align: center;
+  background: #fff;
+  color: #e84026;
+  font-size: 32rpx;
+  font-weight: 700;
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: 44rpx;
+}
+
+/* 标签栏 */
+.tabs-bar {
+  display: flex;
+  background: #fff;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+.tab-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  font-size: 28rpx;
+  color: #666;
+  position: relative;
+}
+.tab-item.active { color: #e84026; font-weight: 600; }
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40rpx;
+  height: 4rpx;
+  background: #e84026;
+  border-radius: 2rpx;
+}
+
+/* 列表 */
+.list-scroll { flex: 1; }
+
+.record-list {
+  background: #fff;
+  margin-top: 16rpx;
+}
+.record-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28rpx 32rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+.record-left { flex: 1; margin-right: 24rpx; }
+.record-remark {
+  display: block;
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+.record-time { font-size: 24rpx; color: #bbb; }
+
+.record-amount {
+  font-size: 32rpx;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.record-amount.income { color: #52c41a; }
+.record-amount.expense { color: #333; }
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 120rpx;
+  background: #fff;
+  margin-top: 16rpx;
+  padding-bottom: 80rpx;
+}
+.empty-icon { font-size: 80rpx; margin-bottom: 24rpx; }
+.empty-text { font-size: 28rpx; color: #bbb; }
+
+.loading-more, .no-more {
+  text-align: center;
+  padding: 28rpx 0;
+  font-size: 24rpx;
+  color: #ccc;
+}
+
+/* 充值弹窗 */
+.modal-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 100;
+}
+.recharge-modal {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border-radius: 24rpx 24rpx 0 0;
+  padding: 32rpx 32rpx calc(32rpx + env(safe-area-inset-bottom));
+  z-index: 101;
+}
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40rpx;
+}
+.modal-title { font-size: 34rpx; font-weight: 700; color: #333; }
+.modal-close { font-size: 36rpx; color: #999; padding: 8rpx; }
+
+.amount-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 16rpx;
+  margin-bottom: 32rpx;
+}
+.amount-option {
+  height: 88rpx;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+  color: #333;
+}
+.amount-option.selected {
+  border-color: #e84026;
+  color: #e84026;
+  background: #fff5f3;
+  font-weight: 700;
+}
+
+.custom-input-wrap {
+  display: flex;
+  align-items: center;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 12rpx;
+  padding: 0 24rpx;
+  height: 88rpx;
+  margin-bottom: 40rpx;
+}
+.input-prefix { font-size: 34rpx; color: #e84026; margin-right: 12rpx; font-weight: 700; }
+.custom-input { flex: 1; font-size: 32rpx; color: #333; }
+
+.modal-submit {
+  height: 88rpx;
+  background: linear-gradient(135deg, #ff6b35 0%, #e84026 100%);
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: 700;
+  border-radius: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

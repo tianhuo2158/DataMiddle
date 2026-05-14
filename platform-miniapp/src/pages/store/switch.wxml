@@ -1,0 +1,76 @@
+<!-- pages/store/switch.wxml - 切换门店 -->
+<view class="page">
+
+  <!-- 搜索框 -->
+  <view class="search-bar">
+    <view class="search-inner">
+      <view class="search-ico"></view>
+      <input class="search-input" placeholder="搜索门店名称或地址" value="{{searchKey}}" bindinput="onSearchInput" confirm-type="search"/>
+    </view>
+    <view class="locate-btn" bindtap="locateNearby">
+      <text class="locate-txt">附近门店</text>
+    </view>
+  </view>
+
+  <!-- 当前门店提示 -->
+  <view class="current-hint">
+    <text class="hint-label">当前门店：</text>
+    <text class="hint-name" wx:for="{{storeList}}" wx:key="id" wx:if="{{item.id === currentStoreId}}">{{item.storeName}}</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-wrap" wx:if="{{loading}}">
+    <view class="loading-dots"><view class="d"></view><view class="d"></view><view class="d"></view></view>
+  </view>
+
+  <!-- 门店列表 -->
+  <view class="store-list" wx:elif="{{filteredList.length > 0}}">
+    <view class="store-card {{item.id === currentStoreId ? 'active' : ''}}"
+          wx:for="{{filteredList}}" wx:key="id"
+          bindtap="selectStore" data-store="{{item}}">
+
+      <!-- 选中标记 -->
+      <view class="check-mark" wx:if="{{item.id === currentStoreId}}">
+        <text class="check-tick">✓</text>
+      </view>
+
+      <view class="store-main">
+        <!-- 门店名 + 状态 -->
+        <view class="store-name-row">
+          <text class="store-name">{{item.storeName}}</text>
+          <view class="store-status open"><text>营业中</text></view>
+        </view>
+        <!-- 地址 -->
+        <view class="store-addr-row">
+          <text class="addr-icon">📍</text>
+          <text class="store-addr">{{item.address || item.province + item.city + item.district}}</text>
+        </view>
+        <!-- 营业时间 + 距离 -->
+        <view class="store-meta-row">
+          <text class="store-hours" wx:if="{{item.businessHours}}">{{item.businessHours}}</text>
+          <text class="store-dist" wx:if="{{item.distance}}">{{item.distance}}</text>
+        </view>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="store-actions" catchtap="noop">
+        <view class="action-btn" catchtap="callPhone" data-phone="{{item.contactPhone}}" wx:if="{{item.contactPhone}}">
+          <text>📞</text>
+        </view>
+        <view class="action-btn" catchtap="openMap"
+              data-lat="{{item.latitude}}" data-lng="{{item.longitude}}"
+              data-name="{{item.storeName}}" data-address="{{item.address}}">
+          <text>🗺️</text>
+        </view>
+      </view>
+
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:elif="{{!loading}}">
+    <text class="empty-icon">🏪</text>
+    <text class="empty-text">暂无门店信息</text>
+  </view>
+
+</view>

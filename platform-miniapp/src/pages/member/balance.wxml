@@ -1,0 +1,81 @@
+<!-- pages/member/balance.wxml -->
+<view class="page">
+
+  <!-- 余额卡片 -->
+  <view class="balance-card">
+    <view class="balance-main">
+      <text class="balance-label">账户余额（元）</text>
+      <text class="balance-amount">{{balance}}</text>
+    </view>
+    <view class="balance-stats">
+      <view class="stat-item">
+        <text class="stat-label">冻结金额</text>
+        <text class="stat-value">¥{{frozenBalance}}</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-label">累计充值</text>
+        <text class="stat-value">¥{{totalRecharge}}</text>
+      </view>
+    </view>
+    <view class="recharge-btn" bindtap="openRecharge">立即充值</view>
+  </view>
+
+  <!-- 记录标签栏 -->
+  <view class="tabs-bar">
+    <view class="tab-item {{activeTab === idx ? 'active' : ''}}"
+      wx:for="{{tabs}}" wx:key="value" wx:for-index="idx"
+      bindtap="switchTab" data-idx="{{idx}}">
+      {{item.label}}
+    </view>
+  </view>
+
+  <!-- 记录列表 -->
+  <scroll-view scroll-y class="list-scroll"
+    refresher-enabled="{{true}}"
+    bindrefresherrefresh="onRefresh"
+    refresher-triggered="{{refreshing}}"
+    bindscrolltolower="onReachBottom">
+
+    <view class="record-list" wx:if="{{records.length > 0}}">
+      <view class="record-item" wx:for="{{records}}" wx:key="id">
+        <view class="record-left">
+          <text class="record-remark">{{item.remark || '余额变动'}}</text>
+          <text class="record-time">{{item.createTime}}</text>
+        </view>
+        <text class="record-amount {{item.amount && item.amount[0] === '+' ? 'income' : 'expense'}}">{{item.amount}}</text>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{!loading && records.length === 0}}">
+      <text class="empty-icon">💳</text>
+      <text class="empty-text">暂无{{activeTab === 0 ? '充值' : '消费'}}记录</text>
+    </view>
+
+    <view class="loading-more" wx:if="{{loadingMore}}"><text>加载中...</text></view>
+    <view class="no-more" wx:if="{{!hasMore && records.length > 0}}"><text>— 没有更多了 —</text></view>
+
+  </scroll-view>
+
+  <!-- 充值弹窗 -->
+  <view class="modal-mask" wx:if="{{showRechargeModal}}" bindtap="closeRecharge"></view>
+  <view class="recharge-modal" wx:if="{{showRechargeModal}}">
+    <view class="modal-header">
+      <text class="modal-title">余额充值</text>
+      <text class="modal-close" bindtap="closeRecharge">✕</text>
+    </view>
+    <view class="amount-options">
+      <view class="amount-option {{rechargeAmount === String(item) ? 'selected' : ''}}"
+        wx:for="{{rechargeOptions}}" wx:key="*this"
+        bindtap="selectAmount" data-amount="{{item}}">
+        ¥{{item}}
+      </view>
+    </view>
+    <view class="custom-input-wrap">
+      <text class="input-prefix">¥</text>
+      <input class="custom-input" type="digit" placeholder="其他金额" value="{{rechargeAmount}}" bindinput="onAmountInput" />
+    </view>
+    <view class="modal-submit" bindtap="submitRecharge">确认充值</view>
+  </view>
+
+</view>

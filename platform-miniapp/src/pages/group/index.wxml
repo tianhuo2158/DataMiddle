@@ -1,0 +1,164 @@
+<!-- pages/group/index.wxml -->
+<view class="page">
+
+  <!-- 顶部 Banner -->
+  <view class="group-banner">
+    <view class="banner-title">拼团特惠</view>
+    <view class="banner-subtitle">邀请好友一起拼，专享团购价</view>
+    <view class="my-group-btn" wx:if="{{myGroupList.length > 0}}" bindtap="toggleMyGroup">
+      <text class="my-group-text">我的拼团({{myGroupList.length}})</text>
+    </view>
+  </view>
+
+  <!-- 我的拼团展开面板 -->
+  <view class="my-group-panel" wx:if="{{showMyGroup && myGroupList.length > 0}}">
+    <view class="panel-title">我的拼团</view>
+    <view class="my-group-item" wx:for="{{myGroupList}}" wx:key="id">
+      <image
+        class="my-group-img"
+        src="{{item.productImage || '/images/default-product.png'}}"
+        mode="aspectFill"
+      ></image>
+      <view class="my-group-info">
+        <view class="my-group-name">{{item.activityName}}</view>
+        <view class="my-group-progress">{{item.currentMembers}}/{{item.groupSize}}人 · {{item.statusText}}</view>
+        <view class="my-group-expire" wx:if="{{item.expireTime}}">截止 {{item.expireTime}}</view>
+      </view>
+      <view class="my-group-share" bindtap="shareGroup" data-id="{{item.id}}">邀请</view>
+    </view>
+  </view>
+
+  <!-- Tab栏 -->
+  <view class="tab-bar">
+    <view
+      class="tab-item {{activeTab === item.key ? 'tab-active' : ''}}"
+      wx:for="{{tabList}}"
+      wx:key="key"
+      bindtap="switchTab"
+      data-tab="{{item.key}}"
+    >{{item.label}}</view>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-wrap" wx:if="{{loading && groupList.length === 0}}">
+    <view class="loading-spin"></view>
+    <view class="loading-tip">加载中...</view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-wrap" wx:elif="{{groupList.length === 0 && !loading}}">
+    <image class="empty-img" src="/images/empty.png" mode="aspectFit"></image>
+    <view class="empty-text">暂无拼团活动</view>
+    <view class="empty-sub">敬请期待</view>
+  </view>
+
+  <!-- 活动列表 -->
+  <view class="group-list" wx:else>
+    <view class="group-card" wx:for="{{groupList}}" wx:key="id">
+
+      <!-- 商品图 + 标签 -->
+      <view class="card-img-wrap">
+        <image
+          class="card-img"
+          src="{{item.productImage || '/images/default-product.png'}}"
+          mode="aspectFill"
+          lazy-load
+        ></image>
+        <view class="hot-tag" wx:if="{{item.tag}}">{{item.tag}}</view>
+        <view class="ended-mask" wx:if="{{!item.isActive}}">
+          <text class="ended-text">{{item.statusText}}</text>
+        </view>
+      </view>
+
+      <!-- 商品信息 -->
+      <view class="card-body">
+        <view class="card-name">{{item.activityName}}</view>
+
+        <!-- 价格 -->
+        <view class="price-row">
+          <text class="price-group">¥{{item.groupPrice}}</text>
+          <text class="price-origin">¥{{item.originalPrice}}</text>
+          <view class="save-tag">省¥{{item.savePrice}}</view>
+        </view>
+
+        <!-- 拼团进度 -->
+        <view class="progress-wrap">
+          <view class="progress-text">
+            <text class="progress-label">{{item.groupSize}}人成团</text>
+            <text class="progress-count">已有{{item.currentMembers}}人参团</text>
+          </view>
+          <view class="progress-bar-bg">
+            <view class="progress-bar-fill" style="width: {{item.progressPercent}}%"></view>
+          </view>
+        </view>
+
+        <!-- 截止时间 -->
+        <view class="deadline-row" wx:if="{{item.deadline}}">
+          <text class="deadline-label">截止</text>
+          <text class="deadline-val">{{item.deadline}}</text>
+        </view>
+
+        <!-- 参团按钮 -->
+        <button
+          class="btn-join {{!item.isActive ? 'btn-disabled' : ''}}"
+          bindtap="onJoinTap"
+          data-activity="{{item}}"
+          disabled="{{!item.isActive}}"
+        >
+          {{item.isActive ? (item.remainMembers === 1 ? '差1人，立即参团' : '立即参团') : item.statusText}}
+        </button>
+      </view>
+
+    </view>
+
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{loading && groupList.length > 0}}">
+      <view class="loading-spin small"></view>
+      <text>加载中...</text>
+    </view>
+    <view class="no-more" wx:elif="{{noMore && groupList.length > 0}}">
+      <text>— 已加载全部 —</text>
+    </view>
+  </view>
+
+  <!-- 参团弹窗 -->
+  <view class="modal-mask" wx:if="{{showModal}}" bindtap="closeModal"></view>
+  <view class="join-modal" wx:if="{{showModal}}">
+    <view class="modal-header">
+      <text class="modal-title">确认参团</text>
+      <view class="modal-close" bindtap="closeModal">×</view>
+    </view>
+
+    <view class="modal-product" wx:if="{{selectedActivity}}">
+      <image
+        class="modal-img"
+        src="{{selectedActivity.productImage || '/images/default-product.png'}}"
+        mode="aspectFill"
+      ></image>
+      <view class="modal-product-info">
+        <view class="modal-name">{{selectedActivity.activityName}}</view>
+        <view class="modal-price">¥{{selectedActivity.groupPrice}}</view>
+        <view class="modal-group-info">{{selectedActivity.groupSize}}人成团 · 还差{{selectedActivity.remainMembers}}人</view>
+      </view>
+    </view>
+
+    <view class="modal-qty-row">
+      <text class="modal-qty-label">购买数量</text>
+      <view class="qty-control">
+        <view class="qty-btn" bindtap="onQtyMinus">-</view>
+        <text class="qty-num">{{quantity}}</text>
+        <view class="qty-btn" bindtap="onQtyPlus">+</view>
+      </view>
+    </view>
+
+    <view class="modal-total" wx:if="{{selectedActivity}}">
+      合计：<text class="modal-total-price">¥{{modalTotal}}</text>
+    </view>
+
+    <button class="btn-confirm" bindtap="confirmJoin" loading="{{submitting}}">
+      立即参团
+    </button>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

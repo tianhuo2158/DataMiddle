@@ -1,0 +1,27 @@
+# Redis配置（可选）
+# 如需启用Redis,请将此文件内容复制到application.yml
+
+spring:
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: 
+      database: 0
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 8    # 连接池最大连接数
+          max-idle: 8      # 连接池最大空闲连接数
+          min-idle: 0      # 连接池最小空闲连接数
+          max-wait: -1ms   # 连接池最大阻塞等待时间
+
+# 企业微信告警配置（可选）
+wechat:
+  webhook:
+    url: https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=YOUR_KEY
+    # 获取方式:
+    # 1. 登录企业微信管理后台
+    # 2. 应用管理 → 自建 → 创建应用
+    # 3. 机器人管理 → 新建群机器人
+    # 4. 复制Webhook地址

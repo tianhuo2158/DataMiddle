@@ -1,0 +1,184 @@
+<!-- pages/activity/index.wxml -->
+<view class="page">
+
+  <!-- 顶部工具栏：标签+我的报名 -->
+  <view class="top-bar">
+    <scroll-view scroll-x class="tabs-scroll" enhanced="{{true}}" show-scrollbar="{{false}}">
+      <view class="tabs-inner">
+        <view class="tab-item {{activeTab === idx ? 'active' : ''}}"
+          wx:for="{{tabs}}" wx:key="value" wx:for-index="idx"
+          bindtap="switchTab" data-idx="{{idx}}">
+          {{item.label}}
+        </view>
+      </view>
+    </scroll-view>
+    <view class="my-signup-btn" bindtap="goMySignups">我的报名</view>
+  </view>
+
+  <!-- 活动列表 -->
+  <scroll-view scroll-y class="list-scroll"
+    refresher-enabled="{{true}}"
+    bindrefresherrefresh="onRefresh"
+    refresher-triggered="{{refreshing}}"
+    bindscrolltolower="onReachBottom">
+
+    <!-- 骨架屏 -->
+    <view class="sk-list" wx:if="{{loading && activities.length === 0}}">
+      <view class="sk-card" wx:for="{{[1,2,3]}}" wx:key="*this"></view>
+    </view>
+
+    <!-- 活动卡片 -->
+    <view class="activity-card" wx:for="{{activities}}" wx:key="id"
+          bindtap="goDetail" data-id="{{item.id}}" data-signup="{{item.requireSignup && item.status === 1}}">
+      <view class="card-img-wrap">
+        <image class="card-img" src="{{item.coverImage || '/static/images/placeholder.png'}}" mode="aspectFill" lazy-load />
+        <view class="badge {{item.status === 1 ? 'badge-hot' : 'badge-coming'}}">{{item.badge || (item.status === 1 ? '进行中' : '即将开始')}}</view>
+        <!-- 报名类型标记 -->
+        <view class="badge-signup" wx:if="{{item.requireSignup && item.status === 1}}">需报名</view>
+      </view>
+      <view class="card-body">
+        <text class="card-title">{{item.activityName}}</text>
+        <text class="card-desc">{{item.description}}</text>
+        <!-- 报名费用信息 -->
+        <view class="signup-fee-row" wx:if="{{item.requireSignup}}">
+          <text class="fee-label" wx:if="{{item.signupPoints}}">报名：{{item.signupPoints}}积分</text>
+          <text class="fee-sep" wx:if="{{item.signupPoints && item.signupFee}}"> / </text>
+          <text class="fee-label" wx:if="{{item.signupFee}}">¥{{item.signupFee}}</text>
+        </view>
+        <view class="card-footer">
+          <text class="card-time">{{item.startTime}} ~ {{item.endTime}}</text>
+          <!-- 普通活动：立即参与 -->
+          <view class="go-btn" wx:if="{{item.status === 1 && !item.requireSignup}}">立即参与</view>
+          <!-- 报名活动：立即报名 -->
+          <view class="go-btn signup-btn" wx:elif="{{item.status === 1 && item.requireSignup}}"
+                catchtap="openSignup" data-activity="{{item}}">立即报名</view>
+          <view class="go-btn coming" wx:else>敬请期待</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{!loading && activities.length === 0}}">
+      <text class="empty-icon">🎉</text>
+      <text class="empty-text">暂无活动，敬请期待</text>
+    </view>
+
+    <view class="no-more" wx:if="{{!hasMore && activities.length > 0}}"><text>— 没有更多了 —</text></view>
+
+  </scroll-view>
+
+</view>
+
+<!-- 报名弹窗 -->
+<view class="modal-mask" wx:if="{{showSignupModal}}" bindtap="closeSignup"></view>
+<view class="signup-modal" wx:if="{{showSignupModal}}">
+  <view class="sm-header">
+    <text class="sm-title">活动报名</text>
+    <text class="sm-close" bindtap="closeSignup">✕</text>
+  </view>
+  <view class="sm-body" wx:if="{{signingActivity}}">
+    <text class="sm-act-name">{{signingActivity.activityName}}</text>
+    <text class="sm-act-desc">{{signingActivity.description}}</text>
+
+    <!-- 当前积分 -->
+    <view class="sm-points-bar">
+      <text class="sm-pts-label">我的积分</text>
+      <text class="sm-pts-val">{{memberPoints}} 积分</text>
+    </view>
+
+    <!-- 积分报名（有积分要求时显示） -->
+    <view wx:if="{{signingActivity.signupPoints}}">
+      <view class="sm-option {{memberPoints >= signingActivity.signupPoints ? '' : 'sm-option-disabled'}}">
+        <view class="sm-option-info">
+          <text class="sm-option-title">积分报名</text>
+          <text class="sm-option-cost">消耗 {{signingActivity.signupPoints}} 积分</text>
+          <text class="sm-option-lack" wx:if="{{memberPoints < signingActivity.signupPoints}}">
+            积分不足，还差 {{signingActivity.signupPoints - memberPoints}} 积分
+          </text>
+        </view>
+        <view class="sm-option-btn {{memberPoints >= signingActivity.signupPoints ? '' : 'disabled'}}"
+              bindtap="signupWithPoints">
+          {{memberPoints >= signingActivity.signupPoints ? '积分报名' : '积分不足'}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 付费报名（有费用时显示） -->
+    <view wx:if="{{signingActivity.signupFee}}">
+      <view class="sm-option">
+        <view class="sm-option-info">
+          <text class="sm-option-title">付费报名</text>
+          <text class="sm-option-cost">¥{{signingActivity.signupFee}}</text>
+        </view>
+        <view class="sm-option-btn" bindtap="signupWithFee">立即支付</view>
+      </view>
+    </view>
+
+    <!-- 免费报名 -->
+    <view wx:if="{{!signingActivity.signupPoints && !signingActivity.signupFee}}">
+      <view class="sm-option">
+        <view class="sm-option-info">
+          <text class="sm-option-title">免费报名</text>
+          <text class="sm-option-cost">无需积分或费用</text>
+        </view>
+        <view class="sm-option-btn" bindtap="signupWithPoints">立即报名</view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 报名成功弹窗 -->
+<view class="modal-mask" wx:if="{{showSignupSuccess}}" bindtap="closeSignupSuccess"></view>
+<view class="signup-success-modal" wx:if="{{showSignupSuccess && signupSuccessInfo}}">
+  <!-- 成功图标 -->
+  <view class="ss-icon-wrap">
+    <view class="ss-icon">✓</view>
+  </view>
+  <text class="ss-title">报名成功</text>
+  <text class="ss-act-name">{{signupSuccessInfo.activityName}}</text>
+
+  <!-- 积分扣除明细（积分报名时显示） -->
+  <view class="ss-detail-card" wx:if="{{signupSuccessInfo.payType === 'POINTS'}}">
+    <view class="ss-detail-row">
+      <text class="ss-detail-label">报名方式</text>
+      <text class="ss-detail-val">积分报名</text>
+    </view>
+    <view class="ss-detail-row">
+      <text class="ss-detail-label">消耗积分</text>
+      <text class="ss-detail-val points-cost">-{{signupSuccessInfo.points}} 积分</text>
+    </view>
+    <view class="ss-detail-row">
+      <text class="ss-detail-label">剩余积分</text>
+      <text class="ss-detail-val">{{signupSuccessInfo.afterPoints}} 积分</text>
+    </view>
+  </view>
+
+  <!-- 付费明细 -->
+  <view class="ss-detail-card" wx:elif="{{signupSuccessInfo.payType === 'FEE'}}">
+    <view class="ss-detail-row">
+      <text class="ss-detail-label">报名方式</text>
+      <text class="ss-detail-val">付费报名</text>
+    </view>
+    <view class="ss-detail-row">
+      <text class="ss-detail-label">报名费用</text>
+      <text class="ss-detail-val fee-cost">¥{{signupSuccessInfo.fee}}</text>
+    </view>
+  </view>
+
+  <view class="ss-info-box">
+    <view class="ss-info-row" wx:if="{{signupSuccessInfo.activityTime}}">
+      <text class="ss-info-label">活动时间</text>
+      <text class="ss-info-val">{{signupSuccessInfo.activityTime}}</text>
+    </view>
+    <view class="ss-info-row" wx:if="{{signupSuccessInfo.location}}">
+      <text class="ss-info-label">活动地点</text>
+      <text class="ss-info-val">{{signupSuccessInfo.location}}</text>
+    </view>
+    <view class="ss-notice">活动前会通过消息通知您，请关注"我的报名"</view>
+  </view>
+
+  <view class="ss-btns">
+    <view class="ss-btn-secondary" bindtap="closeSignupSuccess">继续逛逛</view>
+    <view class="ss-btn-primary" bindtap="goMySignups">查看我的报名</view>
+  </view>
+</view>

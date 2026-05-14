@@ -1,0 +1,32 @@
+# RabbitMQ事件总线配置
+spring:
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+    virtual-host: /
+    # 消息确认机制
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    # 消费者配置
+    listener:
+      simple:
+        # 手动确认消息
+        acknowledge-mode: manual
+        # 并发消费者数量
+        concurrency: 3
+        max-concurrency: 10
+        # 每次从队列获取的消息数量
+        prefetch: 1
+        # 重试配置
+        retry:
+          enabled: true
+          max-attempts: 3
+          initial-interval: 2000
+          max-interval: 10000
+          multiplier: 2
+
+# 如果暂时不启用RabbitMQ，可以通过这个配置禁用
+event:
+  enabled: true  # 设置为false可以禁用事件总线功能

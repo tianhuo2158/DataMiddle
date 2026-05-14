@@ -1,0 +1,9 @@
+<view class="page">
+  <view class="balance-card">
+    <text class="balance-label">可用余额 (元)</text>
+    <text class="balance-num">{{balance}}</text>
+  </view>
+  <view class="empty-state">
+    <text class="empty-text">暂无余额记录</text>
+  </view>
+</view>

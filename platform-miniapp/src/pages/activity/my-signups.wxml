@@ -1,0 +1,100 @@
+<!-- pages/activity/my-signups.wxml -->
+<view class="page">
+
+  <!-- 骨架 -->
+  <view class="sk-list" wx:if="{{loading && list.length === 0}}">
+    <view class="sk-card" wx:for="{{[1,2,3]}}" wx:key="*this"></view>
+  </view>
+
+  <!-- 记录列表 -->
+  <view wx:if="{{list.length > 0}}">
+    <view class="record-card" wx:for="{{list}}" wx:key="id">
+
+      <!-- 卡片头部 -->
+      <view class="rc-header">
+        <text class="rc-name">{{item.activityName}}</text>
+        <text class="rc-status" style="color: {{item.statusColor || '#52b26b'}}">{{item.statusLabel}}</text>
+      </view>
+
+      <!-- 活动信息 -->
+      <view class="rc-body">
+        <view class="rc-row" wx:if="{{item.activityTime}}">
+          <text class="rc-label">活动时间</text>
+          <text class="rc-val">{{item.activityTime}}</text>
+        </view>
+        <view class="rc-row" wx:if="{{item.location}}">
+          <text class="rc-label">活动地点</text>
+          <text class="rc-val">{{item.location}}</text>
+        </view>
+        <view class="rc-row" wx:if="{{item.signupPoints}}">
+          <text class="rc-label">报名方式</text>
+          <text class="rc-val">{{item.signupPoints}}积分</text>
+        </view>
+        <view class="rc-row" wx:elif="{{item.signupFee}}">
+          <text class="rc-label">报名方式</text>
+          <text class="rc-val">¥{{item.signupFee}}</text>
+        </view>
+        <view class="rc-row" wx:if="{{item.checkinTime}}">
+          <text class="rc-label">签到时间</text>
+          <text class="rc-val">{{item.checkinTime}}</text>
+        </view>
+        <view class="rc-row" wx:if="{{item.actualRefund > 0}}">
+          <text class="rc-label">退款/补偿</text>
+          <text class="rc-val refund-val">已退还 {{item.actualRefund}} 积分</text>
+        </view>
+        <view class="rc-row" wx:if="{{item.note}}">
+          <text class="rc-label">备注</text>
+          <text class="rc-val note-val">{{item.note}}</text>
+        </view>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="rc-actions" wx:if="{{item.canCheckin}}">
+        <view class="btn-scan" catchtap="scanCheckin" data-record="{{item}}">
+          <text>扫码签到</text>
+        </view>
+        <view class="btn-code" catchtap="openCheckin" data-record="{{item}}">
+          <text>输入签到码</text>
+        </view>
+      </view>
+
+      <!-- 多退少补说明 -->
+      <view class="refund-notice" wx:if="{{item.signupStatus === 'ABSENT' || item.signupStatus === 'REFUNDED'}}">
+        <text class="refund-notice-text">活动结束后将根据实际出席情况进行积分/费用多退少补</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-wrap" wx:if="{{!loading && list.length === 0}}">
+    <text class="empty-icon">🎪</text>
+    <text class="empty-text">暂无报名记录</text>
+    <view class="btn-go" bindtap="goActivities">去看看活动</view>
+  </view>
+
+  <view style="height: 60rpx;"></view>
+</view>
+
+<!-- 签到码弹窗 -->
+<view class="modal-mask" wx:if="{{showCheckinModal}}" bindtap="closeCheckin"></view>
+<view class="checkin-modal {{showCheckinModal ? 'show' : ''}}">
+  <view class="cm-header">
+    <text class="cm-title">输入签到码</text>
+    <text class="cm-close" bindtap="closeCheckin">✕</text>
+  </view>
+  <view class="cm-body" wx:if="{{checkinRecord}}">
+    <text class="cm-act-name">{{checkinRecord.activityName}}</text>
+    <text class="cm-tip">请向工作人员索取签到码，或扫描现场二维码签到</text>
+    <input
+      class="cm-input"
+      type="number"
+      placeholder="请输入6位签到码"
+      value="{{checkinCode}}"
+      bindinput="onCodeInput"
+      maxlength="6"
+    />
+    <view class="cm-submit {{checkinSubmitting ? 'disabled' : ''}}" bindtap="submitCheckin">
+      {{checkinSubmitting ? '签到中...' : '确认签到'}}
+    </view>
+  </view>
+</view>

@@ -1,0 +1,65 @@
+<!-- pages/member/address-edit.wxml -->
+<view class="container">
+
+  <view class="form-card">
+
+    <view class="form-item">
+      <text class="label required">姓名</text>
+      <input class="input" placeholder="收货人姓名" value="{{form.receiverName}}" bindinput="onInput" data-field="receiverName" maxlength="20"/>
+    </view>
+    <view class="form-divider"></view>
+
+    <view class="form-item">
+      <text class="label required">手机号</text>
+      <input class="input" placeholder="收货人手机号" type="number" value="{{form.receiverPhone}}" bindinput="onInput" data-field="receiverPhone" maxlength="11"/>
+    </view>
+    <view class="form-divider"></view>
+
+    <!-- 地区选择：直接用 picker 包裹整行，点哪里都能弹出 -->
+    <picker mode="region" value="{{regionArr}}" bindchange="onRegionChange" id="regionPickerTrigger">
+      <view class="form-item">
+        <text class="label required">所在地区</text>
+        <view class="region-val">
+          <text class="{{form.province ? 'val-text' : 'placeholder'}}">
+            {{form.province ? form.province + form.city + form.district : '请选择省市区'}}
+          </text>
+          <text class="arrow">›</text>
+        </view>
+      </view>
+    </picker>
+    <view class="form-divider"></view>
+
+    <view class="form-item detail-item">
+      <text class="label required">详细地址</text>
+      <textarea class="textarea" placeholder="街道、楼牌号等" value="{{form.address}}" bindinput="onInput" data-field="address" maxlength="100" auto-height/>
+    </view>
+    <view class="form-divider"></view>
+
+    <view class="form-item" bindtap="toggleDefault">
+      <text class="label">设为默认</text>
+      <view class="switch-wrap">
+        <view class="custom-switch {{form.isDefault ? 'on' : ''}}">
+          <view class="switch-dot"></view>
+        </view>
+      </view>
+    </view>
+
+  </view>
+
+  <!-- GPS 自动定位按钮 -->
+  <view class="locate-btn" bindtap="autoLocate">
+    <text class="locate-icon">◎</text>
+    <text class="locate-text">使用当前位置自动填写省市区</text>
+  </view>
+
+  <view style="height:160rpx;"></view>
+
+  <!-- 保存按钮 -->
+  <view class="save-bar">
+    <view class="save-btn {{saving ? 'disabled' : ''}}" bindtap="save">
+      {{saving ? '保存中...' : (addressId ? '保存修改' : '保存地址')}}
+    </view>
+    <view class="delete-btn" wx:if="{{addressId}}" bindtap="deleteAddress">删除地址</view>
+  </view>
+
+</view>

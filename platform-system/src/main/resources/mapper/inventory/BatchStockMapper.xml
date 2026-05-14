@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.platform.module.inventory.mapper.BatchStockMapper">
+
+    <!-- 结果映射 -->
+    <resultMap id="BatchStockVOMap" type="com.platform.module.inventory.vo.BatchStockVO">
+        <result column="batch_no" property="batchNo"/>
+        <result column="product_id" property="productId"/>
+        <result column="product_code" property="productCode"/>
+        <result column="product_name" property="productName"/>
+        <result column="product_type" property="productType"/>
+        <result column="product_type_name" property="productTypeName"/>
+        <result column="warehouse_id" property="warehouseId"/>
+        <result column="warehouse_name" property="warehouseName"/>
+        <result column="legal_entity_id" property="legalEntityId"/>
+        <result column="legal_entity_name" property="legalEntityName"/>
+        <result column="inbound_qty" property="inboundQty"/>
+        <result column="available_qty" property="availableQty"/>
+        <result column="locked_qty" property="lockedQty"/>
+        <result column="outbound_qty" property="outboundQty"/>
+        <result column="inbound_date" property="inboundDate"/>
+        <result column="production_date" property="productionDate"/>
+        <result column="expiry_date" property="expiryDate"/>
+        <result column="age_in_days" property="ageInDays"/>
+        <result column="remaining_days" property="remainingDays"/>
+        <result column="supplier_id" property="supplierId"/>
+        <result column="supplier_name" property="supplierName"/>
+        <result column="purchase_order_no" property="purchaseOrderNo"/>
+        <result column="unit_cost" property="unitCost"/>
+        <result column="total_cost" property="totalCost"/>
+        <result column="status" property="status"/>
+        <result column="status_name" property="statusName"/>
+        <result column="alert_level" property="alertLevel"/>
+        <result column="alert_message" property="alertMessage"/>
+        <result column="remark" property="remark"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <!-- 基础查询SQL -->
+    <sql id="BatchStockBaseSelect">
+        SELECT
+            b.batch_no,
+            b.product_id,
+            b.product_code,
+            b.product_name,
+            NULL as product_type,
+            '' as product_type_name,
+            b.warehouse_id,
+            w.warehouse_name,
+            b.legal_entity_id,
+            le.entity_name as legal_entity_name,
+            b.inbound_qty,
+            b.available_qty,
+            b.locked_qty,
+            b.outbound_qty,
+            b.inbound_date,
+            b.production_date,
+            b.expiry_date,
+            DATEDIFF(CURDATE(), DATE(b.inbound_date)) as age_in_days,
+            DATEDIFF(b.expiry_date, CURDATE()) as remaining_days,
+            b.supplier_id,
+            s.supplier_name,
+            b.purchase_order_no,
+            b.unit_cost,
+            (b.available_qty * b.unit_cost) as total_cost,
+            b.status,
+            CASE b.status
+                WHEN 1 THEN '正常'
+                WHEN 2 THEN '锁定'
+                WHEN 3 THEN '过期'
+                ELSE '未知'
+            END as status_name,
+            CASE
+                WHEN b.expiry_date IS NOT NULL AND DATEDIFF(b.expiry_date, CURDATE()) &lt;= 0 THEN 3
+                WHEN b.expiry_date IS NOT NULL AND DATEDIFF(b.expiry_date, CURDATE()) &lt;= 7 THEN 2
+                WHEN DATEDIFF(CURDATE(), DATE(b.inbound_date)) &gt; 60 THEN 1
+                ELSE 0
+            END as alert_level,
+            CASE
+                WHEN b.expiry_date IS NOT NULL AND DATEDIFF(b.expiry_date, CURDATE()) &lt;= 0 THEN '已过期'
+                WHEN b.expiry_date IS NOT NULL AND DATEDIFF(b.expiry_date, CURDATE()) &lt;= 7 THEN '即将过期'
+                WHEN DATEDIFF(CURDATE(), DATE(b.inbound_date)) &gt; 60 THEN '库龄过长'
+                ELSE ''
+            END as alert_message,
+            b.remark,
+            b.update_time
+        FROM tb_batch_info b
+        LEFT JOIN tb_warehouse w ON b.warehouse_id = w.id
+        LEFT JOIN tb_legal_entity le ON b.legal_entity_id = le.id
+        LEFT JOIN tb_supplier s ON b.supplier_id = s.id
+    </sql>
+
+    <!-- 分页查询批次库存 -->
+    <select id="selectBatchStockPage" resultMap="BatchStockVOMap">
+        <include refid="BatchStockBaseSelect"/>
+        <where>
+            <if test="query.batchNo != null and query.batchNo != ''">
+                AND b.batch_no LIKE CONCAT('%', #{query.batchNo}, '%')
+            </if>
+            <if test="query.productId != null">
+                AND b.product_id = #{query.productId}
+            </if>
+            <if test="query.productCode != null and query.productCode != ''">
+                AND b.product_code LIKE CONCAT('%', #{query.productCode}, '%')
+            </if>
+            <if test="query.productName != null and query.productName != ''">
+                AND b.product_name LIKE CONCAT('%', #{query.productName}, '%')
+            </if>
+            <!-- product_type 字段暂不支持，已移除关联 -->
+            <!--
+            <if test="query.productType != null">
+                AND p.product_type = #{query.productType}
+            </if>
+            -->
+            <if test="query.warehouseId != null">
+                AND b.warehouse_id = #{query.warehouseId}
+            </if>
+            <if test="query.legalEntityId != null">
+                AND b.legal_entity_id = #{query.legalEntityId}
+            </if>
+            <if test="query.supplierId != null">
+                AND b.supplier_id = #{query.supplierId}
+            </if>
+            <if test="query.purchaseOrderNo != null and query.purchaseOrderNo != ''">
+                AND b.purchase_order_no = #{query.purchaseOrderNo}
+            </if>
+            <if test="query.status != null">
+                AND b.status = #{query.status}
+            </if>
+            <if test="query.ageStart != null">
+                AND DATEDIFF(CURDATE(), DATE(b.inbound_date)) &gt;= #{query.ageStart}
+            </if>
+            <if test="query.ageEnd != null">
+                AND DATEDIFF(CURDATE(), DATE(b.inbound_date)) &lt;= #{query.ageEnd}
+            </if>
+            <if test="query.inboundDateStart != null">
+                AND DATE(b.inbound_date) &gt;= #{query.inboundDateStart}
+            </if>
+            <if test="query.inboundDateEnd != null">
+                AND DATE(b.inbound_date) &lt;= #{query.inboundDateEnd}
+            </if>
+            <if test="query.expiringSoon != null and query.expiringSoon">
+                AND b.expiry_date IS NOT NULL
+                AND DATEDIFF(b.expiry_date, CURDATE()) BETWEEN 1 AND 7
+            </if>
+            <if test="query.expired != null and query.expired">
+                AND b.expiry_date IS NOT NULL
+                AND DATEDIFF(b.expiry_date, CURDATE()) &lt;= 0
+            </if>
+            <if test="query.alertLevel != null">
+                AND (
+                    <choose>
+                        <when test="query.alertLevel == 3">
+                            b.expiry_date IS NOT NULL AND DATEDIFF(b.expiry_date, CURDATE()) &lt;= 0
+                        </when>
+                        <when test="query.alertLevel == 2">
+                            b.expiry_date IS NOT NULL AND DATEDIFF(b.expiry_date, CURDATE()) BETWEEN 1 AND 7
+                        </when>
+                        <when test="query.alertLevel == 1">
+                            DATEDIFF(CURDATE(), DATE(b.inbound_date)) &gt; 60
+                        </when>
+                        <otherwise>
+                            1=1
+                        </otherwise>
+                    </choose>
+                )
+            </if>
+            <if test="query.onlyAvailable != null and query.onlyAvailable">
+                AND b.available_qty &gt; 0
+            </if>
+        </where>
+        ORDER BY b.inbound_date ASC, b.batch_no ASC
+    </select>
+
+    <!-- 查询批次库存详情 -->
+    <select id="selectBatchStockByNo" resultMap="BatchStockVOMap">
+        <include refid="BatchStockBaseSelect"/>
+        WHERE b.batch_no = #{batchNo}
+    </select>
+
+    <!-- 查询商品的所有批次库存(FIFO) -->
+    <select id="selectByProduct" resultMap="BatchStockVOMap">
+        <include refid="BatchStockBaseSelect"/>
+        WHERE b.product_id = #{productId}
+          AND b.warehouse_id = #{warehouseId}
+          AND b.legal_entity_id = #{legalEntityId}
+          AND b.available_qty &gt; 0
+          AND b.status = 1
+        ORDER BY b.inbound_date ASC, b.batch_no ASC
+    </select>
+
+    <!-- 查询即将过期批次 -->
+    <select id="selectExpiringBatches" resultMap="BatchStockVOMap">
+        <include refid="BatchStockBaseSelect"/>
+        WHERE b.expiry_date IS NOT NULL
+          AND DATEDIFF(b.expiry_date, #{expiryDate}) BETWEEN 1 AND #{days}
+          AND b.available_qty &gt; 0
+          AND b.status = 1
+          <if test="warehouseId != null">
+              AND b.warehouse_id = #{warehouseId}
+          </if>
+          <if test="legalEntityId != null">
+              AND b.legal_entity_id = #{legalEntityId}
+          </if>
+        ORDER BY b.expiry_date ASC
+    </select>
+
+    <!-- 查询已过期批次 -->
+    <select id="selectExpiredBatches" resultMap="BatchStockVOMap">
+        <include refid="BatchStockBaseSelect"/>
+        WHERE b.expiry_date IS NOT NULL
+          AND DATEDIFF(b.expiry_date, #{today}) &lt;= 0
+          AND b.available_qty &gt; 0
+          <if test="warehouseId != null">
+              AND b.warehouse_id = #{warehouseId}
+          </if>
+          <if test="legalEntityId != null">
+              AND b.legal_entity_id = #{legalEntityId}
+          </if>
+        ORDER BY b.expiry_date ASC
+    </select>
+
+    <!-- 查询库龄超标批次 -->
+    <select id="selectAgingBatches" resultMap="BatchStockVOMap">
+        <include refid="BatchStockBaseSelect"/>
+        WHERE DATEDIFF(CURDATE(), DATE(b.inbound_date)) &gt; #{days}
+          AND b.available_qty &gt; 0
+          AND b.status = 1
+          <if test="warehouseId != null">
+              AND b.warehouse_id = #{warehouseId}
+          </if>
+          <if test="legalEntityId != null">
+              AND b.legal_entity_id = #{legalEntityId}
+          </if>
+        ORDER BY b.inbound_date ASC
+    </select>
+
+    <!-- 统计批次库存 -->
+    <select id="selectBatchStockSummary" resultType="java.util.HashMap">
+        SELECT
+            COUNT(*) as total_batches,
+            COUNT(CASE WHEN b.available_qty &gt; 0 AND b.status = 1 THEN 1 END) as available_batches,
+            COUNT(CASE WHEN b.expiry_date IS NOT NULL AND DATEDIFF(b.expiry_date, CURDATE()) BETWEEN 1 AND 7 THEN 1 END) as expiring_batches,
+            COUNT(CASE WHEN b.expiry_date IS NOT NULL AND DATEDIFF(b.expiry_date, CURDATE()) &lt;= 0 THEN 1 END) as expired_batches,
+            IFNULL(SUM(b.inbound_qty), 0) as total_quantity,
+            IFNULL(SUM(b.available_qty), 0) as available_quantity,
+            IFNULL(SUM(b.available_qty * b.unit_cost), 0) as total_amount
+        FROM tb_batch_info b
+        <where>
+            <if test="query.warehouseId != null">
+                AND b.warehouse_id = #{query.warehouseId}
+            </if>
+            <if test="query.legalEntityId != null">
+                AND b.legal_entity_id = #{query.legalEntityId}
+            </if>
+            <!-- product_type 字段暂不支持，已移除关联 -->
+            <!--
+            <if test="query.productType != null">
+                AND b.product_id IN (SELECT id FROM tb_SPJCB WHERE product_type = #{query.productType})
+            </if>
+            -->
+        </where>
+    </select>
+
+</mapper>

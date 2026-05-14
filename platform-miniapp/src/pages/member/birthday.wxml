@@ -1,0 +1,94 @@
+<!-- 生日管家 -->
+<view class="page">
+  <view class="page-header">
+    <view class="xi-birthday xi-lg xi-dark"><view class="bd-plate"></view><view class="bd-cream"></view><view class="bd-c1"></view><view class="bd-c2"></view><view class="bd-c3"></view><view class="bd-fl1"></view><view class="bd-fl2"></view><view class="bd-fl3"></view></view>
+    <text class="page-title">生日管家</text>
+    <text class="page-sub">生日当月，专属福利等你来</text>
+  </view>
+
+  <!-- 档案卡片 -->
+  <view class="birthday-card">
+    <view class="bd-info-row">
+      <text class="bd-info-label">手机号码</text>
+      <text class="bd-info-val">{{phone || '未填写'}}</text>
+    </view>
+    <view class="bd-info-row">
+      <text class="bd-info-label">阳历生日</text>
+      <view class="bd-info-val" bindtap="editBirthday">
+        <text>{{birthdayText}}</text>
+        <text class="bd-edit-tip">{{birthday ? '修改 ›' : '去设置 ›'}}</text>
+      </view>
+    </view>
+    <view class="bd-info-row" wx:if="{{lunarBirthday}}">
+      <text class="bd-info-label">农历生日</text>
+      <text class="bd-info-val">{{lunarBirthday}}</text>
+    </view>
+    <view class="bd-info-row" wx:if="{{ganzhi}}">
+      <text class="bd-info-label">干支年</text>
+      <text class="bd-info-val">{{ganzhi}}</text>
+    </view>
+    <view class="bd-info-row" wx:if="{{birthday}}">
+      <text class="bd-info-label">距生日</text>
+      <text class="bd-info-val-num">{{daysTobirthday}} 天</text>
+    </view>
+  </view>
+
+  <!-- 礼遇列表 -->
+  <view class="gifts-section" wx:if="{{birthday}}">
+    <text class="sec-title">生日专属礼遇</text>
+    <view class="gift-card" wx:for="{{birthdayGifts}}" wx:key="id">
+      <view class="gift-left">
+        <text class="gift-name">{{item.name}}</text>
+        <text class="gift-desc">{{item.description}}</text>
+      </view>
+      <view class="gift-status {{item.received ? 'st-recv' : 'st-pending'}}">
+        <text>{{item.received ? '已领取' : (item.available ? '可领取' : '生日月领取')}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:elif="{{!birthday}}">
+    <text class="empty-tip">设置生日后，即可查看专属礼遇</text>
+    <view class="set-btn" bindtap="editBirthday">去设置生日</view>
+  </view>
+
+  <!-- 编辑表单弹层 -->
+  <view class="form-mask" wx:if="{{showForm}}" bindtap="closeForm"></view>
+  <view class="form-panel {{showForm ? 'show' : ''}}">
+    <view class="form-panel-title">
+      <text>设置生日信息</text>
+      <view class="form-close" bindtap="closeForm">✕</view>
+    </view>
+
+    <view class="fp-item">
+      <text class="fp-label">手机号码</text>
+      <input class="fp-input" type="number" maxlength="11" placeholder="请填写手机号码"
+             value="{{form.phone}}" bindinput="onFormInput" data-field="phone"/>
+    </view>
+    <view class="fp-divider"></view>
+
+    <view class="fp-item">
+      <text class="fp-label">阳历生日</text>
+      <picker mode="date" value="{{form.birthday}}" start="1940-01-01" end="2015-12-31" bindchange="onBirthdayChange">
+        <view class="fp-picker-val">
+          <text class="{{form.birthday ? '' : 'fp-placeholder'}}">{{form.birthday || '请选择出生日期'}}</text>
+          <text class="fp-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 农历预览 -->
+    <view class="lunar-preview" wx:if="{{previewLunar}}">
+      <text class="lunar-icon">🌙</text>
+      <text class="lunar-text">农历：{{previewLunar}}</text>
+    </view>
+
+    <view class="fp-notice">生日信息将用于生日专属礼遇发放，农历生日由系统自动计算</view>
+
+    <view class="fp-save-btn {{saving ? 'disabled' : ''}}" bindtap="saveBirthday">
+      {{saving ? '保存中...' : '保存'}}
+    </view>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

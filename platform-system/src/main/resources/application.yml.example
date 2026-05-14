@@ -1,0 +1,29 @@
+# ============================================
+# Configuration example - copy to application.yml
+# and fill in your own values
+# ============================================
+
+# Environment variables required:
+#
+# DB_USERNAME       - MySQL username (default: root)
+# DB_PASSWORD       - MySQL password
+# DRUID_USERNAME    - Druid monitor username (default: admin)
+# DRUID_PASSWORD    - Druid monitor password
+# JWT_SECRET        - JWT signing key (min 32 chars)
+# WECHAT_APPID      - WeChat Mini Program AppID
+# WECHAT_SECRET     - WeChat Mini Program AppSecret
+# ERP_SOAP_URL      - ERP SOAP endpoint URL
+# ERP_API_URL       - ERP REST API endpoint URL
+# ERP_USERNAME      - ERP API username
+# ERP_PASSWORD      - ERP API password
+# RELAY_TOKEN       - Production relay service token
+# REDIS_HOST        - Redis server host
+# DORIS_HOST        - Apache Doris FE host
+# DORIS_PASSWORD    - Apache Doris password
+# TEST_DB_HOST      - Test environment MySQL host
+#
+# Quick start for local development:
+#   1. Copy this file: cp application.yml.example application.yml
+#   2. Set DB_PASSWORD to your local MySQL password
+#   3. Set JWT_SECRET to any 32+ character random string
+#   4. Leave other values as defaults for local dev

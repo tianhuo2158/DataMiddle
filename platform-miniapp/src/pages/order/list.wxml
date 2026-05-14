@@ -1,0 +1,105 @@
+<!-- pages/order/list.wxml -->
+<view class="container">
+
+  <!-- 状态标签栏 -->
+  <view class="tabs-wrap">
+    <scroll-view scroll-x class="tabs-scroll">
+      <view class="tabs-inner">
+        <view
+          class="tab-item {{currentStatus === item.value ? 'active' : ''}}"
+          wx:for="{{statusTabs}}" wx:key="value"
+          bindtap="switchStatus" data-value="{{item.value}}">
+          <text>{{item.label}}</text>
+          <view class="tab-dot" wx:if="{{item.value === 'PENDING' && pendingCount > 0}}">{{pendingCount}}</view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 订单列表 -->
+  <scroll-view scroll-y class="list-scroll" bindscrolltolower="loadMore" refresher-enabled="{{true}}" bindrefresherrefresh="onRefresh" refresher-triggered="{{refreshing}}">
+
+    <view class="order-list" wx:if="{{orderList.length > 0}}">
+      <view class="order-card" wx:for="{{orderList}}" wx:key="id">
+
+        <!-- 订单头部 -->
+        <view class="card-header">
+          <view class="shop-name">
+            <text class="shop-icon">🏪</text>
+            <text class="shop-txt">小巴依</text>
+          </view>
+          <text class="status-tag status-{{item.status}}">{{statusMap[item.status] || item.status}}</text>
+        </view>
+
+        <!-- 商品列表 -->
+        <view class="items-wrap" bindtap="goDetail" data-id="{{item.id}}" data-no="{{item.orderNo}}">
+          <view class="order-item" wx:for="{{item.orderItems}}" wx:key="id" wx:for-item="oi">
+            <view class="oi-img-wrap">
+              <image class="oi-img" src="{{oi.productImage}}" mode="aspectFill" wx:if="{{oi.productImage}}"/>
+              <view class="oi-img-ph" wx:else><text>📦</text></view>
+            </view>
+            <view class="oi-info">
+              <text class="oi-name">{{oi.productName}}</text>
+              <text class="oi-spec" wx:if="{{oi.specification}}">{{oi.specification}}</text>
+              <view class="oi-price-row">
+                <text class="oi-price">¥{{oi.productPrice}}</text>
+                <text class="oi-qty">×{{oi.quantity}}</text>
+              </view>
+            </view>
+          </view>
+          <!-- 超出3件显示省略 -->
+          <view class="more-items" wx:if="{{item.orderItems && item.orderItems.length > 3}}">
+            <text>共{{item.orderItems.length}}件商品 ›</text>
+          </view>
+        </view>
+
+        <!-- 退款进度条（退款中时显示） -->
+        <view class="refund-progress-bar" wx:if="{{item.status === 'REFUNDING'}}">
+          <view class="refund-step done"><view class="rs-dot"></view><text class="rs-text">提交申请</text></view>
+          <view class="refund-line active"></view>
+          <view class="refund-step active"><view class="rs-dot"></view><text class="rs-text">审核中</text></view>
+          <view class="refund-line"></view>
+          <view class="refund-step"><view class="rs-dot"></view><text class="rs-text">退款到账</text></view>
+        </view>
+
+        <!-- 订单底部 -->
+        <view class="card-footer">
+          <view class="footer-left">
+            <text class="order-no-small">{{item.orderNo}}</text>
+            <text class="order-total" wx:if="{{item.status !== 'REFUNDING' && item.status !== 'REFUNDED'}}">应付款：<text class="price">¥{{item.actualAmount}}</text></text>
+            <text class="order-refund-amt" wx:elif="{{item.status === 'REFUNDED'}}">已退款 <text class="refund-price">¥{{item.actualAmount}}</text></text>
+            <text class="order-total" wx:else>退款中：<text class="refunding-price">¥{{item.actualAmount}}</text></text>
+          </view>
+          <view class="footer-actions">
+            <view class="btn-cancel" wx:if="{{item.status === 'CANCELLED' || item.status === 'COMPLETED'}}" catchtap="deleteOrder" data-no="{{item.orderNo}}">删除订单</view>
+            <view class="btn-again" wx:if="{{item.status === 'CANCELLED' || item.status === 'COMPLETED'}}" bindtap="buyAgain" data-order="{{item}}">再来一单</view>
+            <view class="btn-cancel" wx:if="{{item.status === 'PENDING'}}" catchtap="cancelOrder" data-order="{{item}}">取消</view>
+            <view class="btn-pay" wx:if="{{item.status === 'PENDING'}}" bindtap="payOrder" data-no="{{item.orderNo}}">立即支付</view>
+            <view class="btn-confirm" wx:if="{{item.status === 'SHIPPED'}}" bindtap="confirmReceive" data-no="{{item.orderNo}}">确认收货</view>
+            <view class="btn-aftersale" wx:if="{{item.status === 'PAID' || item.status === 'SHIPPED'}}" bindtap="goAfterSale" data-no="{{item.orderNo}}">申请售后</view>
+            <view class="btn-refund-detail" wx:if="{{item.status === 'REFUNDING'}}" bindtap="goAfterSaleDetail" data-no="{{item.orderNo}}">查看进度</view>
+          </view>
+        </view>
+
+      </view>
+    </view>
+
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{loadingMore}}"><text>加载中...</text></view>
+    <view class="no-more" wx:elif="{{!hasMore && orderList.length > 0}}"><text>— 没有更多了 —</text></view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{!loading && orderList.length === 0}}">
+      <text class="empty-icon">📦</text>
+      <text class="empty-text">{{currentStatus ? '该状态暂无订单' : '还没有订单'}}</text>
+      <view class="btn-shop" bindtap="goShopping">去购物</view>
+    </view>
+
+    <!-- 加载骨架 -->
+    <view class="loading-state" wx:if="{{loading && orderList.length === 0}}">
+      <view class="skeleton-card" wx:for="{{[1,2,3]}}" wx:key="*this"></view>
+    </view>
+
+  </scroll-view>
+
+</view>

@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.platform.module.inventory.mapper.StockAlertMapper">
+
+    <resultMap id="StockAlertVOMap" type="com.platform.module.inventory.vo.StockAlertVO">
+        <id column="id" property="id"/>
+        <result column="warehouse_code" property="warehouseCode"/>
+        <result column="warehouse_name" property="warehouseName"/>
+        <result column="product_code" property="productCode"/>
+        <result column="product_name" property="productName"/>
+        <result column="batch_no" property="batchNo"/>
+        <result column="alert_type" property="alertTypeName"/>
+        <result column="alert_level" property="alertLevelName"/>
+        <result column="current_quantity" property="currentQuantity"/>
+        <result column="threshold_quantity" property="thresholdQuantity"/>
+        <result column="alert_message" property="alertMessage"/>
+        <result column="status" property="status"/>
+        <result column="created_time" property="alertTime"/>
+        <result column="handled_time" property="handleTime"/>
+        <result column="handled_by" property="handler"/>
+        <result column="handle_remark" property="handleRemark"/>
+    </resultMap>
+
+    <!-- 分页查询预警记录 -->
+    <select id="queryAlertPage" resultMap="StockAlertVOMap">
+        SELECT
+            id,
+            warehouse_code,
+            warehouse_name,
+            product_code,
+            product_name,
+            batch_no,
+            alert_type,
+            alert_level,
+            current_quantity,
+            threshold_quantity,
+            alert_message,
+            status,
+            created_time,
+            handled_time,
+            handled_by,
+            handle_remark
+        FROM inv_stock_alert
+        WHERE 1=1
+        <if test="warehouseCode != null and warehouseCode != ''">
+            AND warehouse_code = #{warehouseCode}
+        </if>
+        <if test="productCode != null and productCode != ''">
+            AND product_code = #{productCode}
+        </if>
+        <if test="alertType != null and alertType != ''">
+            AND alert_type = #{alertType}
+        </if>
+        <if test="status != null">
+            AND status = #{status}
+        </if>
+        ORDER BY created_time DESC
+    </select>
+    
+    <!-- 简单分页查询（用于测试） -->
+    <select id="queryAlertPageSimple" resultMap="StockAlertVOMap">
+        SELECT
+            id,
+            warehouse_code,
+            warehouse_name,
+            product_code,
+            product_name,
+            batch_no,
+            alert_type,
+            alert_level,
+            current_quantity,
+            threshold_quantity,
+            alert_message,
+            status,
+            created_time
+        FROM inv_stock_alert
+        ORDER BY created_time DESC
+    </select>
+
+    <!-- 待处理预警统计 -->
+    <select id="queryPendingAlertStats" resultMap="StockAlertVOMap">
+        SELECT
+            sa.warehouse_code,
+            w.warehouse_name,
+            sa.alert_type,
+            sa.alert_level,
+            COUNT(*) as current_quantity
+        FROM inv_stock_alert sa
+        LEFT JOIN tb_warehouse w ON sa.warehouse_code = w.warehouse_code
+        WHERE sa.status = 0
+        <if test="warehouseCode != null and warehouseCode != ''">
+            AND sa.warehouse_code = #{warehouseCode}
+        </if>
+        GROUP BY sa.warehouse_code, w.warehouse_name, sa.alert_type, sa.alert_level
+        ORDER BY sa.alert_level DESC, current_quantity DESC
+    </select>
+
+    <!-- 扫描低于安全库存的商品（基于inv_batch_info汇总） -->
+    <select id="scanLowStock" resultMap="StockAlertVOMap">
+        SELECT
+            b.warehouse_code,
+            w.warehouse_name,
+            b.product_code,
+            p.product_name,
+            '' as batch_no,
+            'LOW_STOCK' as alert_type,
+            CASE
+                WHEN SUM(b.available_qty) = 0 THEN 'HIGH'
+                WHEN SUM(b.available_qty) &lt;= 5 THEN 'HIGH'
+                WHEN SUM(b.available_qty) &lt;= 20 THEN 'MEDIUM'
+                ELSE 'LOW'
+            END as alert_level,
+            SUM(b.available_qty) as current_quantity,
+            20 as threshold_quantity,
+            CONCAT('当前可用库存: ', SUM(b.available_qty), ', 预警阈值: 20') as alert_message,
+            0 as status,
+            NOW() as created_time
+        FROM inv_batch_info b
+        LEFT JOIN tb_warehouse w ON b.warehouse_code = w.warehouse_code
+        LEFT JOIN tb_product p ON b.product_code = p.product_code
+        WHERE b.status = 1
+        <if test="warehouseCode != null and warehouseCode != ''">
+            AND b.warehouse_code = #{warehouseCode}
+        </if>
+        GROUP BY b.warehouse_code, w.warehouse_name, b.product_code, p.product_name
+        HAVING SUM(b.available_qty) &lt;= 20
+        ORDER BY alert_level DESC, current_quantity ASC
+    </select>
+
+    <!-- 扫描零库存商品（基于inv_batch_info汇总） -->
+    <select id="scanZeroStock" resultMap="StockAlertVOMap">
+        SELECT
+            b.warehouse_code,
+            w.warehouse_name,
+            b.product_code,
+            p.product_name,
+            '' as batch_no,
+            'ZERO_STOCK' as alert_type,
+            'HIGH' as alert_level,
+            SUM(b.available_qty) as current_quantity,
+            0 as threshold_quantity,
+            CONCAT('零库存预警! 当前可用库存为0') as alert_message,
+            0 as status,
+            NOW() as created_time
+        FROM inv_batch_info b
+        LEFT JOIN tb_warehouse w ON b.warehouse_code = w.warehouse_code
+        LEFT JOIN tb_product p ON b.product_code = p.product_code
+        WHERE b.status = 1
+        <if test="warehouseCode != null and warehouseCode != ''">
+            AND b.warehouse_code = #{warehouseCode}
+        </if>
+        GROUP BY b.warehouse_code, w.warehouse_name, b.product_code, p.product_name
+        HAVING SUM(b.available_qty) = 0
+    </select>
+
+    <!-- 扫描即将过期的批次 -->
+    <select id="scanExpiringBatch" resultMap="StockAlertVOMap">
+        SELECT
+            b.warehouse_code,
+            w.warehouse_name,
+            b.product_code,
+            p.product_name,
+            b.batch_no,
+            'EXPIRING' as alert_type,
+            CASE
+                WHEN DATEDIFF(b.expiry_date, NOW()) &lt;= 7 THEN 'HIGH'
+                WHEN DATEDIFF(b.expiry_date, NOW()) &lt;= 30 THEN 'MEDIUM'
+                ELSE 'LOW'
+            END as alert_level,
+            b.quantity as current_quantity,
+            #{days} as threshold_quantity,
+            CONCAT('批次 ', b.batch_no, ' 将在 ', DATEDIFF(b.expiry_date, NOW()), ' 天后过期 (', DATE_FORMAT(b.expiry_date, '%Y-%m-%d'), ')') as alert_message,
+            0 as status,
+            NOW() as created_time
+        FROM inv_batch_info b
+        LEFT JOIN tb_warehouse w ON b.warehouse_code = w.warehouse_code
+        LEFT JOIN tb_product p ON b.product_code = p.product_code
+        WHERE b.status = 1
+            AND b.quantity > 0
+            AND b.expiry_date IS NOT NULL
+            AND DATEDIFF(b.expiry_date, NOW()) &lt;= #{days}
+            AND DATEDIFF(b.expiry_date, NOW()) >= 0
+        ORDER BY b.expiry_date ASC
+    </select>
+
+    <!-- 扫描库龄超长的库存 -->
+    <select id="scanOveragedStock" resultMap="StockAlertVOMap">
+        SELECT
+            b.warehouse_code,
+            w.warehouse_name,
+            b.product_code,
+            p.product_name,
+            b.batch_no,
+            'OVERAGED' as alert_type,
+            CASE
+                WHEN DATEDIFF(NOW(), b.in_time) >= 180 THEN 'HIGH'
+                WHEN DATEDIFF(NOW(), b.in_time) >= 90 THEN 'MEDIUM'
+                ELSE 'LOW'
+            END as alert_level,
+            b.quantity as current_quantity,
+            #{days} as threshold_quantity,
+            CONCAT('批次 ', b.batch_no, ' 库龄已达 ', DATEDIFF(NOW(), b.in_time), ' 天 (入库日期: ', DATE_FORMAT(b.in_time, '%Y-%m-%d'), ')') as alert_message,
+            0 as status,
+            NOW() as created_time
+        FROM inv_batch_info b
+        LEFT JOIN tb_warehouse w ON b.warehouse_code = w.warehouse_code
+        LEFT JOIN tb_product p ON b.product_code = p.product_code
+        WHERE b.status = 1
+            AND b.quantity > 0
+            AND DATEDIFF(NOW(), b.in_time) >= #{days}
+        ORDER BY b.in_time ASC
+    </select>
+
+</mapper>

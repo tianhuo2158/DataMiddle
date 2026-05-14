@@ -1,0 +1,276 @@
+spring:
+  application:
+    name: platform-system
+  profiles:
+    active: dev
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    serialization:
+      write-dates-as-timestamps: false
+    deserialization:
+      fail-on-unknown-properties: false
+
+# =============================================
+# Global shared configuration (all environments)
+# =============================================
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  type-aliases-package: com.platform.module.*.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    cache-enabled: false
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: isDeleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+      update-strategy: not_null
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+  tomcat:
+    uri-encoding: UTF-8
+    threads:
+      max: 200
+      min-spare: 10
+    connection-timeout: 120000
+    max-swallow-size: -1
+
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+  production: false
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+  packages-to-scan: com.platform
+
+jwt:
+  secret: ${JWT_SECRET:your_jwt_secret_key_here_min_32_chars}
+  expiration: 7200000
+  refresh-expiration: 604800000
+
+# WeChat Mini Program configuration
+wechat:
+  mini:
+    appid: ${WECHAT_APPID:your_wechat_appid_here}
+    secret: ${WECHAT_SECRET:your_wechat_secret_here}
+
+# Third-party ERP API (replace with your actual endpoint)
+yml:
+  soap:
+    url: ${ERP_SOAP_URL:http://your-erp-server/soap/IHyServer}
+  api:
+    url: ${ERP_API_URL:http://your-erp-server/apiintf}
+    username: ${ERP_USERNAME:your_erp_username}
+    password: ${ERP_PASSWORD:your_erp_password}
+    caller-id: platform
+    organ-code: "00"
+    opter-code: ${ERP_USERNAME:your_erp_username}
+    opter-name: supply-chain-platform
+    db-name: HY_DT
+    db-zd: HY_ZD
+
+production:
+  relay:
+    url: http://127.0.0.1:19090
+    token: ${RELAY_TOKEN:your_relay_token_here}
+    timeout: 30000
+    default-db: hy_dt
+
+kdniao:
+  enabled: false
+  ebusiness-id: ${KDNIAO_EBUSINESS_ID:your_ebusiness_id}
+  api-key: ${KDNIAO_API_KEY:your_api_key}
+  query-url: https://api.kdniao.com/Ebusiness/EbusinessOrderHandle.aspx
+  subscribe-url: https://api.kdniao.com/api/dist
+
+logging:
+  level:
+    root: INFO
+    com.platform: DEBUG
+    org.springframework: WARN
+  pattern:
+    console: '%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n'
+
+# =============================================
+# Development environment (default)
+# =============================================
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisReactiveAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/hy_dt?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:your_db_password_here}
+    type: com.alibaba.druid.pool.DruidDataSource
+    druid:
+      initial-size: 5
+      min-idle: 5
+      max-active: 20
+      max-wait: 60000
+      time-between-eviction-runs-millis: 60000
+      min-evictable-idle-time-millis: 300000
+      validation-query: SELECT 1
+      test-while-idle: true
+      test-on-borrow: false
+      test-on-return: false
+      pool-prepared-statements: true
+      max-pool-prepared-statement-per-connection-size: 20
+      filters: stat,wall
+      connection-properties: druid.stat.mergeSql=true;druid.stat.slowSqlMillis=5000
+      stat-view-servlet:
+        enabled: true
+        url-pattern: /druid/*
+        login-username: ${DRUID_USERNAME:admin}
+        login-password: ${DRUID_PASSWORD:your_druid_password_here}
+      web-stat-filter:
+        enabled: true
+        url-pattern: /*
+        exclusions: '*.js,*.gif,*.jpg,*.png,*.css,*.ico,/druid/*'
+
+doris:
+  datasource:
+    url: jdbc:mysql://localhost:9030/hy_bi?useUnicode=true&characterEncoding=utf8&useSSL=false&connectTimeout=5000&socketTimeout=10000
+    username: ${DORIS_USERNAME:root}
+    password: ${DORIS_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    enabled: false
+
+# =============================================
+# Test environment configuration
+# =============================================
+---
+spring:
+  config:
+    activate:
+      on-profile: test
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${TEST_DB_HOST:your-test-db-host}:3306/hy_dt?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:your_db_password_here}
+    type: com.alibaba.druid.pool.DruidDataSource
+    druid:
+      initial-size: 5
+      min-idle: 5
+      max-active: 20
+      max-wait: 60000
+      time-between-eviction-runs-millis: 60000
+      min-evictable-idle-time-millis: 300000
+      validation-query: SELECT 1
+      test-while-idle: true
+      test-on-borrow: false
+      test-on-return: false
+      pool-prepared-statements: true
+      max-pool-prepared-statement-per-connection-size: 20
+      filters: stat,wall
+      stat-view-servlet:
+        enabled: true
+        url-pattern: /druid/*
+        login-username: ${DRUID_USERNAME:admin}
+        login-password: ${DRUID_PASSWORD:your_druid_password_here}
+      web-stat-filter:
+        enabled: true
+        url-pattern: /*
+        exclusions: '*.js,*.gif,*.jpg,*.png,*.css,*.ico,/druid/*'
+  data:
+    redis:
+      host: ${REDIS_HOST:your-redis-host}
+      port: 6379
+      database: 0
+      timeout: 10000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+          max-wait: -1ms
+
+doris:
+  datasource:
+    url: jdbc:mysql://${DORIS_HOST:your-doris-host}:9030/hy_bi?useUnicode=true&characterEncoding=utf8&useSSL=false&connectTimeout=5000&socketTimeout=10000
+    username: ${DORIS_USERNAME:root}
+    password: ${DORIS_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    enabled: true
+
+# =============================================
+# Production environment configuration
+# =============================================
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/hy_dt?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:your_db_password_here}
+    type: com.alibaba.druid.pool.DruidDataSource
+    druid:
+      initial-size: 5
+      min-idle: 5
+      max-active: 20
+      max-wait: 60000
+      time-between-eviction-runs-millis: 60000
+      min-evictable-idle-time-millis: 300000
+      validation-query: SELECT 1
+      test-while-idle: true
+      test-on-borrow: false
+      test-on-return: false
+      pool-prepared-statements: true
+      max-pool-prepared-statement-per-connection-size: 20
+      filters: stat,wall
+      stat-view-servlet:
+        enabled: true
+        url-pattern: /druid/*
+        login-username: ${DRUID_USERNAME:admin}
+        login-password: ${DRUID_PASSWORD:your_druid_password_here}
+      web-stat-filter:
+        enabled: true
+        url-pattern: /*
+        exclusions: '*.js,*.gif,*.jpg,*.png,*.css,*.ico,/druid/*'
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: 6379
+      database: 0
+      timeout: 10000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+          max-wait: -1ms
+
+doris:
+  datasource:
+    url: jdbc:mysql://${DORIS_FE_1:localhost}:9030/hy_bi?useUnicode=true&characterEncoding=utf8&useSSL=false&connectTimeout=5000&socketTimeout=30000
+    username: ${DORIS_USERNAME:root}
+    password: ${DORIS_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    enabled: true
+  cluster:
+    fe-nodes: ${DORIS_FE_1:localhost}:8030
+    be-nodes: ${DORIS_BE_1:localhost}:8040

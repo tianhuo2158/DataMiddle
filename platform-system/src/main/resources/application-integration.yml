@@ -1,0 +1,28 @@
+# 集成系统配置
+integration:
+  # 旺店通配置
+  wdt:
+    base-url: http://wdt-api.example.com
+    product-sync-url: /api/product/sync
+    app-key: your_wdt_app_key
+    app-secret: your_wdt_app_secret
+    enabled: true
+  
+  # WMS配置
+  wms:
+    base-url: http://wms-api.example.com
+    product-sync-url: /api/product/sync
+    inbound-create-url: /api/inbound/create
+    outbound-create-url: /api/outbound/create
+    app-key: your_wms_app_key
+    app-secret: your_wms_app_secret
+    enabled: true
+  
+  # 云牧联配置
+  yml:
+    base-url: http://yml-api.example.com
+    product-sync-url: /api/product/sync
+    production-task-url: /api/production/task/create
+    app-key: your_yml_app_key
+    app-secret: your_yml_app_secret
+    enabled: true

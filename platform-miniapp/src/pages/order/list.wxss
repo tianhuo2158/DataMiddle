@@ -1,0 +1,123 @@
+/* pages/order/list.wxss */
+.container { background: #F5F5F5; display: flex; flex-direction: column; height: 100vh; }
+
+/* 标签栏 */
+.tabs-wrap { background: #fff; border-bottom: 1rpx solid #F0F0F0; position: sticky; top: 0; z-index: 10; }
+.tabs-scroll { width: 100%; white-space: nowrap; }
+.tabs-inner { display: inline-flex; padding: 0 8rpx; }
+.tab-item {
+  display: inline-flex; align-items: center; position: relative;
+  padding: 24rpx 28rpx; font-size: 27rpx; color: #666;
+  white-space: nowrap;
+}
+.tab-item.active { color: #52b26b; font-weight: 600; }
+.tab-item.active::after {
+  content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 40rpx; height: 4rpx; background: #52b26b; border-radius: 2rpx;
+}
+.tab-dot {
+  background: #E53935; color: #fff; font-size: 20rpx;
+  min-width: 32rpx; height: 32rpx; border-radius: 16rpx;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0 6rpx; margin-left: 6rpx;
+}
+
+/* 列表滚动 */
+.list-scroll { flex: 1; }
+.order-list { padding: 16rpx 0; }
+
+/* 订单卡片 */
+.order-card {
+  background: #fff; margin: 0 0 16rpx 0; padding: 0;
+  overflow: hidden;
+}
+.card-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 24rpx 24rpx 16rpx; border-bottom: 1rpx solid #F8F8F8;
+}
+.shop-name { display: flex; align-items: center; gap: 8rpx; }
+.shop-icon { font-size: 28rpx; }
+.shop-txt { font-size: 28rpx; color: #333; font-weight: 600; }
+.order-no { font-size: 24rpx; color: #999; }
+.status-tag { font-size: 26rpx; font-weight: 600; }
+.status-PENDING { color: #E53935; }
+.status-PAID { color: #1565C0; }
+.status-SHIPPED { color: #E65100; }
+.status-COMPLETED { color: #2E7D32; }
+.status-CANCELLED { color: #999; }
+
+/* 商品列表 */
+.items-wrap { padding: 8rpx 24rpx; }
+.order-item { display: flex; align-items: flex-start; padding: 16rpx 0; border-bottom: 1rpx solid #F8F8F8; }
+.order-item:last-child { border-bottom: none; }
+.oi-img-wrap { width: 120rpx; height: 120rpx; margin-right: 20rpx; flex-shrink: 0; border-radius: 10rpx; overflow: hidden; }
+.oi-img { width: 100%; height: 100%; }
+.oi-img-ph { width: 120rpx; height: 120rpx; background: #F5F5F5; border-radius: 10rpx; display: flex; align-items: center; justify-content: center; font-size: 40rpx; }
+.oi-info { flex: 1; }
+.oi-name { font-size: 27rpx; color: #222; display: block; margin-bottom: 6rpx; }
+.oi-spec { font-size: 24rpx; color: #999; display: block; margin-bottom: 8rpx; }
+.oi-price-row { display: flex; align-items: center; justify-content: space-between; }
+.oi-price { font-size: 27rpx; font-weight: 600; color: #52b26b; }
+.oi-qty { font-size: 25rpx; color: #999; }
+.more-items { text-align: right; padding: 8rpx 0 4rpx; font-size: 24rpx; color: #999; }
+
+/* 卡片底部 */
+.card-footer {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  padding: 16rpx 24rpx 24rpx; border-top: 1rpx solid #F8F8F8;
+}
+.footer-left { display: flex; flex-direction: column; }
+.order-no-small { font-size: 22rpx; color: #bbb; margin-bottom: 8rpx; }
+.order-total { font-size: 26rpx; color: #666; }
+.price { color: #52b26b; font-weight: 700; }
+.footer-actions { display: flex; align-items: center; gap: 16rpx; }
+.btn-cancel, .btn-pay, .btn-confirm, .btn-again, .btn-aftersale {
+  padding: 14rpx 28rpx; border-radius: 40rpx; font-size: 25rpx; font-weight: 500;
+}
+.btn-cancel { border: 1rpx solid #ddd; color: #666; background: #fff; }
+.btn-pay { background: #111; color: #fff; }
+.btn-confirm { background: #52b26b; color: #fff; }
+.btn-again { background: #111; color: #fff; }
+.btn-aftersale { border: 1rpx solid #ddd; color: #666; background: #fff; }
+
+/* 退款状态标识 */
+.status-REFUNDING { color: #E65100; }
+.status-REFUNDED { color: #999; }
+.status-AFTER_SALE { color: #7B1FA2; }
+
+/* 退款进度条 */
+.refund-progress-bar {
+  display: flex; align-items: center; padding: 16rpx 24rpx 8rpx;
+  background: #FFF8F5;
+}
+.refund-step { display: flex; flex-direction: column; align-items: center; flex: 0 0 auto; }
+.rs-dot {
+  width: 16rpx; height: 16rpx; border-radius: 50%;
+  background: #ddd; border: 2rpx solid #ddd; margin-bottom: 6rpx;
+}
+.refund-step.done .rs-dot { background: #52b26b; border-color: #52b26b; }
+.refund-step.active .rs-dot { background: #E65100; border-color: #E65100; }
+.rs-text { font-size: 20rpx; color: #999; white-space: nowrap; }
+.refund-step.done .rs-text { color: #52b26b; }
+.refund-step.active .rs-text { color: #E65100; font-weight: 600; }
+.refund-line { flex: 1; height: 2rpx; background: #ddd; margin: 0 8rpx; margin-bottom: 22rpx; }
+.refund-line.active { background: #52b26b; }
+
+/* 退款金额 */
+.order-refund-amt { font-size: 26rpx; color: #666; }
+.refund-price { color: #999; font-weight: 700; text-decoration: line-through; }
+.refunding-price { color: #E65100; font-weight: 700; }
+.btn-refund-detail { border: 1rpx solid #E65100; color: #E65100; padding: 14rpx 28rpx; border-radius: 40rpx; font-size: 25rpx; background: #fff; }
+
+
+.empty-state { display: flex; flex-direction: column; align-items: center; padding-top: 160rpx; }
+.empty-icon { font-size: 100rpx; margin-bottom: 24rpx; }
+.empty-text { font-size: 28rpx; color: #999; margin-bottom: 40rpx; }
+.btn-shop { background: #52b26b; color: #fff; padding: 24rpx 80rpx; border-radius: 50rpx; font-size: 28rpx; }
+
+/* 加载 */
+.loading-state { padding: 24rpx; }
+.skeleton-card { background: #fff; height: 220rpx; margin-bottom: 16rpx; animation: shimmer 1.2s infinite; }
+@keyframes shimmer { 0%,100%{opacity:1} 50%{opacity:0.5} }
+.load-more, .no-more { text-align: center; padding: 24rpx; font-size: 25rpx; color: #bbb; }
+

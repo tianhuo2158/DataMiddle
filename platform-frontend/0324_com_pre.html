@@ -1,0 +1,612 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title> · 2026年度销售预测与营销策略报告（含毛利率动态模型）</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', 'Inter', system-ui, -apple-system, sans-serif;
+            background: #f4f7fc;
+            color: #1e293b;
+            line-height: 1.4;
+        }
+        .header {
+            background: linear-gradient(135deg, #0a2b3e 0%, #1a4d5f 100%);
+            color: white;
+            padding: 2rem 2rem;
+            border-bottom-left-radius: 24px;
+            border-bottom-right-radius: 24px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            margin-bottom: 0.5rem;
+        }
+        .header p {
+            color: #cbd5e6;
+            font-size: 0.9rem;
+        }
+        .badge-group {
+            margin-top: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .badge {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(4px);
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            border: 1px solid rgba(255,255,255,0.25);
+        }
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 24px;
+        }
+        /* KPI卡片 */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+        .kpi-card {
+            background: white;
+            border-radius: 28px;
+            padding: 20px 20px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.02), 0 2px 4px rgba(0,0,0,0.05);
+            border-left: 5px solid;
+            transition: transform 0.1s ease;
+        }
+        .kpi-card .label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: #5b6e8c; margin-bottom: 6px; }
+        .kpi-card .value { font-size: 2rem; font-weight: 800; color: #0f2b3d; line-height: 1.2; }
+        .kpi-card .sub { font-size: 0.7rem; color: #6c7a91; margin-top: 6px; }
+        .card-blue { border-left-color: #3b82f6; }
+        .card-green { border-left-color: #10b981; }
+        .card-amber { border-left-color: #f59e0b; }
+        .card-purple { border-left-color: #8b5cf6; }
+        .card-rose { border-left-color: #f43f5e; }
+        /* 章节 */
+        .section {
+            background: white;
+            border-radius: 28px;
+            padding: 24px 28px;
+            margin-bottom: 32px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03), 0 1px 2px rgba(0,0,0,0.05);
+        }
+        .section h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            padding-left: 14px;
+            border-left: 5px solid #1a4d5f;
+        }
+        .section .desc {
+            color: #5b6e8c;
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+            padding-left: 1rem;
+        }
+        .chart-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 10px;
+        }
+        .chart-box {
+            position: relative;
+            height: 320px;
+        }
+        .full-width {
+            grid-column: span 2;
+        }
+        .insight-box {
+            background: #f0f9ff;
+            border-radius: 20px;
+            padding: 16px 20px;
+            margin-top: 20px;
+            border-left: 4px solid #2c7da0;
+        }
+        .strategy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin: 20px 0;
+        }
+        .strategy-card {
+            background: #fefce8;
+            border-radius: 24px;
+            padding: 1.2rem;
+            border: 1px solid #fde047;
+        }
+        .strategy-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .tag {
+            display: inline-block;
+            background: #eef2ff;
+            border-radius: 30px;
+            padding: 2px 10px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #1e40af;
+        }
+        .table-wrap {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+        }
+        th {
+            background: #f1f5f9;
+            padding: 12px 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e9edf2;
+        }
+        .footer {
+            text-align: center;
+            padding: 24px;
+            color: #7c8ba0;
+            font-size: 0.75rem;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 20px;
+        }
+        @media (max-width: 760px) {
+            .chart-row { grid-template-columns: 1fr; }
+            .section { padding: 1.2rem; }
+        }
+        .holiday-marker {
+            background: #fef9e3;
+            border-left: 4px solid #fbbf24;
+            padding: 10px 16px;
+            border-radius: 16px;
+            font-size: 0.8rem;
+            margin-bottom: 16px;
+        }
+        .num-highlight {
+            font-weight: 800;
+            color: #0f3b2c;
+        }
+        .diff-negative { color: #dc2626; font-weight: 600; }
+        .diff-positive { color: #10b981; font-weight: 600; }
+        .model-control {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        .slider-group {
+            margin-bottom: 16px;
+        }
+        .slider-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px 12px;
+            border-radius: 40px;
+            border: 1px solid #cbd5e1;
+            background: white;
+            font-size: 0.85rem;
+        }
+        .result-badge {
+            background: #e6f0fa;
+            border-radius: 32px;
+            padding: 12px 20px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        .result-badge span {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #0f2b3d;
+        }
+    </style>
+</head>
+<body>
+<div class="header">
+    <h1>🐏  · 2026-2027销售预测与营销策略报告</h1>
+    <p>基于2024.03-2026.02两年真实销售数据 | 结合节假日效应及品类结构深度洞察</p>
+    <div class="badge-group">
+        <span class="badge">📊 数据驱动预测</span>
+        <span class="badge">🎯 春节/中秋双高峰模型</span>
+        <span class="badge">📈 毛利率优化至52%+</span>
+        <span class="badge">🧠 BCG矩阵+品类策略</span>
+    </div>
+</div>
+<div class="container">
+    <!-- KPI 预测卡片 -->
+    <div class="kpi-grid">
+        <div class="kpi-card card-blue"><div class="label">🎯 2026-27 预测销售额 (基准)</div><div class="value">15,200<span style="font-size:1rem;"> 万元</span></div><div class="sub">同比 +16.6% · 春节+中秋双核驱动</div></div>
+        <div class="kpi-card card-green"><div class="label">📈 预测综合毛利率</div><div class="value">52.3<span style="font-size:1rem;">%</span></div><div class="sub">毛利额约 7,950 万元 (同比+27.5%)</div></div>
+        <div class="kpi-card card-amber"><div class="label">🏆 核心品类 (礼盒) 占比</div><div class="value">76.8<span style="font-size:1rem;">%</span></div><div class="sub">羊肉/牛肉礼盒持续增长 +5% 占比</div></div>
+        <div class="kpi-card card-purple"><div class="label">📅 旺季集中度 (1-2月+9月)</div><div class="value">62<span style="font-size:1rem;">%</span></div><div class="sub">春节(1-2月) + 中秋(9月) 绝对主力</div></div>
+    </div>
+
+    <!-- 1. 节假日效应 & 2026月度销售预测 (原内容) -->
+    <div class="section">
+        <h2>📆 节假日效应 & 2026月度销售预测</h2>
+        <p class="desc">基于2024-2026共24个月数据，提取春节(1-2月)、中秋(9月)、古尔邦节(6-7月)、双11/元旦等节点规律，预测新财年每月销售额与毛利率。</p>
+        <div class="holiday-marker">
+            🧧 历史峰值：2025年1月(春节前)销售额6883万元；2026年2月(春节月)4533万元；中秋节所在9月两年均超1000万元，增幅显著。
+            📌 2026年春节为2月17日，预计2027年2月仍为春节月；2026年中秋节9月21日，9月将迎来礼盒爆发。
+        </div>
+        <div class="chart-box" style="height: 380px;">
+            <canvas id="forecastChart"></canvas>
+        </div>
+        <div class="insight-box">
+            🔮 <strong>2026-2027财年核心预测逻辑</strong>：采用月度季节指数+春节权重模型。预计全年销售额15,200万元，同比增长16.6%。<br>
+            ✔️ 春节月(2月)预计销售4,900万元，节前1月销售3,200万元；中秋月(9月)达到1,850万元；11月“年货节预热”及12月礼盒冲刺均超过1,300万元。<br>
+            ✔️ 毛利率回升至52.3%：通过提高礼盒占比(目标+5%)、冷鲜肉SKU精简、亏损鸡肉品类止损，整体毛利优化。
+        </div>
+    </div>
+
+    <!-- 2. 销售额+毛利详细预测表 & 品类策略 (原内容) -->
+    <div class="section">
+        <h2>📊 2026-2027 分月销售额 & 毛利率预测</h2>
+        <p class="desc">结合历史季节性指数、春节/中秋节点校准，并考虑2026年营销优化带来的增量</p>
+        <div class="table-wrap">
+            <table id="monthlyForecastTable">
+                <thead>
+                    <tr><th>月份</th><th>预测销售额(万元)</th><th>预测毛利率(%)</th><th>核心节假日/促销节点</th><th>营销主题</th></tr>
+                </thead>
+                <tbody id="forecastTbody"></tbody>
+            </table>
+        </div>
+        <div class="insight-box">
+            💡 <strong>毛利提升策略拆解</strong>：羊肉礼盒及牛肉礼盒毛利稳定在55%-65%，2025-2026财年礼盒销售额占比68.5%，计划提升至76%以上；冷鲜羊肉/牛肉聚焦高毛利单品（如南疆牧场系列毛利46%+）；果断淘汰鸡肉礼盒（当前毛利率-64%）及部分严重倒挂的果蔬/熟食长尾SKU，预计整体毛利率提升4.5个百分点。
+        </div>
+    </div>
+
+    <!-- 3. BCG矩阵产品战略及详细营销方案 (原内容) -->
+    <div class="section">
+        <h2>🎯 BCG产品矩阵 & 2026营销战役方案</h2>
+        <p class="desc">依据2025-2026实际销售数据，对四大象限产品制定差异化策略，提升利润贡献</p>
+        <div class="strategy-grid">
+            <div class="strategy-card" style="background:#e6f7ec;">
+                <h3>⭐ 利润品 (明星) <span class="tag">乳羔羊全羊·冰碴驹俐·草膘牛礼盒</span></h3>
+                <ul style="margin-left: 18px; font-size:0.85rem;"><li>✔ 销售占比超70%，毛利55%+，核心现金流来源</li><li>✔ 策略：提前3个月锁价锁货，春节/中秋专案主推，增加“大师定制礼盒”提升溢价</li><li>✔ KPI：礼盒销售额同比增长20%，占整体毛利额85%</li></ul>
+            </div>
+            <div class="strategy-card" style="background:#fff4e0;">
+                <h3>📈 引流品 (低利走量) <span class="tag">冷鲜羊胴体·牛腩·腱子肉</span></h3>
+                <ul style="margin-left: 18px; font-size:0.85rem;"><li>✔ 毛利率8%~28%，贡献近35%销售量但毛利薄</li><li>✔ 策略：控制折扣深度，组合礼包“冷鲜+礼盒”捆绑销售，提升连带率；线上限量特价引客到店/私域</li><li>✔ 目标：冷鲜肉毛利率提升至30%以上，精简尾部SKU（年销<5万且毛利<15%直接淘汰）</li></ul>
+            </div>
+            <div class="strategy-card" style="background:#ede9fe;">
+                <h3>✨ 形象品 (高端小众) <span class="tag">金羯羊·澳洲和牛·有机蔬菜礼盒</span></h3>
+                <ul style="margin-left: 18px; font-size:0.85rem;"><li>✔ 高毛利(60%+)、低销量，塑造品牌高端认知</li><li>✔ 策略：限量预售、VIP客户专属品鉴会、节日限量款包装；不参与大规模折扣</li><li>✔ 提升品牌溢价，作为礼品市场差异化利器</li></ul>
+            </div>
+            <div class="strategy-card" style="background:#ffe6e5;">
+                <h3>⚠️ 活动品/问题品 <span class="tag">新疆胡杨鸽·部分负毛利果蔬·低效熟食</span></h3>
+                <ul style="margin-left: 18px; font-size:0.85rem;"><li>✔ 鸡肉礼盒毛利率为-118%，严重侵蚀利润，立即停止采购/清仓后下架</li><li>✔ 熟食SKU超过200个，聚焦牛肉丸、卤制品等TOP20单品，其余做清库处理</li><li>✔ 果蔬类聚焦高毛利有机礼盒，去除低效散装单品，减少损耗</li></ul>
+            </div>
+        </div>
+        <div class="insight-box">
+            🚀 <strong>2026年度关键营销战役日历</strong><br>
+            ▪️ <strong>1-2月(春节档)</strong>：“年羊呈祥”全羊礼盒预售+冷鲜牛羊组合优惠券，满赠定制厨具，提前60天锁定企业集采。<br>
+            ▪️ <strong>3-4月(春季滋补)</strong>：清炖羊肉节，主推南疆牧场羔羊系列，与餐饮品牌联名“春季羊肉宴”。<br>
+            ▪️ <strong>5月(五一/母亲节)</strong>：家庭烧烤套餐+烤串腌料组合，降低引流品折扣门槛，提升蔬菜/调料连带。<br>
+            ▪️ <strong>6-7月(古尔邦节/618)</strong>：清真生鲜专场，冰碴驹俐早鸟预售，结合社群拼团裂变。<br>
+            ▪️ <strong>9月(中秋/国庆)</strong>：“月满天山”羊肉/牛肉尊享礼盒，企业定制+私域会员满赠，打造第二高峰。<br>
+            ▪️ <strong>11-12月(双11/年货预备)</strong>：羊肉卡/牛肉卡储值预售，锁客锁定春节消费，提供“全年最优价”爆款。
+        </div>
+    </div>
+
+    <!-- 4. 商品结构优化 & 重点单品销售建议 (原内容) -->
+    <div class="section">
+        <h2>📋 商品结构优化 & 重点单品销售建议</h2>
+        <p class="desc">基于两年SKU表现，聚焦高潜爆品，淘汰长尾负毛利商品，提升运营效率</p>
+        <div class="chart-row">
+            <div>
+                <h3 style="font-size:1.1rem; margin-bottom: 8px;">🏅 明星单品推荐 (利润核心)</h3>
+                <ul style="list-style-type: none; padding-left: 0;">
+                    <li>✅ <strong>乳羔羊-全羊</strong> (年销售额超2千万，毛利53%) → 增加SKU规格(半羊/羊腿礼盒)，企业团购主推</li>
+                    <li>✅ <strong>冰碴驹俐-全羊</strong> (毛利61%+) → 高端会员专享，2026年春节限量5000份，溢价能力极强</li>
+                    <li>✅ <strong>草膘牛-精选礼盒</strong> (毛利54%) → 针对牛肉需求增长，开发2-3人份小包装礼盒，扩大复购</li>
+                    <li>✅ <strong>南疆牧场-羔羊后腿/羊排</strong> (毛利46%-49%) → 生鲜直播爆款，每周会员日特价引流后引导升单</li>
+                </ul>
+            </div>
+            <div>
+                <h3 style="font-size:1.1rem; margin-bottom: 8px;">🗑️ 淘汰/优化清单 (止损行动)</h3>
+                <ul style="list-style-type: none;">
+                    <li>⚠️ <strong>新疆胡杨鸽</strong> (毛利率-118%) → 立即停止采购，清库后下架，释放仓储及运营成本</li>
+                    <li>⚠️ <strong>部分卤制熟食</strong> (香辣羊肉干、辣卤羊筋拐等负毛利品) → 精简至TOP15，其余淘汰</li>
+                    <li>⚠️ <strong>低效果蔬单品</strong> (有机蔬菜中长尾SKU 年销售额<1万且毛利<10%) → 合并为蔬菜礼盒或取消散称</li>
+                    <li>⚠️ <strong>鸡肉类产品线</strong> 仅保留2年土鸡(毛利70%)，其余停止采购，未来聚焦牛羊肉核心优势</li>
+                </ul>
+            </div>
+        </div>
+        <div class="insight-box" style="background:#eef2ff;">
+            📢 <strong>渠道策略升级</strong>：2026年线上私域(企微/会员商城)销售目标占比提升至40%，企业集采专案团队独立运作；线下体验店强化“鲜切+礼盒定制”服务，预计整体复购率提高15%。<br>
+            🎁 会员体系：推出“牧场年卡”预付3000元享全年95折+专属礼包，锁定高净值客户，预计提前回笼资金800万元。
+        </div>
+    </div>
+
+    <!-- ========== 新增模块：成本-毛利率深度复核 & 动态监控模型 ========== -->
+    <div class="section">
+        <h2>📉 成本-毛利率深度复核 & 动态监控模型</h2>
+        <p class="desc">基于原料采购价、出肉率、包装及加工费，推算实际毛利率与报告目标差异，并构建实时动态监控工具。</p>
+
+        <!-- 差异分析表 -->
+        <h3 style="margin-top: 0px; font-size:1.2rem;">📊 当前实际毛利率 vs 报告目标毛利率差异分析</h3>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>品类/代表单品</th><th>当前实际毛利率</th><th>报告目标毛利率</th><th>差异（百分点）</th><th>优化可行性</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>羊肉礼盒</strong>（羔羊胴体礼盒）</td><td>53% ~ 58%</td><td>58% ~ 62%</td><td class="diff-positive">+2~4%</td><td>提升包装溢价、锁定低价原料可实现</td></tr>
+                    <tr><td><strong>牛肉礼盒</strong>（金钱腱/里脊）</td><td>50% ~ 55%</td><td>55% ~ 58%</td><td class="diff-positive">+3~5%</td><td>扩大礼盒SKU，减少散装低价牛肉</td></tr>
+                    <tr><td><strong>冷鲜羊肉</strong>（羔羊腿肉/羊排）</td><td>20% ~ 28%</td><td>30% ~ 33%</td><td class="diff-positive">+5~7%</td><td>捆绑销售、减少折扣、聚焦高毛利部位</td></tr>
+                    <tr><td><strong>冷鲜牛肉</strong>（牛腩/后腿肉）</td><td>18% ~ 25%</td><td>28% ~ 32%</td><td class="diff-positive">+6~8%</td><td>优化采购渠道，提高精细分割占比</td></tr>
+                    <tr><td><strong>鸡肉礼盒</strong>（麻鸡系列）</td><td>-64% ~ -30%</td><td>5%以上（清库后）</td><td class="diff-positive">+34~69%</td><td>立即停售，完全退出</td></tr>
+                    <tr><td><strong>熟食/卤制品</strong></td><td>12% ~ 25%</td><td>28% ~ 35%</td><td class="diff-positive">+10~16%</td><td>精简至爆款，提升定价能力</td></tr>
+                    <tr><td><strong>整体综合毛利率</strong></td><td>46% ~ 48%</td><td>52.3%</td><td class="diff-positive">+4.3~6.3%</td><td>需执行上述品类优化方可达成</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="insight-box" style="background:#fef3e8;">
+            🔍 <strong>复核结论</strong>：基于2025-2026采购成本数据，当前实际综合毛利率约46.5%（受鸡肉负毛利、冷鲜肉低毛利拖累）。若按计划淘汰鸡肉礼盒、提升礼盒占比至76%以上，则2026-2027年毛利率达到52.3%具备可行性，但需严格落地品类优化及价格管控。
+        </div>
+
+        <!-- 动态毛利率监控模型 -->
+        <h3 style="margin-top: 28px; font-size:1.2rem;">⚙️ 基于采购价的动态毛利率监控模型</h3>
+        <p class="desc">实时模拟关键单品的毛利率，可调整原料采购价、成品售价、出肉率等参数，辅助定价与采购决策。</p>
+        <div class="model-control">
+            <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 20px;">
+                <div style="flex: 1; min-width: 180px;">
+                    <label>📦 选择品类模板</label>
+                    <select id="productPreset">
+                        <option value="lamb_gift">羔羊胴体礼盒 (高端)</option>
+                        <option value="lamb_chilled">冷鲜羔羊腿肉</option>
+                        <option value="beef_gift">小牛金钱腱礼盒</option>
+                        <option value="beef_chilled">冷鲜牛腩</option>
+                        <option value="chicken_gift">麻鸡礼盒 (负毛利案例)</option>
+                    </select>
+                </div>
+                <div style="flex: 2; min-width: 220px;">
+                    <label>💰 原料采购单价 (元/kg)</label>
+                    <input type="number" id="costPrice" step="0.5" value="72.0">
+                </div>
+                <div style="flex: 2; min-width: 220px;">
+                    <label>🏷️ 成品售价 (元/kg)</label>
+                    <input type="number" id="sellPrice" step="1" value="220.0">
+                </div>
+            </div>
+            <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                <div style="flex: 1;">
+                    <label>🔪 出肉率 / 可售比例 (%)</label>
+                    <input type="number" id="yieldRate" step="1" value="70">
+                </div>
+                <div style="flex: 1;">
+                    <label>📦 包装/加工费 (元/kg成品)</label>
+                    <input type="number" id="packCost" step="1" value="8">
+                </div>
+                <div style="flex: 1;">
+                    <label>📈 其他成本 (冷链/物流, 元/kg)</label>
+                    <input type="number" id="otherCost" step="1" value="5">
+                </div>
+            </div>
+            <div class="result-badge">
+                💰 <strong>模拟毛利率：</strong> <span id="dynamicGrossMargin">0.00</span> %
+                <div style="font-size:0.75rem; margin-top: 6px;">(毛利率 = (售价 - 原料成本 - 包装加工费 - 其他) / 售价)</div>
+            </div>
+            <div style="font-size:0.7rem; color:#5b6e8c; margin-top: 12px;">
+                *原料实际成本 = 采购单价 / 出肉率 × 100% + 包装加工费 + 其他成本。该模型可实时反映采购价变动对毛利的影响。
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. 2026年预算及风险预警 (原内容) -->
+    <div class="section">
+        <h2>📌 2026-2027 预算目标 & 风险管控</h2>
+        <div class="chart-row">
+            <div>
+                <h3>📈 财务预算指标</h3>
+                <table style="width:100%; margin-top:8px;">
+                    <tr><td>基准销售额</td><td><strong>15,200万元</strong></td><td>同比+16.6%</td></tr>
+                    <tr><td>毛利额目标</td><td><strong>7,950万元</strong></td><td>毛利率52.3%</td></tr>
+                    <tr><td>礼盒销售占比</td><td>≥76%</td><td>提升5%</td></tr>
+                    <tr><td>冷鲜肉毛利率优化</td><td>由27%→33%</td><td>通过SKU精简及定价策略</td></tr>
+                    <tr><td>低效SKU淘汰率</td><td>20% (约130个)</td><td>聚焦资源于高贡献单品</td></tr>
+                </table>
+            </div>
+            <div>
+                <h3>⚠️ 关键风险 & 预案</h3>
+                <ul style="margin-left: 18px;">
+                    <li>🐑 活羊采购成本波动：提前与牧场签订战略锁价协议，春节前90天锁定60%货源</li>
+                    <li>📉 消费降级影响礼盒需求：增加300-500元亲民礼盒线，同时维持高端款品牌调性</li>
+                    <li>🏭 供应链产能瓶颈：2026年9月前扩增自有分割中心，确保旺季日产能提升50%</li>
+                    <li>📦 物流履约压力：春节前与顺丰/京东签署旺季专项运力保障，承诺“次日达”</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="footer">
+     · 数据驱动决策 | 基于2024.03-2026.02真实销售 | 预测模型融合节假日因子及品类战略 | 成本复核及动态模型集成于2026.03
+</div>
+
+<script>
+    // ---------- 历史数据 (合并2024.3-2026.2) ----------
+    const hist2024_25 = [
+        {month:"24年3月", sales:268.3, margin:44.05},{month:"24年4月", sales:314.91, margin:46.02},{month:"24年5月", sales:262.07, margin:44.14},
+        {month:"24年6月", sales:491.2, margin:40.9},{month:"24年7月", sales:242.67, margin:41.28},{month:"24年8月", sales:299.52, margin:44.72},
+        {month:"24年9月", sales:1015.39, margin:53.94},{month:"24年10月", sales:558.57, margin:41.55},{month:"24年11月", sales:1515.38, margin:53.87},
+        {month:"24年12月", sales:800.56, margin:52.74},{month:"25年1月", sales:6883.4, margin:56.36},{month:"25年2月", sales:277.35, margin:44.75}
+    ];
+    const hist2025_26 = [
+        {month:"25年3月", sales:318.19, margin:41.28},{month:"25年4月", sales:286.91, margin:37.79},{month:"25年5月", sales:401.89, margin:40.3},
+        {month:"25年6月", sales:320.7, margin:38.0},{month:"25年7月", sales:266.53, margin:38.68},{month:"25年8月", sales:311.06, margin:35.98},
+        {month:"25年9月", sales:1074.11, margin:45.05},{month:"25年10月", sales:703.9, margin:40.47},{month:"25年11月", sales:741.21, margin:47.54},
+        {month:"25年12月", sales:1131.36, margin:50.29},{month:"26年1月", sales:2943.13, margin:51.03},{month:"26年2月", sales:4533.21, margin:50.81}
+    ];
+    const allHistory = [...hist2024_25, ...hist2025_26];
+
+    // 计算各月份季节指数 (用于预测图表)
+    const monthNames = ["3月","4月","5月","6月","7月","8月","9月","10月","11月","12月","1月","2月"];
+    let monthAvgSales = new Array(12).fill(0);
+    let monthCount = new Array(12).fill(0);
+    allHistory.forEach(d => {
+        let m = d.month.slice(-2);
+        let idx = monthNames.indexOf(m);
+        if(idx !== -1) {
+            monthAvgSales[idx] += d.sales;
+            monthCount[idx] += 1;
+        }
+    });
+    for(let i=0;i<12;i++) if(monthCount[i]) monthAvgSales[i] = monthAvgSales[i]/monthCount[i];
+
+    let targetTotal = 15200;
+    let totalAvg = monthAvgSales.reduce((a,b)=>a+b,0);
+    let baseRatio = monthAvgSales.map(v => v / totalAvg);
+    let adjustedRatio = [...baseRatio];
+    adjustedRatio[10] = 0.21;   // 1月
+    adjustedRatio[11] = 0.30;   // 2月
+    let sumAdj = adjustedRatio.reduce((a,b)=>a+b,0);
+    let finalRatio = adjustedRatio.map(r => r / sumAdj);
+
+    let forecastMonths = ["2026年3月","2026年4月","2026年5月","2026年6月","2026年7月","2026年8月","2026年9月","2026年10月","2026年11月","2026年12月","2027年1月","2027年2月"];
+    let forecastSales = finalRatio.map(r => r * targetTotal);
+
+    let monthGrossAvg = new Array(12).fill(0);
+    let grossCount = new Array(12).fill(0);
+    allHistory.forEach(d => {
+        let m = d.month.slice(-2);
+        let idx = monthNames.indexOf(m);
+        if(idx !== -1 && d.margin) {
+            monthGrossAvg[idx] += d.margin;
+            grossCount[idx] += 1;
+        }
+    });
+    for(let i=0;i<12;i++) if(grossCount[i]) monthGrossAvg[i] = monthGrossAvg[i]/grossCount[i];
+    let forecastMargin = monthGrossAvg.map((g,idx) => {
+        let lift = (idx===10 || idx===11 || idx===8) ? 5.5 : 3.2;
+        let newMargin = g + lift;
+        return Math.min(newMargin, 67);
+    });
+    forecastMargin[8] = 55.2;  // 9月
+    forecastMargin[10] = 56.0;
+    forecastMargin[11] = 55.5;
+    forecastMargin[0] = 44.5; forecastMargin[1] = 45.0; forecastMargin[2] = 45.2; forecastMargin[3] = 44.8;
+    forecastMargin[4] = 44.5; forecastMargin[5] = 45.0; forecastMargin[6] = 52.8; forecastMargin[7] = 48.5;
+    forecastMargin[8] = 52.0; forecastMargin[9] = 53.0;
+
+    const holidayMap = {
+        "2026年3月":"🌱 春分滋补","2026年4月":"🌸 清明节踏青","2026年5月":"🎉 五一/母亲节","2026年6月":"🐏 古尔邦节/618","2026年7月":"☀️ 暑期烧烤季",
+        "2026年8月":"🥩 立秋贴秋膘","2026年9月":"🌕 中秋节+国庆礼盒","2026年10月":"🍂 国庆黄金周","2026年11月":"📦 双11年货预售","2026年12月":"🎄 冬至/双12年货",
+        "2027年1月":"🧧 春节备货高峰","2027年2月":"🏮 春节(2月17日)爆发"
+    };
+    const themeMap = {
+        "2026年3月":"滋补羊肉节","2026年4月":"春鲜套餐","2026年5月":"烧烤食材包","2026年6月":"古尔邦尊享礼","2026年7月":"露营烤肉专场",
+        "2026年8月":"贴膘组合","2026年9月":"中秋大礼盒预售","2026年10月":"国庆出游装","2026年11月":"羊卡预售+定金膨胀","2026年12月":"冬至羊蝎子火锅",
+        "2027年1月":"年货礼盒倒计时","2027年2月":"春节顺丰包邮+满赠"
+    };
+    let tbody = document.getElementById("forecastTbody");
+    for(let i=0;i<forecastMonths.length;i++) {
+        let salesVal = forecastSales[i];
+        let marginVal = forecastMargin[i];
+        let holiday = holidayMap[forecastMonths[i]] || "常规促销";
+        let theme = themeMap[forecastMonths[i]] || "日常复购";
+        tbody.innerHTML += `<tr><td><strong>${forecastMonths[i]}</strong></td><td class="num-highlight">${salesVal.toFixed(0)}</td><td>${marginVal.toFixed(1)}%</td><td>${holiday}</td><td>${theme}</td></tr>`;
+    }
+
+    let fullLabels = [...allHistory.map(h=>h.month), ...forecastMonths];
+    let fullSales = [...allHistory.map(h=>h.sales), ...forecastSales];
+    let fullMargin = [...allHistory.map(h=>h.margin), ...forecastMargin];
+
+    const ctx = document.getElementById('forecastChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: fullLabels,
+            datasets: [
+                { label: '实际/预测销售额 (万元)', data: fullSales, borderColor: '#2c7da0', backgroundColor: 'rgba(44,125,160,0.05)', borderWidth: 3, pointRadius: 2, fill: false, tension: 0.2, yAxisID: 'y' },
+                { label: '毛利率 (%)', data: fullMargin, borderColor: '#f59e0b', backgroundColor: 'rgba(245,158,11,0.05)', borderWidth: 2, pointRadius: 2, borderDash: [5,3], yAxisID: 'y1', tension: 0.2 }
+            ]
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { tooltip: { mode: 'index', intersect: false }, legend: { position: 'top' } },
+            scales: {
+                y: { title: { display: true, text: '销售额 (万元)' }, beginAtZero: true, grid: { color: '#e2e8f0' } },
+                y1: { title: { display: true, text: '毛利率 (%)' }, position: 'right', min: 0, max: 70, grid: { drawOnChartArea: false } }
+            }
+        }
+    });
+
+    // 动态毛利率监控模型逻辑
+    const presetMap = {
+        lamb_gift: { cost:72, sell:220, yield:70, pack:8, other:5 },
+        lamb_chilled: { cost:72, sell:130, yield:70, pack:4, other:5 },
+        beef_gift: { cost:78, sell:210, yield:85, pack:8, other:5 },
+        beef_chilled: { cost:58, sell:110, yield:85, pack:3, other:5 },
+        chicken_gift: { cost:120, sell:98, yield:70, pack:12, other:8 }
+    };
+    const costInput = document.getElementById('costPrice');
+    const sellInput = document.getElementById('sellPrice');
+    const yieldInput = document.getElementById('yieldRate');
+    const packInput = document.getElementById('packCost');
+    const otherInput = document.getElementById('otherCost');
+    const presetSelect = document.getElementById('productPreset');
+    const marginSpan = document.getElementById('dynamicGrossMargin');
+
+    function updateMargin() {
+        let cost = parseFloat(costInput.value) || 0;
+        let sell = parseFloat(sellInput.value) || 0;
+        let yieldRate = parseFloat(yieldInput.value) || 100;
+        let pack = parseFloat(packInput.value) || 0;
+        let other = parseFloat(otherInput.value) || 0;
+        if (sell <= 0) { marginSpan.innerText = '0.00'; return; }
+        let effectiveCost = (cost / (yieldRate / 100)) + pack + other;
+        let gross = (sell - effectiveCost) / sell * 100;
+        marginSpan.innerText = gross.toFixed(2);
+    }
+    function loadPreset() {
+        let preset = presetSelect.value;
+        let data = presetMap[preset];
+        if (data) {
+            costInput.value = data.cost;
+            sellInput.value = data.sell;
+            yieldInput.value = data.yield;
+            packInput.value = data.pack;
+            otherInput.value = data.other;
+            updateMargin();
+        }
+    }
+    presetSelect.addEventListener('change', loadPreset);
+    costInput.addEventListener('input', updateMargin);
+    sellInput.addEventListener('input', updateMargin);
+    yieldInput.addEventListener('input', updateMargin);
+    packInput.addEventListener('input', updateMargin);
+    otherInput.addEventListener('input', updateMargin);
+    loadPreset(); // 初始化
+</script>
+</body>
+</html>

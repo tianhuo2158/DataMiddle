@@ -1,0 +1,139 @@
+/* pages/member/invoice-apply.wxss */
+.page { background: #F5F5F5; min-height: 100vh; }
+
+/* 开票金额卡片 */
+.amount-card {
+  background: linear-gradient(135deg, #1565C0 0%, #1976D2 100%);
+  padding: 40rpx 32rpx 36rpx;
+  display: flex; flex-direction: column; align-items: center;
+  color: #fff;
+}
+.amount-label { font-size: 26rpx; opacity: 0.85; margin-bottom: 12rpx; }
+.amount-val { font-size: 64rpx; font-weight: 700; letter-spacing: 2rpx; margin-bottom: 12rpx; }
+.amount-order { font-size: 24rpx; opacity: 0.7; }
+
+/* 表单区域 */
+.form-section {
+  background: #fff; margin-bottom: 16rpx; padding: 24rpx 32rpx;
+}
+.section-title-row {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 20rpx; padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #F5F5F5;
+}
+.section-title { font-size: 28rpx; font-weight: 600; color: #222; }
+.section-hint { font-size: 24rpx; color: #999; }
+
+/* 发票类型选项 */
+.form-row { margin-bottom: 28rpx; }
+.form-row:last-child { margin-bottom: 0; }
+.row-label { font-size: 28rpx; color: #333; display: block; margin-bottom: 16rpx; }
+
+.type-opts { display: flex; gap: 20rpx; }
+.type-opt {
+  flex: 1; text-align: center; padding: 20rpx 0;
+  border: 1rpx solid #ddd; border-radius: 12rpx;
+  font-size: 26rpx; color: #666;
+}
+.type-opt.active {
+  border-color: #1565C0; color: #1565C0;
+  background: rgba(21, 101, 192, 0.06);
+  font-weight: 600;
+}
+
+.content-opts { display: flex; gap: 20rpx; }
+.content-opt {
+  flex: 1; text-align: center; padding: 18rpx 0;
+  border: 1rpx solid #ddd; border-radius: 12rpx;
+  font-size: 26rpx; color: #666;
+}
+.content-opt.active {
+  border-color: #52b26b; color: #52b26b;
+  background: rgba(82, 178, 107, 0.06);
+  font-weight: 600;
+}
+
+.title-type-opts { display: flex; gap: 20rpx; }
+.title-type-opt {
+  padding: 16rpx 48rpx;
+  border: 1rpx solid #ddd; border-radius: 12rpx;
+  font-size: 28rpx; color: #666;
+}
+.title-type-opt.active {
+  border-color: #e84026; color: #e84026;
+  background: rgba(232, 64, 38, 0.06);
+  font-weight: 600;
+}
+
+/* 已保存抬头 */
+.saved-section {
+  background: #fff; margin-bottom: 16rpx; padding: 24rpx 32rpx;
+}
+.saved-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+.saved-title { font-size: 28rpx; font-weight: 600; color: #222; }
+.saved-hint { font-size: 24rpx; color: #999; }
+
+.saved-list { display: flex; flex-direction: column; gap: 16rpx; }
+.saved-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20rpx 24rpx; border: 1rpx solid #eee; border-radius: 16rpx;
+}
+.saved-item.selected { border-color: #1565C0; background: rgba(21, 101, 192, 0.04); }
+.saved-item-left { display: flex; align-items: center; gap: 16rpx; }
+.saved-badge {
+  font-size: 22rpx; padding: 4rpx 12rpx;
+  border-radius: 6rpx; font-weight: 600;
+}
+.saved-badge.company { background: #e3f2fd; color: #1565C0; }
+.saved-badge.personal { background: #f3e5f5; color: #7b1fa2; }
+.saved-info { display: flex; flex-direction: column; gap: 4rpx; }
+.saved-name { font-size: 28rpx; color: #222; font-weight: 500; }
+.saved-tax { font-size: 24rpx; color: #999; }
+.saved-check { font-size: 32rpx; color: #1565C0; font-weight: 700; }
+
+/* 输入行 */
+.input-row {
+  display: flex; align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #F8F8F8;
+}
+.input-row:last-child { border-bottom: none; }
+.input-label {
+  font-size: 28rpx; color: #333; width: 180rpx; flex-shrink: 0;
+}
+.input-field {
+  flex: 1; font-size: 28rpx; color: #111;
+  background: transparent;
+}
+
+/* 邮箱提示 */
+.email-tip {
+  font-size: 24rpx; color: #999;
+  padding: 8rpx 0 16rpx;
+  line-height: 1.6;
+}
+
+/* 保存抬头开关 */
+.save-title-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 24rpx 0 8rpx;
+}
+.save-label { font-size: 28rpx; color: #333; }
+
+/* 底部提交 */
+.bottom-bar {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  background: #fff; padding: 20rpx 32rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  box-shadow: 0 -2rpx 16rpx rgba(0,0,0,0.06);
+}
+.submit-btn {
+  background: #1565C0; color: #fff;
+  height: 96rpx; border-radius: 48rpx;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32rpx; font-weight: 600; letter-spacing: 2rpx;
+}
+.submit-btn.disabled { background: #aaa; }

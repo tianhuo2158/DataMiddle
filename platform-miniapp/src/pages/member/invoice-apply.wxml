@@ -1,0 +1,151 @@
+<!-- pages/member/invoice-apply.wxml -->
+<view class="page">
+
+  <!-- 开票金额卡片 -->
+  <view class="amount-card">
+    <text class="amount-label">开票金额</text>
+    <text class="amount-val">¥{{applyAmount}}</text>
+    <text class="amount-order">订单号：{{orderNo}}</text>
+  </view>
+
+  <!-- 表单区域 -->
+  <view class="form-section">
+
+    <!-- 发票类型 -->
+    <view class="form-row">
+      <text class="row-label">发票类型</text>
+      <view class="type-opts">
+        <view class="type-opt {{invoiceType === 'PLAIN' ? 'active' : ''}}" bindtap="setInvoiceType" data-type="PLAIN">
+          增值税普通发票
+        </view>
+        <view class="type-opt {{invoiceType === 'SPECIAL' ? 'active' : ''}}" bindtap="setInvoiceType" data-type="SPECIAL">
+          增值税专用发票
+        </view>
+      </view>
+    </view>
+
+    <!-- 发票内容 -->
+    <view class="form-row">
+      <text class="row-label">发票内容</text>
+      <view class="content-opts">
+        <view class="content-opt {{invoiceContent === 'GOODS' ? 'active' : ''}}" bindtap="setInvoiceContent" data-content="GOODS">商品明细</view>
+        <view class="content-opt {{invoiceContent === 'SERVICE' ? 'active' : ''}}" bindtap="setInvoiceContent" data-content="SERVICE">服务费用</view>
+      </view>
+    </view>
+
+    <!-- 抬头类型 -->
+    <view class="form-row">
+      <text class="row-label">抬头类型</text>
+      <view class="title-type-opts">
+        <view class="title-type-opt {{titleType === 0 ? 'active' : ''}}" bindtap="setTitleType" data-type="0">个人</view>
+        <view class="title-type-opt {{titleType === 1 ? 'active' : ''}}" bindtap="setTitleType" data-type="1">企业</view>
+      </view>
+    </view>
+
+  </view>
+
+  <!-- 选择已保存抬头 -->
+  <view class="saved-section" wx:if="{{savedTitles.length > 0}}">
+    <view class="saved-header">
+      <text class="saved-title">已保存抬头</text>
+      <text class="saved-hint">点击选用</text>
+    </view>
+    <view class="saved-list">
+      <view class="saved-item {{selectedTitleId === item.id ? 'selected' : ''}}"
+            wx:for="{{savedTitles}}" wx:key="id"
+            bindtap="selectSavedTitle" data-id="{{item.id}}">
+        <view class="saved-item-left">
+          <view class="saved-badge {{item.titleType === 1 ? 'company' : 'personal'}}">
+            {{item.titleType === 1 ? '单位' : '个人'}}
+          </view>
+          <view class="saved-info">
+            <text class="saved-name">{{item.titleName}}</text>
+            <text class="saved-tax" wx:if="{{item.taxNo}}">{{item.taxNo}}</text>
+          </view>
+        </view>
+        <view class="saved-check" wx:if="{{selectedTitleId === item.id}}">✓</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 手动填写抬头 -->
+  <view class="form-section">
+    <view class="section-title-row">
+      <text class="section-title">发票抬头信息</text>
+      <text class="section-hint" wx:if="{{savedTitles.length > 0}}">可选用已保存抬头</text>
+    </view>
+
+    <view class="input-row">
+      <text class="input-label">发票抬头 *</text>
+      <input class="input-field" placeholder="{{titleType === 1 ? '请输入单位全称' : '请输入姓名'}}"
+             value="{{form.titleName}}" bindinput="onInput" data-field="titleName" />
+    </view>
+
+    <view class="input-row" wx:if="{{titleType === 1}}">
+      <text class="input-label">单位税号 *</text>
+      <input class="input-field" placeholder="请输入18位统一社会信用代码"
+             value="{{form.taxNo}}" bindinput="onInput" data-field="taxNo" />
+    </view>
+
+    <view class="input-row" wx:if="{{titleType === 1 && invoiceType === 'SPECIAL'}}">
+      <text class="input-label">开户银行</text>
+      <input class="input-field" placeholder="请输入开户银行名称"
+             value="{{form.bankName}}" bindinput="onInput" data-field="bankName" />
+    </view>
+
+    <view class="input-row" wx:if="{{titleType === 1 && invoiceType === 'SPECIAL'}}">
+      <text class="input-label">银行账号</text>
+      <input class="input-field" type="number" placeholder="请输入银行账号"
+             value="{{form.bankAccount}}" bindinput="onInput" data-field="bankAccount" />
+    </view>
+
+    <view class="input-row" wx:if="{{titleType === 1 && invoiceType === 'SPECIAL'}}">
+      <text class="input-label">注册地址</text>
+      <input class="input-field" placeholder="请输入注册地址"
+             value="{{form.address}}" bindinput="onInput" data-field="address" />
+    </view>
+
+    <view class="input-row" wx:if="{{titleType === 1 && invoiceType === 'SPECIAL'}}">
+      <text class="input-label">注册电话</text>
+      <input class="input-field" type="number" placeholder="请输入注册电话"
+             value="{{form.tel}}" bindinput="onInput" data-field="tel" />
+    </view>
+  </view>
+
+  <!-- 接收方式（电子发票） -->
+  <view class="form-section">
+    <view class="section-title-row">
+      <text class="section-title">接收方式</text>
+    </view>
+    <view class="input-row">
+      <text class="input-label">邮箱地址 *</text>
+      <input class="input-field" type="email" placeholder="发票将发送至此邮箱"
+             value="{{form.email}}" bindinput="onInput" data-field="email" />
+    </view>
+    <view class="email-tip">电子发票将在1-3个工作日内发送至您的邮箱</view>
+  </view>
+
+  <!-- 备注 -->
+  <view class="form-section">
+    <view class="input-row">
+      <text class="input-label">备注</text>
+      <input class="input-field" placeholder="选填"
+             value="{{form.remark}}" bindinput="onInput" data-field="remark" />
+    </view>
+    <!-- 保存抬头开关 -->
+    <view class="save-title-row">
+      <text class="save-label">保存此抬头信息</text>
+      <switch checked="{{saveTitle}}" color="#52b26b" bindchange="onSaveTitleChange" />
+    </view>
+  </view>
+
+  <view style="height:160rpx;"></view>
+
+  <!-- 底部提交按钮 -->
+  <view class="bottom-bar">
+    <view class="submit-btn {{submitting ? 'disabled' : ''}}" bindtap="submitApply">
+      {{submitting ? '提交中...' : '立即开票'}}
+    </view>
+  </view>
+
+</view>

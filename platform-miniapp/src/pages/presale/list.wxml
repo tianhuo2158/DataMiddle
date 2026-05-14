@@ -1,0 +1,139 @@
+<!-- 预售专区 - 小巴依 水墨黑白主题 -->
+<view class="page">
+
+  <!-- 顶部标题区 -->
+  <view class="ps-header">
+    <text class="ps-title-en">预售专享</text>
+    <text class="ps-title-zh">预售专区</text>
+    <text class="ps-subtitle">先人一步 · 锁定心仪好物</text>
+    <!-- 装饰分割线 -->
+    <view class="ps-divider">
+      <view class="divider-line"></view>
+      <view class="divider-dot"></view>
+      <view class="divider-line"></view>
+    </view>
+  </view>
+
+  <!-- 状态筛选Tab -->
+  <view class="tab-bar">
+    <view class="tab-item {{activeTab === 'ongoing' ? 'tab-active' : ''}}" bindtap="switchTab" data-tab="ongoing">
+      <text>进行中</text>
+    </view>
+    <view class="tab-item {{activeTab === 'upcoming' ? 'tab-active' : ''}}" bindtap="switchTab" data-tab="upcoming">
+      <text>即将开始</text>
+    </view>
+    <view class="tab-item {{activeTab === 'ended' ? 'tab-active' : ''}}" bindtap="switchTab" data-tab="ended">
+      <text>已结束</text>
+    </view>
+    <view class="tab-indicator" style="left: {{tabIndicatorLeft}}rpx"></view>
+  </view>
+
+  <!-- 活动列表 -->
+  <view class="activity-list">
+
+    <!-- 加载中 -->
+    <view wx:if="{{loading}}" class="state-box">
+      <view class="loading-spin"></view>
+      <text class="state-txt">加载中...</text>
+    </view>
+
+    <!-- 空状态 -->
+    <view wx:elif="{{activityList.length === 0}}" class="state-box">
+      <view class="empty-icon">
+        <view class="empty-circle"></view>
+        <view class="empty-cross-h"></view>
+        <view class="empty-cross-v"></view>
+      </view>
+      <text class="state-txt">暂无预售活动</text>
+      <text class="state-sub">敬请期待新品上市</text>
+    </view>
+
+    <!-- 活动卡片列表 -->
+    <block wx:else>
+      <view
+        class="activity-card"
+        wx:for="{{activityList}}"
+        wx:key="id"
+        bindtap="goDetail"
+        data-id="{{item.id}}"
+      >
+        <!-- 活动状态标签 -->
+        <view class="act-badge act-badge-{{item.statusKey}}">
+          <text>{{item.statusText}}</text>
+        </view>
+
+        <!-- 商品图片区域（占位框） -->
+        <view class="act-img-wrap">
+          <image wx:if="{{item.coverImage}}" class="act-img" src="{{item.coverImage}}" mode="aspectFill"/>
+          <view wx:else class="act-img-ph">
+            <view class="ph-sheep">
+              <view class="sh-body"></view>
+              <view class="sh-head"></view>
+              <view class="sh-ear-l"></view>
+              <view class="sh-ear-r"></view>
+              <view class="sh-leg sh-leg1"></view>
+              <view class="sh-leg sh-leg2"></view>
+              <view class="sh-leg sh-leg3"></view>
+              <view class="sh-leg sh-leg4"></view>
+            </view>
+          </view>
+        </view>
+
+        <!-- 活动信息 -->
+        <view class="act-info">
+          <text class="act-name">{{item.activityName}}</text>
+          <text class="act-desc">{{item.description}}</text>
+
+          <!-- 价格区 -->
+          <view class="act-price-row">
+            <view class="price-block">
+              <text class="price-label">定金</text>
+              <text class="price-val">¥{{item.depositAmount}}</text>
+            </view>
+            <view class="price-divider-v"></view>
+            <view class="price-block">
+              <text class="price-label">预售价</text>
+              <text class="price-val price-total">¥{{item.presalePrice}}</text>
+            </view>
+            <view class="price-divider-v"></view>
+            <view class="price-block">
+              <text class="price-label">市场价</text>
+              <text class="price-val price-origin">¥{{item.originalPrice}}</text>
+            </view>
+          </view>
+
+          <!-- 时间与配额 -->
+          <view class="act-meta-row">
+            <view class="meta-item">
+              <text class="meta-label">发货时间</text>
+              <text class="meta-val">{{item.deliveryDate}}</text>
+            </view>
+            <view class="quota-wrap">
+              <text class="quota-label">剩余名额</text>
+              <view class="quota-bar-wrap">
+                <view class="quota-bar" style="width: {{item.quotaPercent}}%"></view>
+              </view>
+              <text class="quota-num">{{item.remainQuota}}</text>
+            </view>
+          </view>
+
+          <!-- 按钮 -->
+          <view class="act-btn-wrap">
+            <view class="act-btn act-btn-{{item.statusKey}}" catchtap="goDetail" data-id="{{item.id}}">
+              <text>{{item.btnText}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+
+  </view>
+
+  <!-- 我的预售入口 -->
+  <view class="my-presale-bar" bindtap="goMyOrders">
+    <text class="my-presale-txt">查看我的预售订单</text>
+    <text class="my-presale-arrow">›</text>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

@@ -1,0 +1,60 @@
+<!-- 电子贸易卡 -->
+<view class="page">
+  <view class="page-header">
+    <view class="xi-ecard xi-lg xi-dark"><view class="ec-body"></view><view class="ec-strip"></view><view class="ec-chip"></view><view class="ec-dot1"></view><view class="ec-dot2"></view></view>
+    <text class="page-title">电子贸易卡</text>
+    <text class="page-sub">专属电子卡，轻松享受会员权益</text>
+  </view>
+
+  <view wx:if="{{cardInfo.cardNo}}">
+    <view class="ecard-display">
+      <view class="ecard-bg">
+        <view class="ecard-brand">小巴依</view>
+        <view class="ecard-no-row">
+          <text class="ecard-no">{{cardInfo.cardNoMasked}}</text>
+        </view>
+        <view class="ecard-bottom-row">
+          <view>
+            <text class="ecard-label-small">持卡人</text>
+            <text class="ecard-holder">{{cardInfo.holderName}}</text>
+          </view>
+          <view>
+            <text class="ecard-label-small">有效期</text>
+            <text class="ecard-expire">{{cardInfo.expireDate}}</text>
+          </view>
+          <view class="ecard-level-tag">{{cardInfo.levelName}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card-stats">
+      <view class="card-stat-item">
+        <text class="csi-num">¥{{cardInfo.balance}}</text>
+        <text class="csi-label">卡内余额</text>
+      </view>
+      <view class="csi-divider"></view>
+      <view class="card-stat-item">
+        <text class="csi-num">{{cardInfo.points}}</text>
+        <text class="csi-label">累计积分</text>
+      </view>
+      <view class="csi-divider"></view>
+      <view class="card-stat-item">
+        <text class="csi-num">{{cardInfo.discount}}折</text>
+        <text class="csi-label">专属折扣</text>
+      </view>
+    </view>
+
+    <view class="actions-row">
+      <view class="action-btn" bindtap="goRecharge">充值</view>
+      <view class="action-btn action-outline" bindtap="goConsumption">消费记录</view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:elif="{{!loading}}">
+    <view class="xi-ecard xi-lg xi-gray"><view class="ec-body"></view><view class="ec-strip"></view><view class="ec-chip"></view><view class="ec-dot1"></view><view class="ec-dot2"></view></view>
+    <text class="empty-tip">您还没有电子贸易卡</text>
+    <text class="empty-sub">联系门店工作人员开通</text>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

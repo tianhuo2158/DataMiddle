@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>财务中心 · 垂直树形组织架构</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f0f4fa 0%, #e2e8f2 100%);
+            font-family: 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            padding: 2rem 1.5rem;
+            color: #1e2f3e;
+        }
+
+        /* 主容器 */
+        .tree-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 48px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.12);
+            padding: 2rem 1.5rem 2.5rem;
+            transition: all 0.2s;
+        }
+
+        /* 根节点 */
+        .root {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        .root-card {
+            display: inline-block;
+            background: linear-gradient(135deg, #1f6e6b, #0e4a48);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 60px;
+            box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.2);
+            font-weight: 700;
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+            border: 1px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(2px);
+            min-width: 260px;
+        }
+        .root-title {
+            font-size: 1rem;
+            font-weight: 500;
+            opacity: 0.9;
+            margin-top: 0.25rem;
+            letter-spacing: 0;
+        }
+        .root-name {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-top: 0.2rem;
+        }
+
+        /* 根节点向下的引导线 */
+        .root::after {
+            content: '';
+            position: absolute;
+            bottom: -32px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 32px;
+            background: #b9cfdf;
+        }
+
+        /* 板块容器：flex 水平排列，支持换行（大屏不换行，小屏自动） */
+        .branches {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.8rem;
+            margin: 2rem 0 1rem;
+            position: relative;
+        }
+
+        /* 每个板块卡片 */
+        .branch-card {
+            flex: 1;
+            min-width: 220px;
+            max-width: 280px;
+            background: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            border: 1px solid #eef2f8;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .branch-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 28px -14px rgba(0, 0, 0, 0.18);
+        }
+
+        /* 板块头部 */
+        .branch-header {
+            background: #f9fbfe;
+            padding: 1.2rem 1rem;
+            border-bottom: 2px solid #eef2f8;
+            text-align: center;
+        }
+        .branch-icon {
+            font-size: 2rem;
+            margin-bottom: 0.4rem;
+        }
+        .branch-name {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #1c5d58;
+            letter-spacing: -0.2px;
+        }
+        .branch-sub {
+            font-size: 0.7rem;
+            color: #7d8eaa;
+            margin-top: 0.2rem;
+        }
+
+        /* 成员列表 */
+        .member-list {
+            padding: 1rem 1rem 1.2rem;
+            background: white;
+            flex: 1;
+        }
+        .member-item {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            padding: 0.6rem 0 0.6rem 1rem;
+            border-left: 2px solid #e2eaf1;
+            margin-left: 8px;
+            position: relative;
+            font-size: 0.85rem;
+        }
+        .member-item::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 0.85rem;
+            width: 10px;
+            height: 10px;
+            background: #9bb8d0;
+            border-radius: 50%;
+            border: 2px solid white;
+            box-shadow: 0 0 0 1px #cbdde9;
+        }
+        .member-role {
+            font-weight: 600;
+            color: #2c5a6e;
+            min-width: 70px;
+        }
+        .member-name {
+            color: #2a405c;
+            font-weight: 500;
+            word-break: keep-all;
+        }
+        .member-note {
+            font-size: 0.65rem;
+            color: #b07c2e;
+            background: #fff3e0;
+            padding: 0.1rem 0.4rem;
+            border-radius: 20px;
+            margin-left: 6px;
+            white-space: nowrap;
+        }
+
+        /* 特殊标记 */
+        .small-tip {
+            font-size: 0.7rem;
+            color: #8ba0bc;
+            text-align: center;
+            margin-top: 1rem;
+            border-top: 1px dashed #e2eaf1;
+            padding-top: 0.8rem;
+        }
+
+        /* 页脚 */
+        .footer {
+            text-align: center;
+            margin-top: 2.5rem;
+            font-size: 0.7rem;
+            color: #7f95b5;
+            border-top: 1px solid #e2eaf1;
+            padding-top: 1.2rem;
+        }
+
+        /* 响应式：小屏卡片自动占满 */
+        @media (max-width: 1000px) {
+            .branches {
+                gap: 1.2rem;
+            }
+            .branch-card {
+                min-width: 240px;
+            }
+        }
+        @media (max-width: 780px) {
+            body {
+                padding: 1rem;
+            }
+            .branch-card {
+                min-width: 100%;
+            }
+            .member-item {
+                padding-left: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="tree-container">
+    <!-- 根节点：财务总监 -->
+    <div class="root">
+        <div class="root-card">
+            <div class="root-title">财务总监</div>
+            <div class="root-name">戴秋云</div>
+        </div>
+    </div>
+
+    <!-- 四大板块 -->
+    <div class="branches">
+        <!-- 业务财务板块 -->
+        <div class="branch-card">
+            <div class="branch-header">
+                <div class="branch-icon">📊</div>
+                <div class="branch-name">业务财务</div>
+                <div class="branch-sub">Business Finance</div>
+            </div>
+            <div class="member-list">
+                <div class="member-item">
+                    <span class="member-role">FBP经理</span>
+                    <span class="member-name">韩霜</span>
+                </div>
+                <div class="member-item">
+                    <span class="member-role">FBP专员</span>
+                    <span class="member-name">皇靓靓</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 项目财务板块 -->
+        <div class="branch-card">
+            <div class="branch-header">
+                <div class="branch-icon">📌</div>
+                <div class="branch-name">项目财务</div>
+                <div class="branch-sub">Project Finance</div>
+            </div>
+            <div class="member-list">
+                <div class="member-item">
+                    <span class="member-role">牧场事业部<br>项目财务主管</span>
+                    <span class="member-name">曹志浩</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 共享财务板块 -->
+        <div class="branch-card">
+            <div class="branch-header">
+                <div class="branch-icon">🔄</div>
+                <div class="branch-name">共享财务</div>
+                <div class="branch-sub">Shared Service Center</div>
+            </div>
+            <div class="member-list">
+                <div class="member-item">
+                    <span class="member-role">成本会计</span>
+                    <span class="member-name">李雪琴</span>
+                </div>
+                <div class="member-item">
+                    <span class="member-role">总账会计</span>
+                    <span class="member-name">刘丹</span>
+                    <span class="member-note">暂定</span>
+                </div>
+                <div class="member-item">
+                    <span class="member-role">财务助理</span>
+                    <span class="member-name">彭毅</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 资产板块 -->
+        <div class="branch-card">
+            <div class="branch-header">
+                <div class="branch-icon">🏛️</div>
+                <div class="branch-name">资产板块</div>
+                <div class="branch-sub">Asset Management</div>
+            </div>
+            <div class="member-list">
+                <div class="member-item">
+                    <span class="member-role">资产管理经理</span>
+                    <span class="member-name">黄影</span>
+                </div>
+                <div class="member-item">
+                    <span class="member-role">资产管理专员</span>
+                    <span class="member-name">彭毅</span>
+                </div>
+            </div>
+            <div class="small-tip">※ 彭毅同时兼任共享财务助理与资产专员</div>
+        </div>
+    </div>
+
+    <div class="footer">
+        © 2026 财务中心 · 垂直树形组织架构 | 数据更新于2026年3月
+    </div>
+</div>
+</body>
+</html>

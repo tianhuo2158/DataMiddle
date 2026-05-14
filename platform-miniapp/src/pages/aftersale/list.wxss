@@ -1,0 +1,36 @@
+/* pages/aftersale/list.wxss */
+.container { background: #F5F5F5; display: flex; flex-direction: column; height: 100vh; }
+.tabs-wrap { background: #fff; border-bottom: 1rpx solid #F0F0F0; }
+.tabs-scroll { width: 100%; white-space: nowrap; }
+.tabs-inner { display: inline-flex; padding: 0 8rpx; }
+.tab-item { display: inline-block; padding: 24rpx 28rpx; font-size: 27rpx; color: #666; position: relative; white-space: nowrap; }
+.tab-item.active { color: #222; font-weight: 600; }
+.tab-item.active::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 40rpx; height: 4rpx; background: #222; border-radius: 2rpx; }
+.list-scroll { flex: 1; }
+.record-list { padding: 16rpx 0; }
+.record-card { background: #fff; margin-bottom: 16rpx; overflow: hidden; }
+.record-header { display: flex; align-items: center; justify-content: space-between; padding: 24rpx; border-bottom: 1rpx solid #F8F8F8; }
+.record-type { font-size: 28rpx; font-weight: 600; color: #222; }
+.record-status { font-size: 26rpx; font-weight: 500; }
+.status-PENDING { color: #E65100; }
+.status-APPROVED { color: #1565C0; }
+.status-PROCESSING { color: #1565C0; }
+.status-COMPLETED { color: #2E7D32; }
+.status-REJECTED { color: #E53935; }
+.status-CANCELLED { color: #999; }
+.record-body { padding: 16rpx 24rpx; }
+.record-row { display: flex; align-items: flex-start; padding: 10rpx 0; border-bottom: 1rpx solid #F8F8F8; }
+.record-row:last-child { border-bottom: none; }
+.row-label { width: 130rpx; flex-shrink: 0; font-size: 25rpx; color: #999; }
+.row-val { flex: 1; font-size: 25rpx; color: #333; text-align: right; }
+.row-val.price { color: #E53935; font-weight: 600; }
+.record-footer { padding: 16rpx 24rpx; border-top: 1rpx solid #F8F8F8; display: flex; justify-content: space-between; align-items: center; }
+.detail-link { font-size: 26rpx; color: #999; }
+.cancel-btn { border: 1rpx solid #ddd; color: #666; padding: 12rpx 32rpx; border-radius: 30rpx; font-size: 25rpx; }
+.empty-state { display: flex; flex-direction: column; align-items: center; padding-top: 160rpx; }
+.empty-icon { font-size: 100rpx; margin-bottom: 24rpx; }
+.empty-text { font-size: 28rpx; color: #999; margin-bottom: 36rpx; }
+.go-order-btn { background: #222; color: #fff; padding: 22rpx 60rpx; border-radius: 50rpx; font-size: 27rpx; }
+.sk-item { height: 200rpx; background: #fff; margin-bottom: 16rpx; animation: shimmer 1.2s infinite; }
+@keyframes shimmer { 0%,100%{opacity:1} 50%{opacity:0.5} }
+.load-more, .no-more { text-align: center; padding: 28rpx; font-size: 24rpx; color: #bbb; }

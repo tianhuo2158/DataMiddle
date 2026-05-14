@@ -1,0 +1,40 @@
+<!-- 会员日礼 -->
+<view class="page">
+  <view class="page-header">
+    <view class="xi-memberday xi-lg xi-dark"><view class="md-cal"></view><view class="md-top"></view><view class="md-pin1"></view><view class="md-pin2"></view><view class="md-s1"></view><view class="md-s2"></view></view>
+    <text class="page-title">会员日礼</text>
+    <text class="page-sub">每月会员日，专属福利等你领取</text>
+  </view>
+
+  <view class="current-card" wx:if="{{currentGift.id}}">
+    <text class="current-label">本月会员日礼</text>
+    <text class="current-date">{{currentGift.memberDay}}</text>
+    <text class="current-gift">{{currentGift.giftName}}</text>
+    <text class="current-desc">{{currentGift.description}}</text>
+    <view class="receive-btn {{currentGift.received ? 'received' : ''}}" bindtap="receiveGift">
+      <text>{{currentGift.received ? '已领取' : '立即领取'}}</text>
+    </view>
+  </view>
+
+  <view class="section-title-row">
+    <text class="sec-title">往期记录</text>
+  </view>
+
+  <view wx:if="{{historyList.length > 0}}">
+    <view class="history-item" wx:for="{{historyList}}" wx:key="id">
+      <text class="h-date">{{item.memberDay}}</text>
+      <text class="h-gift">{{item.giftName}}</text>
+      <view class="h-status {{item.received ? 'st-recv' : 'st-miss'}}">
+        <text>{{item.received ? '已领取' : '已过期'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:elif="{{!currentGift.id && !loading}}">
+    <view class="xi-memberday xi-lg xi-gray"><view class="md-cal"></view><view class="md-top"></view><view class="md-pin1"></view><view class="md-pin2"></view><view class="md-s1"></view><view class="md-s2"></view></view>
+    <text class="empty-tip">本月会员日礼尚未开放</text>
+    <text class="empty-sub">敬请期待</text>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

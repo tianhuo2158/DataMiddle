@@ -1,0 +1,62 @@
+<!-- pages/member/points-log.wxml -->
+<view class="page">
+
+  <!-- 积分总览卡片 -->
+  <view class="summary-card">
+    <view class="summary-item">
+      <text class="summary-num">{{availablePoints}}</text>
+      <text class="summary-label">可用积分</text>
+    </view>
+    <view class="summary-divider"></view>
+    <view class="summary-item">
+      <text class="summary-num">{{totalPoints}}</text>
+      <text class="summary-label">累计获得</text>
+    </view>
+  </view>
+
+  <!-- 类型筛选 Tab -->
+  <view class="type-tabs">
+    <view
+      class="type-tab {{activeType === item.value ? 'active' : ''}}"
+      wx:for="{{typeTabs}}"
+      wx:key="value"
+      bindtap="switchType"
+      data-val="{{item.value}}"
+    >{{item.label}}</view>
+  </view>
+
+  <!-- 列表 -->
+  <view class="list-wrap" wx:if="{{list.length > 0}}">
+    <view class="log-item" wx:for="{{list}}" wx:key="id">
+      <view class="log-left">
+        <view class="log-type-dot {{item.isEarn ? 'earn' : 'spend'}}"></view>
+        <view class="log-info">
+          <text class="log-type-label">{{item.typeLabel}}</text>
+          <text class="log-remark" wx:if="{{item.remark}}">{{item.remark}}</text>
+          <text class="log-date">{{item.dateStr}}</text>
+        </view>
+      </view>
+      <view class="log-right">
+        <text class="log-points {{item.isEarn ? 'earn' : 'spend'}}">{{item.pointsStr}}</text>
+        <text class="log-after">余{{item.afterPoints}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载更多 -->
+  <view class="load-more" wx:if="{{loadingMore}}"><text>加载中...</text></view>
+  <view class="no-more" wx:elif="{{!hasMore && list.length > 0}}"><text>已显示全部记录</text></view>
+
+  <!-- 骨架加载 -->
+  <view class="skeleton-wrap" wx:if="{{loading && list.length === 0}}">
+    <view class="sk-item" wx:for="{{[1,2,3,4,5]}}" wx:key="*this"></view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-wrap" wx:if="{{!loading && list.length === 0}}">
+    <text class="empty-icon">📊</text>
+    <text class="empty-text">暂无积分记录</text>
+  </view>
+
+  <view style="height: 60rpx;"></view>
+</view>

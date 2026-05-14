@@ -1,0 +1,68 @@
+<!-- pages/member/address.wxml -->
+<view class="container">
+
+  <!-- 选择模式提示 -->
+  <view class="select-tip" wx:if="{{isSelect}}">
+    <text>请选择收货地址</text>
+  </view>
+
+  <!-- 地址列表 -->
+  <view class="addr-list" wx:if="{{addresses.length > 0}}">
+    <view class="addr-card {{isSelect ? 'selectable' : ''}}"
+      wx:for="{{addresses}}" wx:key="id"
+      bindtap="{{isSelect ? 'selectAddress' : 'noop'}}"
+      data-addr="{{item}}">
+
+      <view class="addr-body">
+        <view class="addr-top">
+          <text class="addr-name">{{item.receiverName}}</text>
+          <text class="addr-phone">{{item.receiverPhone}}</text>
+          <view class="default-tag" wx:if="{{item.isDefault}}"><text>默认</text></view>
+        </view>
+        <text class="addr-detail">{{item.province}}{{item.city}}{{item.district}} {{item.address}}</text>
+      </view>
+
+      <view class="addr-footer">
+        <view class="set-default" bindtap="setDefault" catchtap="setDefault" data-id="{{item.id}}" wx:if="{{!item.isDefault}}">
+          <view class="circle-check"></view>
+          <text>设为默认</text>
+        </view>
+        <view class="set-default checked" wx:else>
+          <view class="circle-check checked"></view>
+          <text>默认地址</text>
+        </view>
+        <view class="addr-actions">
+          <view class="action-btn" bindtap="editAddress" catchtap="editAddress" data-id="{{item.id}}">
+            <text class="action-icon">✎</text>
+            <text>编辑</text>
+          </view>
+          <view class="action-divider"></view>
+          <view class="action-btn danger" bindtap="deleteAddress" catchtap="deleteAddress" data-id="{{item.id}}">
+            <text>删除</text>
+          </view>
+        </view>
+      </view>
+
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && addresses.length === 0}}">
+    <text class="empty-icon">📍</text>
+    <text class="empty-text">暂无收货地址</text>
+    <text class="empty-sub">添加一个地址，方便下次购物</text>
+  </view>
+
+  <!-- 骨架屏 -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <view class="sk-card" wx:for="{{[1,2]}}" wx:key="*this"></view>
+  </view>
+
+  <view style="height:140rpx;"></view>
+
+  <!-- 新增按钮 -->
+  <view class="add-btn-wrap">
+    <view class="add-btn" bindtap="addAddress">+ 新增收货地址</view>
+  </view>
+
+</view>

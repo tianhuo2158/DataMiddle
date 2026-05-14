@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.platform.module.finance.mapper.PaymentRecordMapper">
+
+    <!-- 查询应付账款的付款记录 -->
+    <select id="selectByApId" resultType="com.platform.module.finance.entity.PaymentRecord">
+        SELECT * FROM tb_payment_record
+        WHERE is_deleted = 0
+          AND ap_id = #{apId}
+        ORDER BY payment_date DESC, create_time DESC
+    </select>
+
+    <!-- 查询付款申请的付款记录 -->
+    <select id="selectByApplicationId" resultType="com.platform.module.finance.entity.PaymentRecord">
+        SELECT * FROM tb_payment_record
+        WHERE is_deleted = 0
+          AND application_id = #{applicationId}
+        ORDER BY payment_date DESC, create_time DESC
+    </select>
+
+</mapper>

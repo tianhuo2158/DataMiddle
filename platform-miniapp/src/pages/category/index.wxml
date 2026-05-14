@@ -1,0 +1,122 @@
+<!-- pages/category/index.wxml -->
+<view class="page">
+
+  <!-- 顶部定位+搜索 -->
+  <view class="top-bar">
+    <view class="location-row" bindtap="chooseLocation">
+      <view class="loc-pin"></view>
+      <text class="loc-text">{{storeName || locationText}}</text>
+      <text class="loc-arrow">›</text>
+    </view>
+    <view class="search-box" bindtap="goSearch">
+      <view class="search-ico-wrap">
+        <view class="s-circle"></view>
+        <view class="s-handle"></view>
+      </view>
+      <text class="search-ph">搜索商品</text>
+    </view>
+  </view>
+
+  <!-- 配送方式 三Tab -->
+  <view class="delivery-tabs">
+    <view class="dtab {{deliveryMode === 'national' ? 'dtab-active' : ''}}" bindtap="switchMode" data-mode="national">全国到家</view>
+    <view class="dtab {{deliveryMode === 'local' ? 'dtab-active' : ''}}" bindtap="switchMode" data-mode="local">同城到家</view>
+    <view class="dtab {{deliveryMode === 'store' ? 'dtab-active' : ''}}" bindtap="switchMode" data-mode="store">到店选</view>
+  </view>
+
+  <!-- 横向圆形分类标签 -->
+  <view class="tag-scroll-wrap">
+    <scroll-view scroll-x class="tag-scroll" enhanced="{{true}}" show-scrollbar="{{false}}">
+      <view class="tag-list">
+        <view class="tag-item {{activeTag === item.id ? 'tag-active' : ''}}"
+              wx:for="{{topicList}}" wx:key="id"
+              bindtap="onTopicTap" data-topic="{{item}}">
+          <view class="tag-circle {{activeTag === item.id ? 'tag-circle-active' : ''}}">
+            <view class="tag-icon-inner tag-icon-{{item.id}}"></view>
+          </view>
+          <text class="tag-label">{{item.name}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 主体：左侧品类 + 右侧商品 -->
+  <view class="main-body">
+
+    <!-- 左侧品类导航 -->
+    <scroll-view scroll-y class="cat-sidebar">
+      <view class="cat-item {{activeCategoryIndex === -1 ? 'cat-active' : ''}}" bindtap="onCategoryTap" data-index="-1">
+        <view class="cat-indicator {{activeCategoryIndex === -1 ? 'show' : ''}}"></view>
+        <text class="cat-name">全部</text>
+      </view>
+      <view class="cat-item {{activeCategoryIndex === index ? 'cat-active' : ''}}"
+            wx:for="{{categoryList}}" wx:key="id"
+            bindtap="onCategoryTap" data-index="{{index}}">
+        <view class="cat-indicator {{activeCategoryIndex === index ? 'show' : ''}}"></view>
+        <text class="cat-name">{{item.categoryName}}</text>
+      </view>
+    </scroll-view>
+
+    <!-- 右侧商品列表 -->
+    <scroll-view scroll-y class="product-panel" bindscrolltolower="onReachBottom">
+
+      <!-- 分类标题 -->
+      <view class="panel-header" wx:if="{{activeCategoryName}}">
+        <text class="panel-title">{{activeCategoryName}}</text>
+      </view>
+
+      <!-- 加载中 -->
+      <view class="loading-wrap" wx:if="{{loading && productList.length === 0}}">
+        <view class="loading-dots">
+          <view class="dot"></view>
+          <view class="dot"></view>
+          <view class="dot"></view>
+        </view>
+      </view>
+
+      <!-- 商品列表 -->
+      <view wx:elif="{{productList.length > 0}}">
+        <view class="product-card" wx:for="{{productList}}" wx:key="id"
+              bindtap="goProductDetail" data-id="{{item.id}}">
+          <view class="pimg-wrap">
+            <image class="pimg" src="{{item.mainImage || item.productImage}}" mode="aspectFill"
+                   wx:if="{{item.mainImage || item.productImage}}" lazy-load/>
+            <view class="pimg-ph" wx:else>
+              <view class="ph-meat-icon"></view>
+            </view>
+            <view class="ptag" wx:if="{{item.tagLabel}}">{{item.tagLabel}}</view>
+          </view>
+          <view class="pinfo">
+            <text class="pname">{{item.productName}}</text>
+            <text class="pspec" wx:if="{{item.specification}}">{{item.specification}}</text>
+            <view class="pprice-row">
+              <view class="pprice-wrap">
+                <text class="pprice-sym">¥</text>
+                <text class="pprice-int">{{item.priceInt}}</text>
+                <text class="pprice-dec">.{{item.priceDec}}</text>
+              </view>
+              <view class="add-btn" catchtap="addToCart" data-product="{{item}}">
+                <text class="add-plus">+</text>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <view class="load-more" wx:if="{{loading}}">
+          <view class="loading-dots sm">
+            <view class="dot"></view><view class="dot"></view><view class="dot"></view>
+          </view>
+        </view>
+        <view class="no-more" wx:elif="{{!hasMore}}"><text>— 已加载全部商品 —</text></view>
+      </view>
+
+      <!-- 空状态 -->
+      <view class="empty-state" wx:elif="{{!loading}}">
+        <view class="empty-box-icon"></view>
+        <text class="empty-txt">该分类暂无商品</text>
+      </view>
+
+    </scroll-view>
+  </view>
+
+</view>

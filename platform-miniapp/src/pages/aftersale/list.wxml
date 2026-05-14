@@ -1,0 +1,77 @@
+<!-- pages/aftersale/list.wxml -->
+<view class="container">
+
+  <!-- 状态筛选 -->
+  <view class="tabs-wrap">
+    <scroll-view scroll-x class="tabs-scroll">
+      <view class="tabs-inner">
+        <view class="tab-item {{activeStatus === item.value ? 'active' : ''}}"
+          wx:for="{{tabs}}" wx:key="value"
+          bindtap="switchTab" data-value="{{item.value}}">{{item.label}}</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <scroll-view scroll-y class="list-scroll" bindscrolltolower="loadMore" refresher-enabled="{{true}}" bindrefresherrefresh="onRefresh" refresher-triggered="{{refreshing}}">
+
+    <view class="record-list" wx:if="{{records.length > 0}}">
+      <view
+        class="record-card"
+        wx:for="{{records}}"
+        wx:key="afterSaleId"
+        bindtap="goDetail"
+        data-id="{{item.afterSaleId}}"
+      >
+        <view class="record-header">
+          <text class="record-type">{{item.serviceTypeName || item.type}}</text>
+          <text class="record-status status-{{item.serviceStatus}}">{{item.serviceStatusName || item.status}}</text>
+        </view>
+
+        <view class="record-body">
+          <view class="record-row">
+            <text class="row-label">售后单号</text>
+            <text class="row-val">{{item.afterSaleNo}}</text>
+          </view>
+          <view class="record-row">
+            <text class="row-label">订单号</text>
+            <text class="row-val">{{item.orderNo}}</text>
+          </view>
+          <view class="record-row" wx:if="{{item.serviceReason}}">
+            <text class="row-label">申请原因</text>
+            <text class="row-val">{{item.serviceReason}}</text>
+          </view>
+          <view class="record-row">
+            <text class="row-label">申请时间</text>
+            <text class="row-val">{{item.createTime}}</text>
+          </view>
+        </view>
+
+        <view class="record-footer">
+          <view
+            class="cancel-btn"
+            wx:if="{{item.serviceStatus === 0}}"
+            catchtap="cancelApply"
+            data-id="{{item.afterSaleId}}"
+          >撤销申请</view>
+          <text class="detail-link">查看详情 ›</text>
+        </view>
+
+      </view>
+    </view>
+
+    <view class="load-more" wx:if="{{loadingMore}}"><text>加载中...</text></view>
+    <view class="no-more" wx:elif="{{!hasMore && records.length > 0}}"><text>— 没有更多了 —</text></view>
+
+    <view class="empty-state" wx:if="{{!loading && records.length === 0}}">
+      <text class="empty-icon">📋</text>
+      <text class="empty-text">暂无售后记录</text>
+      <view class="go-order-btn" bindtap="goOrders">查看我的订单</view>
+    </view>
+
+    <view class="loading-state" wx:if="{{loading && records.length === 0}}">
+      <view class="sk-item" wx:for="{{[1,2,3]}}" wx:key="*this"></view>
+    </view>
+
+  </scroll-view>
+
+</view>

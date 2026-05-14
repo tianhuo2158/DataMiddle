@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "Share Products",
+  "navigationBarBackgroundColor": "#52b26b",
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": false,
+  "usingComponents": {}
+}

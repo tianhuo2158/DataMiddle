@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.platform.module.system.mapper.SysDeptMapper">
+
+    <!-- 根据部门编码查询部门 -->
+    <select id="selectByDeptCode" resultType="com.platform.module.system.entity.SysDept">
+        SELECT * FROM sys_dept
+        WHERE dept_code = #{deptCode}
+          AND is_deleted = 0
+    </select>
+
+    <!-- 查询部门树（所有启用的部门） -->
+    <select id="selectDeptTree" resultType="com.platform.module.system.entity.SysDept">
+        SELECT * FROM sys_dept
+        WHERE status = 1
+          AND is_deleted = 0
+        ORDER BY sort_order ASC, id ASC
+    </select>
+
+    <!-- 查询子部门ID列表（递归查询，包含自己） -->
+    <select id="selectChildDeptIds" resultType="java.lang.Long">
+        WITH RECURSIVE dept_tree AS (
+            SELECT id FROM sys_dept WHERE id = #{deptId} AND is_deleted = 0
+            UNION ALL
+            SELECT d.id FROM sys_dept d
+            INNER JOIN dept_tree dt ON d.parent_id = dt.id
+            WHERE d.is_deleted = 0
+        )
+        SELECT id FROM dept_tree
+    </select>
+
+</mapper>

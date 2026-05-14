@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.platform.module.mall.mapper.MemberBehaviorLogMapper">
+
+    <insert id="batchInsert" parameterType="java.util.List">
+        INSERT INTO member_behavior_log
+        (member_id, behavior_type, target_type, target_id, target_name,
+         page_path, ref_page, stay_seconds, amount, product_category,
+         device_id, channel, store_id, ext_data, behavior_time, create_time, is_deleted)
+        VALUES
+        <foreach collection="list" item="item" separator=",">
+            (#{item.memberId}, #{item.behaviorType}, #{item.targetType}, #{item.targetId}, #{item.targetName},
+             #{item.pagePath}, #{item.refPage}, #{item.staySeconds}, #{item.amount}, #{item.productCategory},
+             #{item.deviceId}, #{item.channel}, #{item.storeId}, #{item.extData},
+             #{item.behaviorTime}, NOW(), 0)
+        </foreach>
+    </insert>
+
+</mapper>

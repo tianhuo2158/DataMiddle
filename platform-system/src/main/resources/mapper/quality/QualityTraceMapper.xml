@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.platform.module.quality.mapper.QualityTraceMapper">
+    
+    <!-- 根据批次号查询质量追溯 -->
+    <select id="selectByBatchNo" resultType="com.platform.module.quality.entity.QualityTrace">
+        SELECT *
+        FROM tb_quality_trace
+        WHERE batch_no = #{batchNo}
+        ORDER BY operation_time DESC
+    </select>
+    
+    <!-- 根据商品查询质量追溯 -->
+    <select id="selectByProduct" resultType="com.platform.module.quality.entity.QualityTrace">
+        SELECT *
+        FROM tb_quality_trace
+        WHERE product_id = #{productId}
+        ORDER BY operation_time DESC
+    </select>
+    
+</mapper>

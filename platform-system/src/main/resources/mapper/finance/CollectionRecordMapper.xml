@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.platform.module.finance.mapper.CollectionRecordMapper">
+
+    <resultMap id="BaseResultMap" type="com.platform.module.finance.entity.CollectionRecord">
+        <id     column="id"                property="id" />
+        <result column="collection_no"     property="collectionNo" />
+        <result column="ar_id"             property="arId" />
+        <result column="ar_no"             property="arNo" />
+        <result column="customer_id"       property="customerId" />
+        <result column="customer_name"     property="customerName" />
+        <result column="collection_amount" property="collectionAmount" />
+        <result column="collection_date"   property="collectionDate" />
+        <result column="payment_method"    property="paymentMethod" />
+        <result column="bank_name"         property="bankName" />
+        <result column="bank_account"      property="bankAccount" />
+        <result column="transaction_no"    property="transactionNo" />
+        <result column="remark"            property="remark" />
+        <result column="create_by"         property="createBy" />
+        <result column="create_time"       property="createTime" />
+        <result column="update_by"         property="updateBy" />
+        <result column="update_time"       property="updateTime" />
+        <result column="is_deleted"        property="isDeleted" />
+    </resultMap>
+
+    <!-- 按应收账款ID查询收款记录 -->
+    <select id="selectByArId" resultMap="BaseResultMap">
+        SELECT *
+        FROM tb_collection_record
+        WHERE ar_id = #{arId}
+          AND is_deleted = 0
+        ORDER BY collection_date DESC, create_time DESC
+    </select>
+
+</mapper>

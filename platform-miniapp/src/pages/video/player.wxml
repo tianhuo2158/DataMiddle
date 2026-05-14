@@ -1,0 +1,115 @@
+<!-- pages/video/player.wxml -->
+<view class="page">
+
+  <!-- 视频播放器 -->
+  <view class="video-wrap">
+    <video
+      id="mainVideo"
+      class="main-video"
+      src="{{videoUrl}}"
+      muted="{{muted}}"
+      show-play-btn
+      show-center-play-btn
+      show-mute-btn
+      enable-progress-gesture
+      bindplay="onVideoPlay"
+      bindpause="onVideoPause"
+      bindended="onVideoEnded"
+      binderror="onVideoError"
+      bindloadedmetadata="onVideoReady"
+      bindfullscreenchange="onVideoFullscreenChange"
+      object-fit="contain"
+      poster="{{videoInfo.cover || ''}}"
+      show-fullscreen-btn
+      show-casting-button="{{false}}"
+    ></video>
+
+    <!-- 无URL占位 -->
+    <view class="video-placeholder" wx:if="{{!videoUrl}}">
+      <view class="placeholder-icon">▶</view>
+      <view class="placeholder-text">视频正在准备中，敬请期待</view>
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-bar" wx:if="{{loading && videoUrl}}">
+    <view class="loading-spin"></view>
+    <text class="loading-txt">加载中...</text>
+  </view>
+
+  <!-- 视频信息 -->
+  <view class="video-info-wrap" wx:if="{{videoInfo}}">
+    <view class="video-title">{{videoInfo.title}}</view>
+    <view class="video-meta" wx:if="{{videoInfo.viewCount}}">
+      <text class="meta-item">播放 {{videoInfo.viewCount}}</text>
+    </view>
+
+    <!-- 互动栏 -->
+    <view class="action-bar">
+      <view class="action-item {{liked ? 'action-active' : ''}}" bindtap="onLike">
+        <view class="action-icon">{{liked ? '❤️' : '🤍'}}</view>
+        <text class="action-count">{{likeCount > 0 ? likeCount : '点赞'}}</text>
+      </view>
+      <view class="action-item {{collected ? 'action-active' : ''}}" bindtap="onCollect">
+        <view class="action-icon">{{collected ? '⭐' : '☆'}}</view>
+        <text class="action-count">收藏</text>
+      </view>
+      <button class="action-item share-btn" open-type="share">
+        <view class="action-icon">↗</view>
+        <text class="action-count">分享</text>
+      </button>
+    </view>
+
+    <!-- 描述 -->
+    <view class="video-desc" wx:if="{{videoInfo.desc}}">
+      <text>{{videoInfo.desc}}</text>
+    </view>
+  </view>
+
+  <!-- 关联商品 -->
+  <view class="product-card-wrap" wx:if="{{videoInfo && videoInfo.productId}}">
+    <view class="section-title">本期商品</view>
+    <view class="product-card" bindtap="goProduct" data-id="{{videoInfo.productId}}">
+      <image
+        class="product-img"
+        src="{{videoInfo.productImage || '/images/default-product.png'}}"
+        mode="aspectFill"
+      ></image>
+      <view class="product-info">
+        <view class="product-name">{{videoInfo.productName}}</view>
+        <view class="product-price">¥{{videoInfo.productPrice}}</view>
+      </view>
+      <view class="product-buy-btn">去购买</view>
+    </view>
+  </view>
+
+  <!-- 相关视频推荐 -->
+  <view class="related-wrap" wx:if="{{relatedList.length > 0}}">
+    <view class="section-title">相关推荐</view>
+    <view class="related-list">
+      <view
+        class="related-item"
+        wx:for="{{relatedList}}"
+        wx:key="id"
+        bindtap="goRelated"
+        data-item="{{item}}"
+      >
+        <view class="related-thumb-wrap">
+          <image
+            class="related-thumb"
+            src="{{item.cover || '/images/default-product.png'}}"
+            mode="aspectFill"
+            lazy-load
+          ></image>
+          <view class="related-play">▶</view>
+        </view>
+        <view class="related-info">
+          <view class="related-title">{{item.title}}</view>
+          <view class="related-price" wx:if="{{item.price}}">¥{{item.price}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

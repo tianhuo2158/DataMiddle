@@ -1,0 +1,154 @@
+<!-- pages/presale/order-detail.wxml -->
+<view class="page" wx:if="{{!loading}}">
+
+  <!-- 状态头部 -->
+  <view class="status-header {{order.isCancelled ? 'status-cancelled' : (order.isRefunding ? 'status-refunding' : (order.status === 'PENDING_BALANCE' ? 'status-balance' : 'status-active'))}}">
+    <view class="status-icon">
+      <text wx:if="{{order.isCancelled}}">✕</text>
+      <text wx:elif="{{order.isRefunding}}">↩</text>
+      <text wx:elif="{{order.status === 'COMPLETED'}}">✓</text>
+      <text wx:elif="{{order.status === 'PENDING_BALANCE'}}">¥</text>
+      <text wx:else>…</text>
+    </view>
+    <view class="status-text">{{order.statusText}}</view>
+    <view class="status-sub" wx:if="{{order.status === 'PENDING_BALANCE' && order.balanceDeadline}}">
+      请在 {{order.balanceDeadline}} 前支付尾款 ¥{{order.balanceAmount}}
+    </view>
+    <view class="status-sub" wx:elif="{{order.status === 'SHIPPING' && order.estimatedDelivery}}">
+      预计到货：{{order.estimatedDelivery}}
+    </view>
+    <view class="status-sub" wx:elif="{{order.isCancelled && order.cancelReason}}">
+      取消原因：{{order.cancelReason}}
+    </view>
+    <view class="status-sub" wx:elif="{{order.isRefunding && order.refundRemark}}">
+      退款说明：{{order.refundRemark}}
+    </view>
+  </view>
+
+  <!-- 进度条（正向流程状态才显示） -->
+  <view class="step-wrap" wx:if="{{!order.isCancelled && !order.isRefunding}}">
+    <view
+      class="step-item {{order.currentStep >= item.index ? 'step-done' : ''}} {{order.currentStep === item.index ? 'step-current' : ''}}"
+      wx:for="{{steps}}"
+      wx:key="index"
+    >
+      <view class="step-dot"></view>
+      <view class="step-line" wx:if="{{item.index < steps.length - 1}}"></view>
+      <view class="step-label">{{item.label}}</view>
+    </view>
+  </view>
+
+  <!-- 商品信息 -->
+  <view class="section">
+    <view class="section-title">预售商品</view>
+    <view class="product-row">
+      <view class="prod-img-wrap">
+        <image wx:if="{{order.coverImage}}" class="prod-img" src="{{order.coverImage}}" mode="aspectFill"/>
+        <view wx:else class="prod-img-ph">
+          <view class="ph-inner"></view>
+        </view>
+      </view>
+      <view class="prod-info">
+        <view class="prod-name">{{order.activityName}}</view>
+        <view class="prod-spec">规格：{{order.specification}}</view>
+        <view class="prod-qty">x{{order.quantity}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 费用明细 -->
+  <view class="section">
+    <view class="section-title">费用明细</view>
+    <view class="fee-row">
+      <text class="fee-label">单价</text>
+      <text class="fee-val">¥{{order.unitPrice}}</text>
+    </view>
+    <view class="fee-row">
+      <text class="fee-label">定金</text>
+      <text class="fee-val">¥{{order.depositAmount}}</text>
+    </view>
+    <view class="fee-row">
+      <text class="fee-label">尾款</text>
+      <text class="fee-val">¥{{order.balanceAmount}}</text>
+    </view>
+    <view class="fee-row total-row">
+      <text class="fee-label">合计</text>
+      <text class="fee-total">¥{{order.totalAmount}} × {{order.quantity}}</text>
+    </view>
+  </view>
+
+  <!-- 收货信息 -->
+  <view class="section" wx:if="{{order.receiverName || order.receiverAddress}}">
+    <view class="section-title">收货信息</view>
+    <view class="address-row">
+      <view class="address-person">
+        <text class="addr-name">{{order.receiverName}}</text>
+        <text class="addr-phone">{{order.receiverPhone}}</text>
+      </view>
+      <view class="addr-detail">{{order.receiverAddress || '暂未填写'}}</view>
+    </view>
+  </view>
+
+  <!-- 物流信息 -->
+  <view class="section" wx:if="{{order.trackingNo}}">
+    <view class="section-title">物流信息</view>
+    <view class="logistics-row">
+      <text class="logistics-label">快递公司</text>
+      <text class="logistics-val">{{order.logisticsCompany || '待分配'}}</text>
+    </view>
+    <view class="logistics-row">
+      <text class="logistics-label">快递单号</text>
+      <view class="logistics-no-wrap">
+        <text class="logistics-val">{{order.trackingNo}}</text>
+        <view class="copy-btn" bindtap="copyTrackingNo">复制</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 订单信息 -->
+  <view class="section">
+    <view class="section-title">订单信息</view>
+    <view class="info-row">
+      <text class="info-label">订单号</text>
+      <view class="info-val-wrap">
+        <text class="info-val">{{order.orderNo}}</text>
+        <view class="copy-btn" bindtap="copyOrderNo">复制</view>
+      </view>
+    </view>
+    <view class="info-row">
+      <text class="info-label">下单时间</text>
+      <text class="info-val">{{order.createTime}}</text>
+    </view>
+    <view class="info-row" wx:if="{{order.depositPayTime}}">
+      <text class="info-label">定金支付</text>
+      <text class="info-val">{{order.depositPayTime}}</text>
+    </view>
+    <view class="info-row" wx:if="{{order.balancePayTime}}">
+      <text class="info-label">尾款支付</text>
+      <text class="info-val">{{order.balancePayTime}}</text>
+    </view>
+  </view>
+
+  <!-- 底部操作区 -->
+  <view class="bottom-bar" wx:if="{{order.showPayBalance || order.showCancel}}">
+    <view
+      class="btn-cancel"
+      wx:if="{{order.showCancel}}"
+      bindtap="cancelOrder"
+    >取消订单</view>
+    <button
+      class="btn-pay {{order.status === 'PENDING_BALANCE' ? 'btn-pay-balance' : ''}}"
+      wx:if="{{order.showPayBalance}}"
+      bindtap="payBalance"
+      loading="{{submitting}}"
+    >立即付尾款 ¥{{order.balanceAmount}}</button>
+  </view>
+
+  <view class="safe-bottom" wx:if="{{!order.showPayBalance && !order.showCancel}}"></view>
+</view>
+
+<!-- 加载中 -->
+<view class="loading-page" wx:if="{{loading}}">
+  <view class="loading-spin"></view>
+  <view class="loading-txt">加载中...</view>
+</view>

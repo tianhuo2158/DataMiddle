@@ -1,0 +1,66 @@
+<!-- pages/member/sign.wxml -->
+<view class="container">
+
+  <!-- 顶部统计 -->
+  <view class="sign-header">
+    <view class="header-stat">
+      <text class="stat-num">{{signInfo.continuousDays || 0}}</text>
+      <text class="stat-label">连续签到(天)</text>
+    </view>
+    <view class="header-divider"></view>
+    <view class="header-stat">
+      <text class="stat-num">{{signInfo.totalSignDays || 0}}</text>
+      <text class="stat-label">累计签到(天)</text>
+    </view>
+    <view class="header-divider"></view>
+    <view class="header-stat">
+      <text class="stat-num">{{signInfo.todayPoints || 10}}</text>
+      <text class="stat-label">今日可得(分)</text>
+    </view>
+  </view>
+
+  <!-- 签到奖励进度 -->
+  <view class="reward-card">
+    <view class="reward-title">连续签到奖励</view>
+    <view class="reward-steps">
+      <view class="reward-step {{signInfo.continuousDays >= item.days ? 'done' : (signInfo.continuousDays === item.days - 1 ? 'next' : '')}}"
+        wx:for="{{rewardSteps}}" wx:key="days">
+        <view class="step-circle">
+          <text wx:if="{{signInfo.continuousDays >= item.days}}">✓</text>
+          <text wx:else>{{item.days}}</text>
+        </view>
+        <text class="step-label">+{{item.points}}</text>
+        <text class="step-day">第{{item.days}}天</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 本月签到日历 -->
+  <view class="calendar-card">
+    <view class="calendar-header">
+      <text class="calendar-title">{{currentYear}}年{{currentMonth}}月</text>
+    </view>
+    <view class="week-header">
+      <text class="week-day" wx:for="{{weekDays}}" wx:key="*this">{{item}}</text>
+    </view>
+    <view class="calendar-grid">
+      <view class="calendar-day {{item.type}} {{item.signed ? 'signed' : ''}} {{item.isToday ? 'today' : ''}}"
+        wx:for="{{calendarDays}}" wx:key="date">
+        <text class="day-num" wx:if="{{item.day > 0}}">{{item.day}}</text>
+        <view class="sign-dot" wx:if="{{item.signed}}"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 签到按钮 -->
+  <view class="sign-btn-wrap">
+    <view class="sign-btn {{signed ? 'signed' : ''}} {{loading ? 'loading' : ''}}" bindtap="doSign">
+      <text wx:if="{{loading}}">处理中...</text>
+      <text wx:elif="{{signed}}">✓ 今日已签到</text>
+      <text wx:else>签到 +{{signInfo.todayPoints || 10}}积分</text>
+    </view>
+    <text class="sign-tip" wx:if="{{!signed}}">连续签到可获得额外积分奖励</text>
+    <text class="sign-tip done" wx:else>明天再来签到，保持连续记录</text>
+  </view>
+
+</view>

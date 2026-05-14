@@ -1,0 +1,36 @@
+<!-- 兑换礼品卡 -->
+<view class="page">
+  <view class="page-header">
+    <view class="xi-giftcard xi-lg xi-dark"><view class="gc-box"></view><view class="gc-lid"></view><view class="gc-bow"></view><view class="gc-bowh"></view><view class="gc-line"></view></view>
+    <text class="page-title">兑换礼品卡</text>
+    <text class="page-sub">输入礼品卡码，即可充值到账户</text>
+  </view>
+
+  <view class="input-card">
+    <text class="input-label">礼品卡号</text>
+    <input class="gift-input" placeholder="请输入礼品卡号" value="{{cardNo}}" bindinput="onCardNoInput" maxlength="32"/>
+    <text class="input-label" style="margin-top:32rpx;">兑换密码</text>
+    <input class="gift-input" placeholder="请输入兑换密码" password value="{{cardPwd}}" bindinput="onCardPwdInput" maxlength="16"/>
+  </view>
+
+  <view class="redeem-btn" bindtap="redeemCard">立即兑换</view>
+
+  <view class="my-cards-section">
+    <text class="sec-title">我的礼品卡</text>
+    <view wx:if="{{cardList.length > 0}}">
+      <view class="card-item" wx:for="{{cardList}}" wx:key="id">
+        <view class="card-inner">
+          <text class="card-amount">¥{{item.amount}}</text>
+          <text class="card-expire">有效期至 {{item.expireDate}}</text>
+        </view>
+        <view class="card-status {{item.status === 'ACTIVE' ? 'st-active' : 'st-used'}}">
+          <text>{{item.status === 'ACTIVE' ? '可用' : '已用'}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="empty-state" wx:elif="{{!loading}}">
+      <text class="empty-tip">暂无礼品卡</text>
+    </view>
+  </view>
+  <view class="safe-bottom"></view>
+</view>

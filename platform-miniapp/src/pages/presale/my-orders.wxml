@@ -1,0 +1,82 @@
+<!-- 我的预售订单 - 小巴依 水墨黑白主题 -->
+<view class="page">
+
+  <!-- 状态Tab -->
+  <view class="tab-bar">
+    <view class="tab-item {{activeTab === 'all' ? 'tab-active' : ''}}" bindtap="switchTab" data-tab="all">全部</view>
+    <view class="tab-item {{activeTab === 'deposit_paid' ? 'tab-active' : ''}}" bindtap="switchTab" data-tab="deposit_paid">已付定金</view>
+    <view class="tab-item {{activeTab === 'tail_pending' ? 'tab-active' : ''}}" bindtap="switchTab" data-tab="tail_pending">待付尾款</view>
+    <view class="tab-item {{activeTab === 'completed' ? 'tab-active' : ''}}" bindtap="switchTab" data-tab="completed">已完成</view>
+  </view>
+
+  <!-- 订单列表 -->
+  <view class="order-list">
+
+    <!-- 空状态 -->
+    <view wx:if="{{orderList.length === 0}}" class="state-box">
+      <view class="empty-icon">
+        <view class="empty-circle"></view>
+        <view class="empty-cross-h"></view>
+        <view class="empty-cross-v"></view>
+      </view>
+      <text class="state-txt">暂无预售订单</text>
+      <view class="go-presale-btn" bindtap="goPresaleList">
+        <text>去看看预售活动</text>
+      </view>
+    </view>
+
+    <!-- 订单卡片 -->
+    <view
+      class="order-card"
+      wx:for="{{orderList}}"
+      wx:key="id"
+      bindtap="goOrderDetail"
+      data-id="{{item.id}}"
+    >
+      <!-- 卡片顶部 -->
+      <view class="order-card-head">
+        <text class="order-no">订单号：{{item.orderNo}}</text>
+        <text class="order-status order-status-{{item.statusKey}}">{{item.statusText}}</text>
+      </view>
+
+      <!-- 商品信息 -->
+      <view class="order-prod-row">
+        <view class="order-prod-img-wrap">
+          <image wx:if="{{item.coverImage}}" class="order-prod-img" src="{{item.coverImage}}" mode="aspectFill"/>
+          <view wx:else class="order-prod-img-ph">
+            <view class="ph-dot"></view>
+          </view>
+        </view>
+        <view class="order-prod-info">
+          <text class="order-prod-name">{{item.activityName}}</text>
+          <text class="order-prod-spec">预计 {{item.deliveryDate}} 发货</text>
+          <view class="order-price-row">
+            <text class="order-price-deposit">定金 ¥{{item.depositAmount}}</text>
+            <text class="order-price-total">共 ¥{{item.presalePrice}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 操作区 -->
+      <view class="order-actions" wx:if="{{item.statusKey === 'tail_pending'}}">
+        <view class="action-deadline">
+          <text class="deadline-label">尾款截止</text>
+          <text class="deadline-val">{{item.tailPayDeadline}}</text>
+        </view>
+        <view class="action-btn" catchtap="payTail" data-id="{{item.id}}">
+          <text>付尾款 ¥{{item.balanceAmount}}</text>
+        </view>
+      </view>
+
+      <!-- 物流信息（已发货） -->
+      <view class="order-logistics" wx:if="{{item.statusKey === 'shipped' || item.statusKey === 'completed'}}">
+        <view class="logistics-dot"></view>
+        <text class="logistics-txt">{{item.logisticsInfo}}</text>
+      </view>
+
+    </view>
+
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

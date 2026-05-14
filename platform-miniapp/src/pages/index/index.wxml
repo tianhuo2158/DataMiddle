@@ -1,0 +1,133 @@
+<!-- 首页 - 小巴依 水墨黑白主题 -->
+<view class="page">
+
+  <!-- 顶部品牌区（全宽居中，无按钮） -->
+  <view class="header">
+    <view class="brand-block">
+      <image class="logo-img" src="/static/logo.jpg" mode="aspectFit"/>
+      <image class="fence-img" src="/static/cao.png" mode="aspectFit"/>
+    </view>
+  </view>
+
+  <!-- 功能入口 - 服务 / 产品 -->
+  <view class="func-grid">
+    <view class="func-card" bindtap="goCategory">
+      <text class="func-en">精选服务</text>
+      <text class="func-zh">服务</text>
+      <text class="func-desc">用心服务，只为满意</text>
+    </view>
+    <view class="func-divider"></view>
+    <view class="func-card" bindtap="goCategory">
+      <text class="func-en">精品产品</text>
+      <text class="func-zh">产品</text>
+      <text class="func-desc">一键纵览全系产品</text>
+    </view>
+  </view>
+
+  <!-- 配送方式 -->
+  <view class="delivery-grid">
+    <!-- 全国发货：小货车 -->
+    <view class="delivery-card" bindtap="goCategoryNational">
+      <text class="delivery-title">全国发货</text>
+      <view class="delivery-icon-wrap">
+        <view class="truck-box">
+          <!-- 车厢主体 -->
+          <view class="tk-cargo"></view>
+          <!-- 驾驶室 -->
+          <view class="tk-cab"></view>
+          <!-- 挡风玻璃 -->
+          <view class="tk-window"></view>
+          <!-- 车厢门缝线 -->
+          <view class="tk-door-line"></view>
+          <!-- 底盘 -->
+          <view class="tk-chassis"></view>
+          <!-- 车轮后 -->
+          <view class="tk-wheel tk-wl"></view>
+          <view class="tk-wheel-in tk-wli"></view>
+          <!-- 车轮前 -->
+          <view class="tk-wheel tk-wr"></view>
+          <view class="tk-wheel-in tk-wri"></view>
+          <!-- 车头灯 -->
+          <view class="tk-light"></view>
+          <!-- 排气管 -->
+          <view class="tk-exhaust"></view>
+        </view>
+      </view>
+      <text class="delivery-desc">全国顺丰发货</text>
+    </view>
+    <!-- 同城到店/到家：外卖电动车 -->
+    <view class="delivery-card" bindtap="goCategoryLocal">
+      <text class="delivery-title">同城到店/到家</text>
+      <view class="delivery-icon-wrap">
+        <view class="ebike-box">
+          <!-- 车架主体 -->
+          <view class="eb-frame"></view>
+          <!-- 车头管 -->
+          <view class="eb-fork"></view>
+          <!-- 车把 -->
+          <view class="eb-handle"></view>
+          <!-- 车座 -->
+          <view class="eb-seat"></view>
+          <!-- 脚踏板 -->
+          <view class="eb-pedal"></view>
+          <!-- 电池/车身中段 -->
+          <view class="eb-battery"></view>
+          <!-- 外卖保温箱 -->
+          <view class="eb-bag"></view>
+          <!-- 箱上logo线 -->
+          <view class="eb-bag-line"></view>
+          <!-- 车轮前 -->
+          <view class="eb-wheel eb-wf"></view>
+          <view class="eb-wheel-in eb-wfi"></view>
+          <!-- 车轮后 -->
+          <view class="eb-wheel eb-wr"></view>
+          <view class="eb-wheel-in eb-wri"></view>
+          <!-- 骑手身体 -->
+          <view class="eb-rider-body"></view>
+          <!-- 骑手头盔 -->
+          <view class="eb-helmet"></view>
+          <!-- 头盔遮阳沿 -->
+          <view class="eb-visor"></view>
+        </view>
+      </view>
+      <text class="delivery-desc">同城专享 到店到家</text>
+    </view>
+  </view>
+
+  <!-- 预售专区入口 -->
+  <view class="presale-banner" bindtap="goPresale">
+    <view class="presale-left">
+      <text class="presale-en">预售专享</text>
+      <text class="presale-zh">预售专区</text>
+      <text class="presale-desc">先人一步 · 锁定心仪好物</text>
+    </view>
+    <view class="presale-right">
+      <view class="presale-sheep">
+        <view class="ps-body"></view>
+        <view class="ps-head"></view>
+        <view class="ps-ear-l"></view>
+        <view class="ps-ear-r"></view>
+        <view class="ps-leg ps-leg1"></view>
+        <view class="ps-leg ps-leg2"></view>
+        <view class="ps-leg ps-leg3"></view>
+        <view class="ps-leg ps-leg4"></view>
+      </view>
+      <text class="presale-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 秒杀专区入口 -->
+  <view class="seckill-banner" bindtap="goSeckill">
+    <view class="seckill-left">
+      <text class="seckill-en">FLASH SALE</text>
+      <text class="seckill-zh">限时秒杀</text>
+      <text class="seckill-desc">超低折扣 · 限时抢购</text>
+    </view>
+    <view class="seckill-right">
+      <view class="seckill-flame">🔥</view>
+      <text class="seckill-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

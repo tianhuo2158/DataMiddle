@@ -1,0 +1,106 @@
+package com.platform.module.mall.dto;
+
+import lombok.Data;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+/**
+ * 积分兑换记录VO
+ *
+ * @author Platform
+ * @date 2026-02-07
+ */
+@Data
+public class PointsExchangeVO {
+    
+    /**
+     * 兑换单ID
+     */
+    private Long id;
+    
+    /**
+     * 兑换单号
+     */
+    private String exchangeNo;
+    
+    /**
+     * 商品ID
+     */
+    private Long productId;
+    
+    /**
+     * 商品编号
+     */
+    private String productCode;
+    
+    /**
+     * 商品名称
+     */
+    private String productName;
+    
+    /**
+     * 商品图片
+     */
+    private String productImage;
+    
+    /**
+     * 消耗积分
+     */
+    private Integer pointsConsumed;
+    
+    /**
+     * 兑换状态（1-待发货 2-已发货 3-已完成 4-已取消）
+     */
+    private Integer status;
+    
+    /**
+     * 状态文本
+     */
+    private String statusText;
+    
+    /**
+     * 兑换时间
+     */
+    private LocalDateTime exchangeTime;
+    
+    /**
+     * 发货时间
+     */
+    private LocalDateTime deliveryTime;
+    
+    /**
+     * 完成时间
+     */
+    private LocalDateTime completeTime;
+    
+    /**
+     * 取消时间
+     */
+    private LocalDateTime cancelTime;
+    
+    /**
+     * 取消原因
+     */
+    private String cancelReason;
+    
+    /**
+     * 收货人
+     */
+    private String receiverName;
+    
+    /**
+     * 联系电话
+     */
+    private String receiverPhone;
+    
+    /**
+     * 收货地址
+     */
+    private String receiverAddress;
+    
+    /**
+     * 备注
+     */
+    private String remark;
+}

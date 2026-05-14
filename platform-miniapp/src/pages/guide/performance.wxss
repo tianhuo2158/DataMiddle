@@ -1,0 +1,234 @@
+/* 导购员业绩详情页样式 */
+.page { background: #F5F5F5; min-height: 100vh; }
+
+/* ===== 顶部 Header ===== */
+.header {
+  background: linear-gradient(135deg, #2d7a45 0%, #52b26b 100%);
+  padding: 36rpx 32rpx 48rpx;
+  text-align: center;
+}
+.hd-name {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 8rpx;
+}
+.hd-store {
+  font-size: 24rpx;
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 28rpx;
+}
+.hd-summary {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255,255,255,0.15);
+  border-radius: 16rpx;
+  padding: 24rpx 0;
+  gap: 0;
+}
+.hds-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6rpx;
+}
+.hds-num {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #fff;
+}
+.hds-label {
+  font-size: 22rpx;
+  color: rgba(255,255,255,0.8);
+}
+.hds-div {
+  width: 1rpx;
+  height: 50rpx;
+  background: rgba(255,255,255,0.3);
+}
+
+/* ===== 六格统计 ===== */
+.stat-grid-card {
+  background: #fff;
+  margin: -16rpx 0 0;
+  border-radius: 20rpx 20rpx 0 0;
+  padding: 32rpx 16rpx;
+  display: flex;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 2;
+}
+.sg-item {
+  width: 33.33%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16rpx 0;
+  gap: 6rpx;
+}
+.sg-num {
+  font-size: 34rpx;
+  font-weight: 700;
+}
+.sg-num.today { color: #f5820a; }
+.sg-num.week  { color: #4b7cf3; }
+.sg-num.month { color: #52b26b; }
+.sg-label {
+  font-size: 22rpx;
+  color: #999;
+}
+
+/* ===== 通用卡片 ===== */
+.section-card {
+  background: #fff;
+  margin-top: 16rpx;
+  padding: 32rpx;
+}
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+.section-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #111;
+}
+.section-sub {
+  font-size: 24rpx;
+  color: #aaa;
+}
+
+/* ===== 趋势图 ===== */
+.tab-switch {
+  display: flex;
+  border: 1rpx solid #e0e0e0;
+  border-radius: 8rpx;
+  overflow: hidden;
+}
+.tab-item {
+  font-size: 24rpx;
+  color: #666;
+  padding: 6rpx 20rpx;
+}
+.tab-active {
+  background: #52b26b;
+  color: #fff;
+}
+
+.trend-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  height: 220rpx;
+  padding-bottom: 40rpx;
+  position: relative;
+}
+.bar-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+.bar-amount {
+  font-size: 18rpx;
+  color: #aaa;
+  margin-bottom: 4rpx;
+  height: 22rpx;
+  overflow: hidden;
+}
+.bar-wrap {
+  width: 24rpx;
+  display: flex;
+  align-items: flex-end;
+}
+.bar-fill {
+  width: 24rpx;
+  background: #c8e6ce;
+  border-radius: 4rpx 4rpx 0 0;
+  min-height: 4rpx;
+  transition: height 0.3s;
+}
+.bar-highlight { background: #52b26b; }
+.bar-label {
+  font-size: 20rpx;
+  color: #999;
+  margin-top: 6rpx;
+}
+
+.empty-hint { padding: 40rpx 0; text-align: center; }
+.empty-text { font-size: 26rpx; color: #bbb; }
+
+/* ===== 商品排行 ===== */
+.rank-item {
+  display: flex;
+  align-items: center;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #F5F5F5;
+  gap: 16rpx;
+}
+.rank-item:last-child { border-bottom: none; }
+.rank-no {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  background: #e0e0e0;
+  color: #666;
+  font-size: 22rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.rank-top { background: #52b26b; color: #fff; }
+.rank-name {
+  flex: 1;
+  font-size: 26rpx;
+  color: #222;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rank-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4rpx;
+  flex-shrink: 0;
+}
+.rank-amount {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #e44;
+}
+.rank-count {
+  font-size: 22rpx;
+  color: #999;
+}
+
+/* ===== 近期订单 ===== */
+.order-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #F5F5F5;
+}
+.order-row:last-child { border-bottom: none; }
+.order-row-left { flex: 1; }
+.or-no { font-size: 26rpx; color: #222; display: block; margin-bottom: 6rpx; }
+.or-time { font-size: 22rpx; color: #999; }
+.order-row-right { text-align: right; }
+.or-amount { font-size: 28rpx; font-weight: 700; color: #e44; display: block; margin-bottom: 6rpx; }
+.or-status { font-size: 22rpx; }
+.st-pending { color: #f5820a; }
+.st-paid    { color: #4b7cf3; }
+.st-shipped { color: #52b26b; }
+.st-done    { color: #999; }
+.st-cancel  { color: #ccc; }
+
+.safe-bottom { height: 60rpx; }

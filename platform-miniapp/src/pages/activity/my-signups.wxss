@@ -1,0 +1,114 @@
+/* pages/activity/my-signups.wxss */
+page { background: #F5F5F5; }
+.page { min-height: 100vh; background: #F5F5F5; padding: 16rpx; }
+
+/* 骨架 */
+.sk-list {}
+.sk-card {
+  height: 200rpx;
+  background: #eee;
+  border-radius: 12rpx;
+  margin-bottom: 16rpx;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+/* 记录卡片 */
+.record-card {
+  background: #fff;
+  border-radius: 12rpx;
+  margin-bottom: 16rpx;
+  overflow: hidden;
+}
+.rc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 28rpx 16rpx;
+  border-bottom: 1rpx solid #F5F5F5;
+}
+.rc-name { font-size: 30rpx; font-weight: 600; color: #222; flex: 1; margin-right: 16rpx; }
+.rc-status { font-size: 26rpx; font-weight: 600; flex-shrink: 0; }
+
+.rc-body { padding: 8rpx 28rpx 16rpx; }
+.rc-row {
+  display: flex;
+  align-items: flex-start;
+  padding: 10rpx 0;
+  border-bottom: 1rpx solid #F5F5F5;
+}
+.rc-row:last-child { border-bottom: none; }
+.rc-label { width: 120rpx; font-size: 26rpx; color: #999; flex-shrink: 0; padding-top: 2rpx; }
+.rc-val { font-size: 26rpx; color: #333; flex: 1; }
+.refund-val { color: #52b26b; font-weight: 600; }
+.note-val { color: #FF9800; }
+
+/* 操作按钮 */
+.rc-actions {
+  display: flex;
+  gap: 16rpx;
+  padding: 16rpx 28rpx 24rpx;
+}
+.btn-scan, .btn-code {
+  flex: 1;
+  text-align: center;
+  padding: 18rpx 0;
+  border-radius: 40rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+.btn-scan { background: #52b26b; color: #fff; }
+.btn-code { background: #F0FBF3; color: #52b26b; border: 1rpx solid #52b26b; }
+
+/* 多退少补提示 */
+.refund-notice {
+  background: #FFF8E1;
+  padding: 14rpx 28rpx;
+}
+.refund-notice-text { font-size: 22rpx; color: #FF9800; }
+
+/* 空状态 */
+.empty-wrap {
+  display: flex; flex-direction: column; align-items: center; padding: 120rpx 0;
+}
+.empty-icon { font-size: 80rpx; margin-bottom: 24rpx; }
+.empty-text { font-size: 28rpx; color: #bbb; margin-bottom: 40rpx; }
+.btn-go {
+  background: #52b26b; color: #fff; padding: 18rpx 60rpx;
+  border-radius: 40rpx; font-size: 28rpx; font-weight: 600;
+}
+
+/* 签到弹窗 */
+.modal-mask {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.4); z-index: 100;
+}
+.checkin-modal {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  background: #fff; border-radius: 24rpx 24rpx 0 0;
+  z-index: 101;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+.checkin-modal.show { transform: translateY(0); }
+.cm-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 32rpx;
+  border-bottom: 1rpx solid #F5F5F5;
+}
+.cm-title { font-size: 30rpx; font-weight: 700; color: #222; }
+.cm-close { font-size: 28rpx; color: #999; padding: 8rpx 16rpx; }
+.cm-body { padding: 32rpx; }
+.cm-act-name { font-size: 28rpx; font-weight: 600; color: #222; display: block; margin-bottom: 12rpx; }
+.cm-tip { font-size: 24rpx; color: #999; display: block; margin-bottom: 32rpx; line-height: 1.6; }
+.cm-input {
+  width: 100%; height: 88rpx; border: 2rpx solid #E0E0E0; border-radius: 12rpx;
+  padding: 0 28rpx; font-size: 36rpx; letter-spacing: 16rpx;
+  text-align: center; box-sizing: border-box; margin-bottom: 32rpx;
+}
+.cm-submit {
+  background: #52b26b; color: #fff; text-align: center;
+  padding: 26rpx; border-radius: 50rpx; font-size: 30rpx; font-weight: 600;
+  margin-bottom: calc(20rpx + env(safe-area-inset-bottom));
+}
+.cm-submit.disabled { background: #999; }

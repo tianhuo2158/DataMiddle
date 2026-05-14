@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "查库存",
+  "navigationBarBackgroundColor": "#52b26b",
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": false,
+  "usingComponents": {}
+}

@@ -1,0 +1,198 @@
+/* 登录页样式 - 小巴依商城 精致版 */
+.page {
+  background: #FAFAF8;
+  min-height: 100vh;
+  padding: 0 60rpx;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ===== 背景装饰 ===== */
+.bg-deco {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.bg-circle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.06;
+  background: #52b26b;
+}
+.bg-c1 {
+  width: 500rpx;
+  height: 500rpx;
+  top: -160rpx;
+  right: -140rpx;
+}
+.bg-c2 {
+  width: 320rpx;
+  height: 320rpx;
+  bottom: 100rpx;
+  left: -100rpx;
+}
+
+/* ===== Logo区域 ===== */
+.logo-section {
+  padding-top: 140rpx;
+  padding-bottom: 72rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.logo-img {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 36rpx;
+  margin-bottom: 32rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.10);
+  mix-blend-mode: multiply;
+}
+
+.logo-main {
+  font-size: 52rpx;
+  font-weight: 800;
+  color: #1a1a1a;
+  letter-spacing: 6rpx;
+}
+.logo-sub {
+  font-size: 24rpx;
+  color: #aaa;
+  letter-spacing: 4rpx;
+  margin-top: 14rpx;
+}
+.logo-divider {
+  width: 48rpx;
+  height: 4rpx;
+  background: #52b26b;
+  margin-top: 28rpx;
+  border-radius: 2rpx;
+}
+
+/* ===== 正式登录模式 ===== */
+.login-tip {
+  text-align: center;
+  font-size: 26rpx;
+  color: #999;
+  margin-bottom: 52rpx;
+  line-height: 1.7;
+  position: relative;
+  z-index: 1;
+}
+
+.btn-wx-login {
+  background: #52b26b !important;
+  color: #fff !important;
+  border-radius: 16rpx !important;
+  height: 100rpx !important;
+  line-height: 100rpx !important;
+  font-size: 32rpx !important;
+  font-weight: 600 !important;
+  border: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12rpx !important;
+  box-shadow: 0 8rpx 28rpx rgba(82, 178, 107, 0.35) !important;
+  position: relative;
+  z-index: 1;
+}
+.btn-wx-login::after { border: none !important; }
+.btn-wx-icon { font-size: 34rpx; }
+
+.privacy-tip {
+  text-align: center;
+  font-size: 22rpx;
+  color: #bbb;
+  margin-top: 28rpx;
+  line-height: 1.6;
+  position: relative;
+  z-index: 1;
+}
+.link-text {
+  color: #52b26b;
+}
+
+.dev-link {
+  text-align: center;
+  margin-top: 40rpx;
+  font-size: 26rpx;
+  color: #ff6b35;
+  position: relative;
+  z-index: 1;
+  text-decoration: underline;
+  padding: 16rpx;
+}
+
+/* ===== 开发模式 ===== */
+.dev-badge {
+  text-align: center;
+  margin-bottom: 32rpx;
+  position: relative;
+  z-index: 1;
+}
+.dev-badge text {
+  background: #FFF3E0;
+  color: #E65100;
+  font-size: 22rpx;
+  padding: 6rpx 24rpx;
+  border-radius: 20rpx;
+}
+
+.form-section {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 0 28rpx;
+  margin-bottom: 40rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+  position: relative;
+  z-index: 1;
+}
+.form-item {
+  display: flex;
+  align-items: center;
+  padding: 32rpx 0;
+}
+.form-label {
+  width: 100rpx;
+  font-size: 28rpx;
+  color: #666;
+  flex-shrink: 0;
+}
+.form-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #222;
+}
+
+.btn-login {
+  background: #1a1a1a !important;
+  color: #fff !important;
+  border-radius: 16rpx !important;
+  height: 100rpx !important;
+  line-height: 100rpx !important;
+  font-size: 30rpx !important;
+  font-weight: 500 !important;
+  letter-spacing: 8rpx !important;
+  border: none !important;
+  position: relative;
+  z-index: 1;
+}
+.btn-login::after { border: none !important; }
+
+.hint-text {
+  text-align: center;
+  margin-top: 32rpx;
+  font-size: 24rpx;
+  color: #bbb;
+  position: relative;
+  z-index: 1;
+}
+
+.safe-bottom { height: 80rpx; }

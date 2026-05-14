@@ -1,0 +1,834 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2025 战略财务大屏 · 融合物流沙盘 | 多维决策</title>
+    <!-- 字体 & 图标 (共用) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- ECharts 5.6.0 (统一版本) -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js"></script>
+    <style>
+        /* ========== 整体亮色主题 · 灰白/浅蓝基调 ========== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f7fc;  /* 亮灰背景 */
+            color: #1e2f4a;
+            padding: 1.5rem 2rem;
+            min-height: 100vh;
+        }
+        .dashboard-big {
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .hero h1 {
+            font-weight: 600;
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, #0b3d5f 0%, #2a6290 80%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.02em;
+        }
+        .core-tone {
+            background: rgba(235, 245, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid #b7cfec;
+            border-radius: 100px;
+            padding: 0.6rem 1.8rem;
+            font-weight: 500;
+            font-size: 1rem;
+            color: #1e4870;
+            box-shadow: 0 4px 12px rgba(0,80,150,0.15);
+        }
+        .core-tone i { color: #df8b2c; margin: 0 0.3rem; }
+
+        .tab-nav {
+            display: flex;
+            gap: 0.5rem;
+            margin: 1.8rem 0 1.2rem 0;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #cbd6e6;
+            padding-bottom: 0.8rem;
+        }
+        .tab-link {
+            background: transparent;
+            border: none;
+            color: #3e5e7e;
+            font-size: 1.1rem;
+            font-weight: 500;
+            padding: 0.7rem 1.8rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: 0.3px;
+        }
+        .tab-link i { font-size: 1.2rem; }
+        .tab-link:hover {
+            background: #d4e2f7;
+            color: #1a3f62;
+        }
+        .tab-link.active {
+            background: #2870c2;
+            color: white;
+            box-shadow: 0 8px 16px -6px #a0c3e9;
+        }
+
+        .tab-pane {
+            display: none;
+            margin-top: 1.8rem;
+        }
+        .tab-pane.active-pane {
+            display: block;
+        }
+
+        .chart-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.8rem;
+            margin-bottom: 1.8rem;
+        }
+        .chart-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.8rem;
+            margin-bottom: 1.8rem;
+        }
+        .chart-grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.8rem;
+        }
+        .chart-card {
+            background: #ffffff;            /* 纯白卡片背景 */
+            backdrop-filter: blur(10px);
+            border: 1px solid #dde5f0;
+            border-radius: 28px;
+            padding: 1.4rem 1.2rem 1.2rem 1.2rem;
+            box-shadow: 0 10px 25px -8px rgba(30,60,100,0.15), 0 0 0 1px rgba(75, 130, 210, 0.2) inset;
+            transition: all 0.2s;
+            color: #1d334d;
+        }
+        .chart-card:hover {
+            border-color: #8bb2e3;
+            box-shadow: 0 20px 30px -12px #8dbbf0;
+        }
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: #20558b;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .card-header i { color: #3c7ed6; }
+        .chart-container {
+            width: 100%;
+            height: 240px;
+        }
+        .kpi-row {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 0.8rem;
+        }
+        .traffic-light {
+            display: flex;
+            gap: 1.5rem;
+        }
+        .light-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #eaf1fb;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            color: #1b3f60;
+        }
+        .dot-green { width: 14px; height: 14px; border-radius: 50%; background: #1fbf7a; box-shadow: 0 0 12px #1fbf7a; }
+        .dot-yellow { width: 14px; height: 14px; border-radius: 50%; background: #f4b740; box-shadow: 0 0 12px #f4b740; }
+        .dot-red { width: 14px; height: 14px; border-radius: 50%; background: #f05b5b; box-shadow: 0 0 12px #f05b5b; }
+        .big-num {
+            font-size: 2.2rem;
+            font-weight: 600;
+            line-height: 1.2;
+            color: #10375c;
+        }
+        .footnote {
+            font-size: 0.75rem;
+            color: #5f7da0;
+            margin-top: 0.6rem;
+        }
+        hr {
+            border: 0.5px solid #c9d6e9;
+            margin: 1rem 0;
+        }
+        .map-mock {
+            background: #e3edfe;
+            border-radius: 20px;
+            padding: 1rem;
+            text-align: center;
+            border: 1px dashed #5e8ac0;
+            color: #1e4174;
+        }
+        .map-mock i { color: #e07c2e; margin: 0 5px; }
+
+        /* ========== 030804 沙盒部分 · 亮色适配 ========== */
+        .sandbox-pane {
+            background: #f4f7fc;        /* 与body一致 */
+            padding: 20px 24px;
+            border-radius: 40px;
+            color: #1d334d;
+            font-family: 'Inter', sans-serif;
+        }
+        .sandbox-pane .dashboard { max-width: 1600px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+        .sandbox-pane .card {
+            background: #ffffff;
+            backdrop-filter: blur(8px);
+            border-radius: 30px;
+            padding: 22px 26px;
+            border: 1px solid #d2e0f2;
+            box-shadow: 0 15px 30px -12px rgba(40,70,120,0.15);
+            transition: all 0.2s;
+        }
+        .sandbox-pane .card:hover { border-color: #7ba9e6; }
+        .sandbox-pane .tab-bar {
+            display: flex;
+            gap: 12px;
+            background: #e5eefc;
+            padding: 8px 16px;
+            border-radius: 60px;
+            border: 1px solid #b8cfec;
+            width: fit-content;
+            margin-bottom: 16px;
+        }
+        .sandbox-pane .tab {
+            padding: 8px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.1s;
+            background: transparent;
+            color: #2b507a;
+        }
+        .sandbox-pane .tab.active {
+            background: #2f6fd0;
+            color: white;
+            box-shadow: 0 0 12px #a1c4f0;
+        }
+        .sandbox-pane .section-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-left: 14px;
+            border-left: 5px solid #3f8aff;
+            margin-bottom: 16px;
+            color: #163a5e;
+        }
+        .sandbox-pane .section-title i { color: #3f7ed6; font-size: 1.6rem; }
+        .sandbox-pane .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        .sandbox-pane .kpi-item {
+            background: #f0f7ff;
+            border-radius: 28px;
+            padding: 18px 20px;
+            border: 1px solid #c4d8f0;
+            color: #1b3c5c;
+        }
+        .sandbox-pane .kpi-top { display: flex; justify-content: space-between; color: #3f6390; font-size: 0.85rem; margin-bottom: 8px; }
+        .sandbox-pane .kpi-main { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+        .sandbox-pane .kpi-main .value { font-size: 2.2rem; font-weight: 700; color: #113355; line-height: 1; }
+        .sandbox-pane .kpi-main .trend { font-size: 0.9rem; background: #d1e3fd; padding: 4px 10px; border-radius: 40px; color: #16663b; }
+        .sandbox-pane .kpi-footer { font-size: 0.8rem; color: #5577a3; margin-top: 6px; }
+        .sandbox-pane .two-col {
+            display: grid;
+            grid-template-columns: 2.5fr 1.5fr;
+            gap: 20px;
+        }
+        .sandbox-pane .two-col-equal {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .sandbox-pane .sankey-container {
+            width: 100%;
+            height: 420px;
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 6px;
+        }
+        .sandbox-pane .alert-list { margin-top: 8px; }
+        .sandbox-pane .alert-item {
+            display: flex; align-items: center; gap: 12px; padding: 12px 0;
+            border-bottom: 1px solid #c7d9f0;
+        }
+        .sandbox-pane .alert-item:last-child { border-bottom: none; }
+        .sandbox-pane .alert-icon {
+            width: 32px; height: 32px; border-radius: 12px; background: #d6e8ff;
+            display: flex; align-items: center; justify-content: center; color: #cf7f2c;
+        }
+        .sandbox-pane .alert-content { flex: 1; }
+        .sandbox-pane .alert-title { font-weight: 600; margin-bottom: 2px; color: #1b3f60; }
+        .sandbox-pane .alert-meta { display: flex; gap: 16px; font-size: 0.75rem; color: #5f7fb2; }
+        .sandbox-pane .bottom-metrics {
+            display: grid; grid-template-columns: repeat(8, 1fr); gap: 12px;
+            background: #ffffff; border-radius: 28px; padding: 16px 20px;
+            border: 1px solid #c6daf5; color: #1d3f60;
+        }
+        .sandbox-pane .metric-cell { text-align: center; }
+        .sandbox-pane .metric-label { font-size: 0.7rem; color: #4b6f99; text-transform: uppercase; margin-bottom: 4px; }
+        .sandbox-pane .metric-value { font-weight: 700; font-size: 1.2rem; color: #103457; }
+        .sandbox-pane .legend-dot { width: 12px; height: 12px; border-radius: 4px; display: inline-block; margin-right: 6px; }
+        .sandbox-pane .hidden { display: none !important; }
+        .sandbox-pane .selector-group { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+        .sandbox-pane .sec-btn {
+            background: #e6f0ff; border: 1px solid #9ab9e3; color: #1a4270;
+            border-radius: 40px; padding: 6px 18px; font-weight: 500; cursor: pointer;
+            font-size: 0.9rem;
+        }
+        .sandbox-pane .sec-btn.active { background: #2f6fd0; border-color: #2870c2; color: white; }
+
+        /* ===== 二级子标签样式 ===== */
+        .sub-tab-nav {
+            display: flex;
+            gap: 0.4rem;
+            margin: 1.8rem 0 0.8rem 0;
+            flex-wrap: wrap;
+            background: #eaf2ff;
+            border: 1px solid #c3d8f5;
+            border-radius: 50px;
+            padding: 6px 10px;
+            width: fit-content;
+        }
+        .sub-tab-link {
+            background: transparent;
+            border: none;
+            color: #2b5080;
+            font-size: 0.95rem;
+            font-weight: 500;
+            padding: 0.5rem 1.4rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .sub-tab-link i { font-size: 1rem; }
+        .sub-tab-link:hover {
+            background: #c8dcf7;
+            color: #153f6a;
+        }
+        .sub-tab-link.active {
+            background: #1a5db5;
+            color: white;
+            box-shadow: 0 4px 12px -4px #7fb0e8;
+        }
+        .sub-tab-pane {
+            display: none;
+            margin-top: 1rem;
+        }
+        .sub-tab-pane.active-sub-pane {
+            display: block;
+        }
+
+        /* ===== 板块核心词横幅 ===== */
+        .pane-motto {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1.2rem 0 1.4rem 0;
+            padding: 1rem 2rem;
+            background: linear-gradient(120deg, rgba(10,48,90,0.06) 0%, rgba(40,112,194,0.12) 50%, rgba(10,48,90,0.06) 100%);
+            border-left: 4px solid #2870c2;
+            border-radius: 0 16px 16px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .pane-motto::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; right: 0; bottom: 0;
+            background: linear-gradient(90deg, transparent 0%, rgba(40,112,194,0.05) 50%, transparent 100%);
+            animation: mottoShimmer 3s ease-in-out infinite;
+        }
+        @keyframes mottoShimmer {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+        .pane-motto .motto-icon {
+            font-size: 1.6rem;
+            color: #df8b2c;
+            flex-shrink: 0;
+            animation: mottoIconPulse 2.5s ease-in-out infinite;
+        }
+        @keyframes mottoIconPulse {
+            0%, 100% { transform: scale(1); opacity: 0.85; }
+            50% { transform: scale(1.12); opacity: 1; }
+        }
+        .pane-motto .motto-text {
+            font-size: 1.35rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #0b3d5f 0%, #1a6ab5 55%, #df8b2c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 0.06em;
+            line-height: 1.4;
+            position: relative;
+        }
+        .pane-motto .motto-line {
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, #2870c2, #df8b2c);
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+
+        /* ===== 三级标签（数据总览内）===== */
+        .lv3-tab-nav {
+            display: flex;
+            gap: 0.5rem;
+            margin: 0 0 1rem 0;
+            flex-wrap: wrap;
+        }
+        .lv3-tab-link {
+            padding: 7px 18px;
+            border: 1.5px solid #b8d0ee;
+            border-radius: 30px;
+            background: #eef4fb;
+            color: #2a5a90;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.18s;
+            white-space: nowrap;
+        }
+        .lv3-tab-link:hover { background: #d8eaf8; border-color: #7aace0; }
+        .lv3-tab-link.active {
+            background: linear-gradient(135deg, #1a5ca0, #2f88d8);
+            color: #fff;
+            border-color: transparent;
+            box-shadow: 0 4px 12px -3px rgba(30,90,180,0.35);
+        }
+        .lv3-pane { display: none; }
+        .lv3-pane.active-lv3-pane { display: block; }
+        .logistics-main { flex: 1; min-width: 0; }
+    </style>
+</head>
+<body>
+<div class="dashboard-big">
+
+    <!-- 头部 (标题改为深色梯度) -->
+    <div class="hero">
+        <h1><i class="fas fa-chart-pie" style="color:#2f6fd0; margin-right: 15px;"></i>2025 财务经营分析与 2026 规划 · 战略大屏</h1>
+        <div class="core-tone"><i class="fas fa-bullseye"></i> 稳底盘 · 提毛利 · 强体验 · 控风险 <i class="fas fa-feather-alt"></i></div>
+    </div>
+
+    <!-- 一级标签页导航 -->
+    <div class="tab-nav">
+        <button class="tab-link active" id="tab1-btn"><i class="fas fa-traffic-light"></i> 红绿灯仪表盘</button>
+        <button class="tab-link" id="tab2-btn"><i class="fas fa-chess-queen"></i> 战略财务·对齐</button>
+        <button class="tab-link" id="tab3-btn"><i class="fas fa-cubes"></i> 分维业务模型</button>
+        <button class="tab-link" id="tab6-btn"><i class="fas fa-user-tie"></i> CFO述职·团队</button>
+    </div>
+
+    <!-- 面板1：红绿灯仪表盘 + 二级子标签 -->
+    <div id="pane1" class="tab-pane active-pane">
+
+        <!-- 红绿灯仪表盘原有内容 -->
+        <div id="sub-main-content">
+        </div><!-- end #sub-main-content -->
+
+        <!-- ===== 二级子标签导航 ===== -->
+        <div class="sub-tab-nav">
+            <button class="sub-tab-link" id="sub-tab4-btn"><i class="fas fa-database"></i> 数据总览</button>
+            <button class="sub-tab-link active" id="sub-tab0-btn"><i class="fas fa-diagram-project"></i> 物流全链路</button>
+            <button class="sub-tab-link" id="sub-tab1-btn"><i class="fas fa-chart-bar"></i> 24年销售总览</button>
+            <button class="sub-tab-link" id="sub-tab2-btn"><i class="fas fa-chart-line"></i> 25年销售总览</button>
+            <button class="sub-tab-link" id="sub-tab3-btn"><i class="fas fa-chart-line"></i> 销售预测</button>
+            <button class="sub-tab-link" id="sub-tab5-btn"><i class="fas fa-calculator"></i> 经营预算</button>
+        </div>
+
+        <!-- 二级子面板0：物流全链路 -->
+        <div id="sub-pane0" class="sub-tab-pane active-sub-pane">
+            <div class="sandbox-pane">
+                <div class="dashboard">
+                    <div class="card" style="padding: 16px 28px;">
+                        <div style="display: flex; align-items: center; justify-content: space-between;">
+                            <h1 style="font-size: 2.2rem; font-weight: 700; background: linear-gradient(135deg, #0f3b5e, #3478b5); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                                <i class="fas fa-diagram-project" style="color:#2a70c7; margin-right: 12px;"></i>物流全链路 · 多维动态沙盘
+                            </h1>
+                            <div style="background:#e4efff; padding:8px 22px; border-radius:40px; border:1px solid #a7c3e6; color:#1e4d7a;">
+                                <i class="far fa-calendar-alt"></i> 数据至2026.01 · 城市级流向
+                            </div>
+                        </div>
+                        <div class="tab-bar" style="margin-top: 16px;">
+                            <span class="tab active" id="tabYear">全年概览</span>
+                            <span class="tab" id="tabMonth">月度分析</span>
+                            <span class="tab" id="tabHoliday">节日/促销</span>
+                        </div>
+                        <div id="monthSelector" class="selector-group hidden">
+                            <span class="sec-btn active" data-month="3">2025年3月</span><span class="sec-btn" data-month="4">4月</span><span class="sec-btn" data-month="5">5月</span>
+                            <span class="sec-btn" data-month="6">6月</span><span class="sec-btn" data-month="7">7月</span><span class="sec-btn" data-month="8">8月</span>
+                            <span class="sec-btn" data-month="9">9月</span><span class="sec-btn" data-month="10">10月</span><span class="sec-btn" data-month="11">11月</span>
+                            <span class="sec-btn" data-month="12">12月</span><span class="sec-btn" data-month="13">2026年1月</span><span class="sec-btn" data-month="14">2026年2月</span>
+                        </div>
+                        <div id="holidaySelector" class="selector-group hidden">
+                            <span class="sec-btn" data-holiday="guerbang">古尔邦节</span>
+                            <span class="sec-btn" data-holiday="zhongqiu">中秋节</span>
+                            <span class="sec-btn" data-holiday="guoqing">国庆节</span>
+                            <span class="sec-btn active" data-holiday="double11">双十一</span>
+                            <span class="sec-btn" data-holiday="yuandan">元旦</span>
+                            <span class="sec-btn" data-holiday="nianhuojie">年货节</span>
+                        </div>
+                    </div>
+                    <div id="mainContent">
+                        <div class="kpi-grid" id="kpiContainer"></div>
+                        <div class="two-col">
+                            <div class="card">
+                                <div class="section-title"><i class="fas fa-project-diagram"></i> 全链路城市级流向</div>
+                                <div id="sankeyChart" class="sankey-container"></div>
+                                <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; font-size:0.85rem;">
+                                    <span><span class="legend-dot" style="background:#cf4444;"></span>新疆总仓</span>
+                                    <span><span class="legend-dot" style="background:#e9943a;"></span>双枢纽</span>
+                                    <span><span class="legend-dot" style="background:#3d8aff;"></span>前置仓</span>
+                                    <span><span class="legend-dot" style="background:#a974e0;"></span>调拨/中转</span>
+                                    <span><span class="legend-dot" style="background:#3fb58b;"></span>终端城市</span>
+                                </div>
+                            </div>
+                            <div class="card" id="reviewCard">
+                                <div class="section-title"><i class="fas fa-clipboard-list"></i> <span id="reviewTitle">全年复盘</span></div>
+                                <div id="reviewContent"></div>
+                                <div style="margin-top: 20px;" id="alertCard"></div>
+                            </div>
+                        </div>
+                        <div class="two-col-equal">
+                            <div class="card" id="actionCard">
+                                <div class="section-title"><i class="fas fa-rocket"></i> 行动建议</div>
+                                <div id="actionList"></div>
+                            </div>
+                            <div class="card" id="extraChartCard">
+                                <div class="section-title"><i class="fas fa-chart-line"></i> 成本趋势 / 特征</div>
+                                <div id="extraChart" style="width:100%; height:160px;"></div>
+                                <div id="extraNote" style="margin-top:10px; color:#4b70a0; font-size:0.8rem;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bottom-metrics">
+                        <div class="metric-cell"><div class="metric-label">订单完成率</div><div class="metric-value">94.2%</div></div>
+                        <div class="metric-cell"><div class="metric-label">库存周转率</div><div class="metric-value">6.8次</div></div>
+                        <div class="metric-cell"><div class="metric-label">供应商准时</div><div class="metric-value">89.1%</div></div>
+                        <div class="metric-cell"><div class="metric-label">生产效率</div><div class="metric-value">92.4%</div></div>
+                        <div class="metric-cell"><div class="metric-label">仓库利用率</div><div class="metric-value">72%</div></div>
+                        <div class="metric-cell"><div class="metric-label">订单履行率</div><div class="metric-value">94%</div></div>
+                        <div class="metric-cell"><div class="metric-label">采购执行</div><div class="metric-value">86%</div></div>
+                        <div class="metric-cell"><div class="metric-label">质检合格</div><div class="metric-value">98.7%</div></div>
+                    </div>
+                    <div class="card" style="padding: 12px 28px;">
+                        <div style="display: flex; justify-content: space-between; color:#446da0; font-size:0.85rem;">
+                            <span><i class="fas fa-check-circle" style="color:#2baf6e;"></i> 异常账单修正中 (王朝辉/丰华拆分) · 1月账面预计调减18%</span>
+                            <span><i class="fas fa-clock"></i> 终版 2026-03-08 · 数据驱动 弹性应对</span>
+                        </div>
+                    </div>
+                </div>
+            </div><!-- end sandbox-pane -->
+        </div>
+
+        <!-- 二级子面板1：24年销售总览 -->
+        <div id="sub-pane1" class="sub-tab-pane">
+            <iframe src="sales-report-2024-2025.html"
+                    style="width:100%; height:calc(100vh - 280px); min-height:800px; border:none; border-radius:20px; box-shadow:0 4px 20px rgba(30,60,100,0.10);"
+                    loading="lazy" title="年度销售分析报告 2024-2025"></iframe>
+        </div>
+
+        <!-- 二级子面板2：25年销售总览 -->
+        <div id="sub-pane2" class="sub-tab-pane">
+            <iframe src="sales-report-2025-2026.html"
+                    style="width:100%; height:calc(100vh - 280px); min-height:800px; border:none; border-radius:20px; box-shadow:0 4px 20px rgba(30,60,100,0.10);"
+                    loading="lazy" title="2025-2026年度销售深度分析报告"></iframe>
+        </div>
+
+        <!-- 二级子面板3：销售预测 -->
+        <div id="sub-pane3" class="sub-tab-pane">
+            <iframe src="0324_com_pre.html"
+                    style="width:100%; height:calc(100vh - 280px); min-height:800px; border:none; border-radius:20px; box-shadow:0 4px 20px rgba(30,60,100,0.10);"
+                    loading="lazy" title="销售预测"></iframe>
+        </div>
+
+        <!-- 二级子面板5：经营预算 -->
+        <div id="sub-pane5" class="sub-tab-pane">
+            <iframe src="budget-2026-2027.html"
+                    style="width:100%; height:calc(100vh - 280px); min-height:800px; border:none; border-radius:20px; box-shadow:0 4px 20px rgba(30,60,100,0.10);"
+                    loading="lazy" title="经营预算 2026-2027"></iframe>
+        </div>
+
+        <!-- 二级子面板4：数据总览（含三级标签） -->
+        <div id="sub-pane4" class="sub-tab-pane">
+            <!-- 三级标签导航 -->
+            <div class="lv3-tab-nav">
+                <button class="lv3-tab-link active" id="lv3-tab0-btn"><i class="fas fa-calendar-check"></i> 年度经营复盘</button>
+                <button class="lv3-tab-link" id="lv3-tab1-btn"><i class="fas fa-store"></i> 2024年全渠道经营分析</button>
+                <button class="lv3-tab-link" id="lv3-tab2-btn"><i class="fas fa-rocket"></i> 2025年全渠道经营分析</button>
+                <button class="lv3-tab-link" id="lv3-tab3-btn"><i class="fas fa-coins"></i> 三年费用分析</button>
+            </div>
+            <!-- 三级面板 -->
+            <div id="lv3-pane0" class="lv3-pane active-lv3-pane">
+                <iframe src="3_year_data.html"
+                        style="width:100%; height:calc(100vh - 320px); min-height:760px; border:none; border-radius:18px; box-shadow:0 4px 20px rgba(30,60,100,0.10);"
+                        loading="lazy" title="年度经营复盘"></iframe>
+            </div>
+            <div id="lv3-pane1" class="lv3-pane">
+                <iframe src="24_year_jingying.html"
+                        style="width:100%; height:calc(100vh - 320px); min-height:760px; border:none; border-radius:18px; box-shadow:0 4px 20px rgba(30,60,100,0.10);"
+                        loading="lazy" title="2024年全渠道经营分析"></iframe>
+            </div>
+            <div id="lv3-pane2" class="lv3-pane">
+                <iframe src="25_year_jingying.html"
+                        style="width:100%; height:calc(100vh - 320px); min-height:760px; border:none; border-radius:18px; box-shadow:0 4px 20px rgba(30,60,100,0.10);"
+                        loading="lazy" title="2025年全渠道经营分析"></iframe>
+            </div>
+            <div id="lv3-pane3" class="lv3-pane">
+                <iframe src="3_year_all_data.html"
+                        style="width:100%; height:calc(100vh - 320px); min-height:760px; border:none; border-radius:18px; box-shadow:0 4px 20px rgba(30,60,100,0.10);"
+                        loading="lazy" title="三年费用分析"></iframe>
+            </div>
+        </div>
+
+    </div><!-- end pane1 -->
+    <div id="pane2" class="tab-pane">
+        <iframe src="org.html"
+                style="width:100%; height:calc(100vh - 220px); min-height:800px; border:none; border-radius:20px; box-shadow:0 4px 20px rgba(30,60,100,0.10);"
+                loading="lazy" title="战略财务·对齐 — 组织架构"></iframe>
+    </div>
+    <div id="pane3" class="tab-pane">
+        <!-- 二级子标签导航：分维业务模型 -->
+        <div class="sub-tab-nav">
+            <button class="sub-tab-link active" id="p3-tab0-btn"><i class="fas fa-store"></i> 旺店通回顾</button>
+            <button class="sub-tab-link" id="p3-tab1-btn"><i class="fas fa-lightbulb"></i> 未来规划设计</button>
+        </div>
+
+        <!-- 板块核心词 -->
+        <div class="pane-motto">
+            <span class="motto-line"></span>
+            <i class="fas fa-ship motto-icon"></i>
+            <span class="motto-text">旧时代的船，承载不了新时代的梦想！</span>
+            <i class="fas fa-rocket motto-icon"></i>
+            <span class="motto-line"></span>
+        </div>
+
+        <!-- 子面板0：旺店通回顾 -->
+        <div id="p3-pane0" class="sub-tab-pane active-sub-pane">
+            <iframe src="030902.html"
+                    style="width:100%; height:calc(100vh - 280px); min-height:800px; border:none; border-radius:20px; box-shadow:0 4px 20px rgba(30,60,100,0.10);"
+                    loading="lazy" title="旺店通回顾"></iframe>
+        </div>
+
+        <!-- 子面板1：未来规划设计（点击跳转首页） -->
+        <div id="p3-pane1" class="sub-tab-pane"></div>
+    </div>
+
+    <div id="pane6" class="tab-pane">
+        <!-- 人员架构页面 -->
+        <iframe src="0324_renyuan.html"
+                style="width:100%; height:calc(100vh - 260px); min-height:800px; border:none; border-radius:20px; box-shadow:0 4px 20px rgba(30,60,100,0.10); margin-bottom:1.8rem;"
+                loading="lazy" title="团队人员架构"></iframe>
+
+        <!-- 述职报告 -->
+        <div class="chart-card" style="padding: 0; overflow: hidden; border-radius: 20px;">
+            <div class="card-header" style="padding: 14px 20px; border-radius: 20px 20px 0 0;"><i class="fas fa-file-alt"></i> 述职报告 <span style="font-size:0.78rem; font-weight:400; color:#7a9cc0; margin-left:0.6rem;">· 年度复盘与26年战略规划</span></div>
+            <iframe src="shuzhi_1.html"
+                    style="width:100%; height:calc(100vh - 160px); min-height:900px; border:none; display:block;"
+                    loading="lazy" title="述职报告"></iframe>
+        </div>
+    </div>
+
+    <hr>
+    <div style="display: flex; justify-content: space-between; color: #4f6e92;">
+        <span><i class="fas-regular fa-circle-check"></i> 模拟数据·高层决策大屏 | 点击标签页切换维度</span>
+        <span><i class="fas fa-chart-simple"></i> 所有图表均以饼/柱/折线/雷达/桑基展示</span>
+    </div>
+</div>
+
+<!-- 脚本：标签切换 + 图表渲染 (已适配亮色文字) -->
+<script>
+    (function() {
+        // ========== chartOptions 全部改为深色文字 (适配亮背景) ==========
+        const chartOptions = {};
+
+        // 渲染函数
+        const instances = {};
+        function renderChart(containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            let chart = echarts.getInstanceByDom(container);
+            if (!chart) { chart = echarts.init(container); instances[containerId] = chart; }
+            const option = chartOptions[containerId];
+            if (option) chart.setOption(option, { notMerge: false });
+            chart.resize();
+        }
+        function renderPane(paneId) {
+            const pane = document.getElementById(paneId);
+            if (!pane) return;
+            pane.querySelectorAll('[id^="chart"]').forEach(c => { if (c.id) renderChart(c.id); });
+        }
+
+        // 一级标签切换
+        const tab1 = document.getElementById('tab1-btn'), tab2 = document.getElementById('tab2-btn'), tab3 = document.getElementById('tab3-btn'), tab6 = document.getElementById('tab6-btn');
+        const panes = { pane1: document.getElementById('pane1'), pane2: document.getElementById('pane2'), pane3: document.getElementById('pane3'), pane6: document.getElementById('pane6') };
+
+        function setActiveTab(paneId, activeBtn) {
+            Object.values(panes).forEach(p => p.classList.remove('active-pane'));
+            panes[paneId].classList.add('active-pane');
+            document.querySelectorAll('.tab-link').forEach(btn => btn.classList.remove('active'));
+            activeBtn.classList.add('active');
+            renderPane(paneId);
+        }
+
+        tab1.addEventListener('click', () => setActiveTab('pane1', tab1));
+        tab2.addEventListener('click', () => setActiveTab('pane2', tab2));
+        tab3.addEventListener('click', () => setActiveTab('pane3', tab3));
+        tab6.addEventListener('click', () => setActiveTab('pane6', tab6));
+
+        // pane3 二级子标签切换（分维业务模型）
+        const p3Tab0 = document.getElementById('p3-tab0-btn');
+        const p3Tab1 = document.getElementById('p3-tab1-btn');
+        const p3Pane0 = document.getElementById('p3-pane0');
+        p3Tab0 && p3Tab0.addEventListener('click', () => {
+            p3Tab0.classList.add('active'); p3Tab1.classList.remove('active');
+            p3Pane0.classList.add('active-sub-pane');
+        });
+        // 未来规划设计：点击跳转到 /home 首页
+        p3Tab1 && p3Tab1.addEventListener('click', () => {
+            window.location.href = '/home';
+        });
+
+        // 二级子标签切换
+        const subTabs = [
+            document.getElementById('sub-tab0-btn'),
+            document.getElementById('sub-tab1-btn'),
+            document.getElementById('sub-tab2-btn'),
+            document.getElementById('sub-tab3-btn'),
+            document.getElementById('sub-tab4-btn'),
+            document.getElementById('sub-tab5-btn')
+        ];
+        const subPanes = [
+            document.getElementById('sub-pane0'),
+            document.getElementById('sub-pane1'),
+            document.getElementById('sub-pane2'),
+            document.getElementById('sub-pane3'),
+            document.getElementById('sub-pane4'),
+            document.getElementById('sub-pane5')
+        ];
+        subTabs.forEach((btn, i) => {
+            if (!btn) return;
+            btn.addEventListener('click', () => {
+                subTabs.forEach(b => b && b.classList.remove('active'));
+                subPanes.forEach(p => p && p.classList.remove('active-sub-pane'));
+                btn.classList.add('active');
+                subPanes[i].classList.add('active-sub-pane');
+                // 物流全链路需要触发resize刷新echarts
+                if (i === 0) { setTimeout(() => window.dispatchEvent(new Event('resize')), 80); }
+            });
+        });
+
+        // 三级标签切换（数据总览内）
+        const lv3Tabs = [
+            document.getElementById('lv3-tab0-btn'),
+            document.getElementById('lv3-tab1-btn'),
+            document.getElementById('lv3-tab2-btn'),
+            document.getElementById('lv3-tab3-btn')
+        ];
+        const lv3Panes = [
+            document.getElementById('lv3-pane0'),
+            document.getElementById('lv3-pane1'),
+            document.getElementById('lv3-pane2'),
+            document.getElementById('lv3-pane3')
+        ];
+        lv3Tabs.forEach((btn, i) => {
+            if (!btn) return;
+            btn.addEventListener('click', () => {
+                lv3Tabs.forEach(b => b && b.classList.remove('active'));
+                lv3Panes.forEach(p => p && p.classList.remove('active-lv3-pane'));
+                btn.classList.add('active');
+                lv3Panes[i] && lv3Panes[i].classList.add('active-lv3-pane');
+            });
+        });
+
+        window.addEventListener('load', () => { renderPane('pane1'); });
+        window.addEventListener('resize', () => {
+            const active = document.querySelector('.tab-pane.active-pane');
+            if (active) {
+                active.querySelectorAll('[id^="chart"]').forEach(c => { echarts.getInstanceByDom(c)?.resize(); });
+            }
+        });
+    })();
+
+    // ========== 030804 物流沙盘脚本 (亮色文字已调整) ==========
+    (function() {
+        const cityNodes = [{ name: '新疆总仓' }, { name: '郑州枢纽' }, { name: '武汉枢纽' },{ name: '北京前置仓' }, { name: '西安前置仓' }, { name: '上海前置仓' },{ name: '广州前置仓' }, { name: '成都前置仓' }, { name: '武汉前置仓' },{ name: '北京' }, { name: '天津' }, { name: '石家庄' },{ name: '西安' }, { name: '兰州' }, { name: '乌鲁木齐' },{ name: '上海' }, { name: '南京' }, { name: '杭州' },{ name: '广州' }, { name: '深圳' }, { name: '厦门' },{ name: '武汉' }, { name: '长沙' }, { name: '郑州' },{ name: '成都' }, { name: '重庆' }, { name: '昆明' }];
+        const nodeIndex = {}; cityNodes.forEach((n,i)=>nodeIndex[n.name]=i);
+        const baseLinks = [{ source:'新疆总仓',target:'郑州枢纽',value:500},{source:'新疆总仓',target:'武汉枢纽',value:450},{source:'郑州枢纽',target:'北京前置仓',value:200},{source:'郑州枢纽',target:'西安前置仓',value:180},{source:'郑州枢纽',target:'上海前置仓',value:120},{source:'武汉枢纽',target:'广州前置仓',value:150},{source:'武汉枢纽',target:'成都前置仓',value:130},{source:'武汉枢纽',target:'武汉前置仓',value:140},{source:'北京前置仓',target:'北京',value:100},{source:'北京前置仓',target:'天津',value:60},{source:'北京前置仓',target:'石家庄',value:40},{source:'西安前置仓',target:'西安',value:90},{source:'西安前置仓',target:'兰州',value:50},{source:'西安前置仓',target:'乌鲁木齐',value:40},{source:'上海前置仓',target:'上海',value:80},{source:'上海前置仓',target:'南京',value:30},{source:'上海前置仓',target:'杭州',value:30},{source:'广州前置仓',target:'广州',value:90},{source:'广州前置仓',target:'深圳',value:40},{source:'广州前置仓',target:'厦门',value:20},{source:'成都前置仓',target:'成都',value:70},{source:'成都前置仓',target:'重庆',value:40},{source:'成都前置仓',target:'昆明',value:20},{source:'武汉前置仓',target:'武汉',value:80},{source:'武汉前置仓',target:'长沙',value:40},{source:'武汉前置仓',target:'郑州',value:30}];
+        function generateLinks(scale=1.0) { return baseLinks.map(l=>({source:nodeIndex[l.source],target:nodeIndex[l.target],value:Math.round(l.value*scale)})); }
+
+        const monthDetails = {
+        3:{ name:'2025年3月', kpi:[['交易额','￥820万'],['订单量','11.5万'],['单均成本','￥26.8'],['郑州分担','62%'],['武汉分担','38%'],['仓配一体','65%'],['运输仓储费用','￥9.25万'],['异常','1起']], review:'节后恢复，成本回落，干线平稳。', alerts:[{icon:'check',title:'节后运力恢复正常',time:'3月5日'}], actions:['评估春节应急预案'], chartData:100, scale:1.0 },
+        4:{ name:'2025年4月', kpi:[['交易额','￥840万'],['订单量','12.0万'],['单均成本','￥27.0'],['郑州分担','63%'],['武汉分担','39%'],['仓配一体','66%'],['运输仓储费用','￥4.19万'],['异常','0起']], review:'平稳运行。', alerts:[], actions:['暂无'], chartData:102, scale:1.0 },
+        5:{ name:'2025年5月', kpi:[['交易额','￥810万'],['订单量','12.3万'],['单均成本','￥26.5'],['郑州分担','64%'],['武汉分担','40%'],['仓配一体','67%'],['运输仓储费用','￥10.16万'],['异常','0起']], review:'小幅下降。', alerts:[], actions:[''], chartData:99, scale:1.0 },
+        6:{ name:'2025年6月', kpi:[['交易额','￥870万'],['订单量','13.0万'],['单均成本','￥27.2'],['郑州分担','64%'],['武汉分担','40%'],['仓配一体','68%'],['运输仓储费用','￥3.09万'],['异常','1起']], review:'618小高峰，成本略升。', alerts:[{icon:'exclamation',title:'华南短时爆仓',time:'6月18日'}], actions:['优化华南前置'], chartData:106, scale:1.1 },
+        7:{ name:'2025年7月', kpi:[['交易额','￥900万'],['订单量','13.5万'],['单均成本','￥27.8'],['郑州分担','65%'],['武汉分担','41%'],['仓配一体','69%'],['运输仓储费用','￥8.26万'],['异常','1起']], review:'暑期小高峰。', alerts:[], actions:[''], chartData:110, scale:1.15 },
+        8:{ name:'2025年8月', kpi:[['交易额','￥930万'],['订单量','14.0万'],['单均成本','￥28.0'],['郑州分担','65%'],['武汉分担','41%'],['仓配一体','69%'],['运输仓储费用','￥10.10万'],['异常','0起']], review:'平稳。', alerts:[], actions:[''], chartData:114, scale:1.15 },
+        9:{ name:'2025年9月', kpi:[['交易额','￥960万'],['订单量','14.5万'],['单均成本','￥28.3'],['郑州分担','66%'],['武汉分担','42%'],['仓配一体','70%'],['运输仓储费用','￥30.58万'],['异常','1起']], review:'中秋国庆预热。', alerts:[{icon:'gift',title:'中秋礼品单激增',time:'9月28日'}], actions:['增加生鲜运力'], chartData:118, scale:1.2 },
+        10:{ name:'2025年10月', kpi:[['交易额','￥1,010万'],['订单量','15.2万'],['单均成本','￥29.0'],['郑州分担','67%'],['武汉分担','43%'],['仓配一体','72%'],['运输仓储费用','￥15.97万'],['异常','1起']], review:'国庆出游影响签收，时效略增。', alerts:[{icon:'clock',title:'部分站点滞留',time:'10月5日'}], actions:[''], chartData:124, scale:1.3 },
+        11:{ name:'2025年11月', kpi:[['交易额','￥1,240万'],['订单量','18.2万'],['单均成本','￥30.2'],['郑州分担','72%'],['武汉分担','48%'],['仓配一体','78%'],['运输仓储费用','￥34.13万'],['异常','2起']], review:'双11大促，双枢纽分担有效，零爆仓。', alerts:[{icon:'plane',title:'航运少量延误',time:'11月11日'}], actions:['保留双枢纽模式','与邮政签长协'], chartData:140, scale:1.8 },
+        12:{ name:'2025年12月', kpi:[['交易额','￥1,100万'],['订单量','16.5万'],['单均成本','￥29.5'],['郑州分担','70%'],['武汉分担','46%'],['仓配一体','75%'],['运输仓储费用','￥46.20万'],['异常','2起']], review:'双12次高峰，成本回落。', alerts:[{icon:'exclamation',title:'北方暴雪影响',time:'12月15日'}], actions:[''], chartData:135, scale:1.6 },
+        13:{ name:'2026年1月', kpi:[['交易额','￥1,150万'],['订单量','15.6万'],['单均成本','￥27.5'],['郑州分担','68%'],['武汉分担','45%'],['仓配一体','74%'],['运输仓储费用','￥141.65万'],['异常','2起']], review:'1月年货节效应，订单量上升，仓配一体占比74%。但新疆方向因天气稍有延误。', alerts:[{icon:'truck',title:'新疆段因风雪延误2天',time:'1月12日'},{icon:'file-invoice',title:'王朝辉账单合并问题',time:'1月底'}], actions:['提前准备春节运力','拆分1-2月合并账单'], chartData:115, scale:1.5 },
+        14:{ name:'2026年2月', kpi:[['交易额','￥1,280万'],['订单量','10.2万'],['单均成本','￥37.5'],['郑州分担','55%'],['武汉分担','35%'],['仓配一体','60%'],['运输仓储费用','￥173.94万'],['异常','3起']], review:'春节运力缩减60%，单均成本飙升，L仓缺货预警。', alerts:[{icon:'truck',title:'春节运力仅剩30%',time:'2月10-17日'},{icon:'warehouse',title:'L仓库存告急',time:'2月14日'}], actions:['应急指挥群调度','启用顺丰加班线路'], chartData:155, scale:0.9 } };
+
+        const holidayData = { guerbang:{ name:'古尔邦节',kpi:[['新疆订单','+45%'],['运力缺口','40%'],['乌鲁木齐仓','满负荷'],['成本上升','25%']], review:'新疆本地运力紧张，部分订单延迟。', alerts:[{icon:'truck',title:'乌鲁木齐告急',time:'节日第2天'},{icon:'box',title:'SKU-024库存不足',time:'节前'}], actions:['提前一个月储备新疆运力','增加西安前置仓直发'], scale:1.4 },
+        zhongqiu:{ name:'中秋节',kpi:[['订单增量','+28%'],['单均成本','￥29.5'],['生鲜占比','35%'],['运力紧张','短时']], review:'月饼、生鲜单量上升，冷链压力大，部分区域时效延长。', alerts:[{icon:'cold',title:'冷链运力不足',time:'中秋前3天'}], actions:['提前租赁冷藏车','与中通冷链扩容'], scale:1.3 },
+        guoqing:{ name:'国庆节',kpi:[['出游影响','+15%'],['签收延迟','0.8天'],['单均成本','￥28.8'],['备货','前置仓满']], review:'出游导致末端签收放缓，整体平稳。', alerts:[{icon:'users',title:'站点人员休假',time:'10月1-7日'}], actions:['安排值班','调整派送时间'], scale:1.25 },
+        double11:{ name:'双十一',kpi:[['干线倍数','2.8x'],['同城倍数','3.5x'],['仓配一体','78%'],['单均成本','￥30.2']], review:'双11流量超预期，双枢纽分担有效，邮政表现优秀。', alerts:[{icon:'exclamation',title:'航运少量延误',time:'11月11日'}], actions:['保留双枢纽','与邮政签长协'], scale:1.9 },
+        yuandan:{ name:'元旦',kpi:[['订单增量','+18%'],['单均成本','￥27.8'],['华东单量','+22%']], review:'元旦平稳，华东单量上升。', alerts:[], actions:['无'], scale:1.2 },
+        nianhuojie:{ name:'年货节',kpi:[['订单增量','+35%'],['单均成本','￥27.5'],['仓配一体','74%'],['年货占比','60%']], review:'年货节备货充足，仓配一体效果明显。', alerts:[{icon:'gift',title:'部分爆款缺货',time:'1月18日'}], actions:['增加高周转SKU备货'], scale:1.5 } };
+
+        let currentMode='year', currentMonth=3, currentHoliday='double11';
+        const tabYear=document.getElementById('tabYear'), tabMonth=document.getElementById('tabMonth'), tabHoliday=document.getElementById('tabHoliday');
+        const monthSelector=document.getElementById('monthSelector'), holidaySelector=document.getElementById('holidaySelector');
+        const kpiContainer=document.getElementById('kpiContainer'), reviewTitle=document.getElementById('reviewTitle'), reviewContent=document.getElementById('reviewContent'), alertCard=document.getElementById('alertCard'), actionList=document.getElementById('actionList');
+        const extraChart=echarts.init(document.getElementById('extraChart')), sankeyChart=echarts.init(document.getElementById('sankeyChart')), extraNote=document.getElementById('extraNote');
+
+        function renderKPI(arr){ let h=''; arr.forEach(k=>{ h+=`<div class="kpi-item"><div class="kpi-top"><span>${k[0]}</span><i class="far fa-question-circle"></i></div><div class="kpi-main"><span class="value">${k[1]}</span></div><div class="kpi-footer">${k[2]||''}</div></div>`; }); kpiContainer.innerHTML=h; }
+        function renderReviewAlerts(review,alerts,actions,titleSuffix){ reviewTitle.innerText=titleSuffix; reviewContent.innerHTML=`<p style="line-height:1.6; background:#eef5ff; padding:16px; border-radius:24px; color:#1e3a5f;">${review}</p>`; let ah='<div class="alert-list">'; alerts.forEach(a=>{ ah+=`<div class="alert-item"><div class="alert-icon"><i class="fas fa-${a.icon||'exclamation-circle'}"></i></div><div class="alert-content"><div class="alert-title">${a.title}</div><div class="alert-meta"><span class="alert-time"><i class="far fa-clock"></i> ${a.time}</span></div></div></div>`; }); ah+='</div>'; alertCard.innerHTML=ah; let ach='<div style="display: flex; flex-direction: column; gap: 12px;">'; actions.forEach((act,idx)=>{ if(act) ach+=`<div style="display:flex; gap:12px;"><span style="background:#2870c2; width:28px; height:28px; border-radius: 30px; display: flex; align-items: center; justify-content: center; font-weight:700; color:white;">${idx+1}</span> <span style="color:#1d3f60;">${act}</span></div>`; }); ach+='</div>'; actionList.innerHTML=ach; }
+        function updateCharts(scale,note,chartVal){ extraChart.setOption({ backgroundColor:'transparent', grid:{left:'5%',right:'5%',top:15,bottom:5}, xAxis:{type:'category',data:['W1','W2','W3','W4'], axisLabel:{color:'#1f3a60'}}, yAxis:{type:'value',splitLine:{lineStyle:{color:'#cbd7ed'}}, axisLabel:{color:'#1f3a60'}}, series:[{ data:[chartVal*0.9,chartVal,chartVal*1.05,chartVal*1.02], type:'line', smooth:true, lineStyle:{color:'#2870c2',width:3}, areaStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'#8bb2f070'},{offset:1,color:'#ffffff00'}])}, symbol:'circle'}] }); extraNote.innerText=note; let links=generateLinks(scale); sankeyChart.setOption({ tooltip:{trigger:'item',triggerOn:'mousemove', formatter:(p)=>p.dataType==='edge'?`${cityNodes[p.data.source].name} → ${cityNodes[p.data.target].name}<br/>金额: ${p.data.value} 万元`:`${p.name}<br/>流出: ${p.value} 万元`, backgroundColor:'#ffffff', borderColor:'#9abbe8', textStyle:{color:'#1d3b60'}}, series:[{ type:'sankey', layout:'none', left:30, right:80, top:15, bottom:20, data:cityNodes, links:links, lineStyle:{color:'source',curveness:0.5,opacity:0.5}, label:{color:'#1f3a60',fontSize:9} }] }); }
+        function refreshDisplay(){ monthSelector.classList.add('hidden'); holidaySelector.classList.add('hidden'); if(currentMode==='year'){ renderKPI([['交易额','￥8,240万','同比+5.2%'],['总订单','128.4万','↑12.5%'],['单均成本','￥28.4','↓8.5%'],['郑州分担','65%',''],['武汉分担','40%',''],['仓配一体','70%','↑5.6%'],['异常','3起','']]); renderReviewAlerts('全年整体成本U型，双11达峰，仓配一体占比70%，新疆特殊节日运力紧张。',[{icon:'box',title:'新疆仓SKU多次低于安全库存',time:'多次'},{icon:'file-invoice',title:'王朝辉/丰华账单合并问题',time:'待拆分'},{icon:'truck',title:'春节运力缩减60-70%',time:'年度预警'}],['建立新疆特殊节日运力储备','推动仓配一体常态化','拆分异常供应商账单','评估中通冷链扩份额'],'全年复盘 · 汇总'); updateCharts(1.0,'月度成本U型曲线，春节预测155',100); } else if(currentMode==='month'){ monthSelector.classList.remove('hidden'); let d=monthDetails[currentMonth]; if(!d) return; renderKPI(d.kpi); renderReviewAlerts(d.review,d.alerts,d.actions,`${d.name}复盘`); updateCharts(d.scale,`${d.name}成本指数 ${d.chartData}`,d.chartData); } else { holidaySelector.classList.remove('hidden'); let h=holidayData[currentHoliday]; if(!h) return; renderKPI(h.kpi); renderReviewAlerts(h.review,h.alerts,h.actions||['无'],`${h.name}复盘 · 节日/促销`); updateCharts(h.scale,`${h.name}成本特征`,120); } }
+        tabYear.addEventListener('click',()=>{[tabYear,tabMonth,tabHoliday].forEach(t=>t.classList.remove('active')); tabYear.classList.add('active'); currentMode='year'; refreshDisplay();});
+        tabMonth.addEventListener('click',()=>{[tabYear,tabMonth,tabHoliday].forEach(t=>t.classList.remove('active')); tabMonth.classList.add('active'); currentMode='month'; refreshDisplay();});
+        tabHoliday.addEventListener('click',()=>{[tabYear,tabMonth,tabHoliday].forEach(t=>t.classList.remove('active')); tabHoliday.classList.add('active'); currentMode='holiday'; refreshDisplay();});
+        document.querySelectorAll('#monthSelector .sec-btn').forEach(b=>{ b.addEventListener('click',(e)=>{ document.querySelectorAll('#monthSelector .sec-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); currentMonth=parseInt(b.dataset.month); refreshDisplay(); }); });
+        document.querySelectorAll('#holidaySelector .sec-btn').forEach(b=>{ b.addEventListener('click',(e)=>{ document.querySelectorAll('#holidaySelector .sec-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); currentHoliday=b.dataset.holiday; refreshDisplay(); }); });
+        refreshDisplay();
+        window.addEventListener('resize',()=>{ extraChart.resize(); sankeyChart.resize(); });
+    })();
+</script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!-- pages/member/invoice-detail.wxml -->
+<view class="page" wx:if="{{!loading && record}}">
+
+  <!-- 顶部状态卡片 -->
+  <view class="status-hero {{record.status === 'ISSUED' ? 'issued' : record.status === 'PENDING' ? 'pending' : 'fail'}}">
+    <view class="status-icon-wrap">
+      <text class="status-icon">{{record.status === 'ISSUED' ? '✓' : record.status === 'PENDING' ? '⏳' : '✗'}}</text>
+    </view>
+    <text class="status-label">{{record.status === 'ISSUED' ? '已开票' : record.status === 'PENDING' ? '开具中' : '开具失败'}}</text>
+    <text class="status-amount">¥{{record.amount}}</text>
+    <text class="status-time">{{record.createTime ? record.createTime.slice(0,16) : ''}}</text>
+  </view>
+
+  <!-- 三个Tab -->
+  <view class="tabs-bar">
+    <view class="tab-item {{activeTab === idx ? 'active' : ''}}"
+      wx:for="{{tabs}}" wx:key="label" wx:for-index="idx"
+      bindtap="switchTab" data-idx="{{idx}}">
+      {{item.label}}
+    </view>
+  </view>
+
+  <!-- Tab 0：发票详情 -->
+  <view class="tab-content" wx:if="{{activeTab === 0}}">
+    <view class="detail-card">
+      <view class="detail-row">
+        <text class="dl">发票类型</text>
+        <text class="dv">{{record.invoiceType || '增值税普通发票'}}</text>
+      </view>
+      <view class="detail-row">
+        <text class="dl">发票抬头</text>
+        <text class="dv">{{record.titleName}}</text>
+      </view>
+      <view class="detail-row" wx:if="{{record.taxNo}}">
+        <text class="dl">税号</text>
+        <text class="dv">{{record.taxNo}}</text>
+      </view>
+      <view class="detail-row">
+        <text class="dl">开票金额</text>
+        <text class="dv amount">¥{{record.amount}}</text>
+      </view>
+      <view class="detail-row" wx:if="{{record.invoiceNo}}">
+        <text class="dl">发票号码</text>
+        <text class="dv">{{record.invoiceNo}}</text>
+      </view>
+      <view class="detail-row">
+        <text class="dl">关联订单</text>
+        <text class="dv small">{{record.orderNo || '—'}}</text>
+      </view>
+      <view class="detail-row">
+        <text class="dl">申请时间</text>
+        <text class="dv">{{record.createTime ? record.createTime.slice(0,16) : '—'}}</text>
+      </view>
+    </view>
+
+    <!-- 商品明细 -->
+    <view class="section-title">开票商品明细</view>
+    <view class="items-card">
+      <view class="item-header">
+        <text class="ih-name">商品名称</text>
+        <text class="ih-qty">数量</text>
+        <text class="ih-price">单价</text>
+        <text class="ih-amount">金额</text>
+      </view>
+      <view class="item-row" wx:for="{{record.items}}" wx:key="name">
+        <text class="ir-name">{{item.name}}</text>
+        <text class="ir-qty">{{item.quantity}}{{item.unit || ''}}</text>
+        <text class="ir-price">¥{{item.price}}</text>
+        <text class="ir-amount">¥{{item.amount}}</text>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-btns" wx:if="{{record.status === 'ISSUED'}}">
+      <view class="act-btn download" bindtap="downloadInvoice">下载图片</view>
+      <view class="act-btn reissue" bindtap="openReissue">申请换开</view>
+      <view class="act-btn manual" bindtap="openManual">人工处理</view>
+    </view>
+  </view>
+
+  <!-- Tab 1：抵税金额 -->
+  <view class="tab-content" wx:if="{{activeTab === 1}}">
+    <view class="tax-card">
+      <view class="tax-hero">
+        <text class="tax-label">可抵税金额</text>
+        <text class="tax-amount">¥{{record.taxAmount || '—'}}</text>
+      </view>
+      <view class="tax-tip">
+        <text>• 本张发票含税金额 ¥{{record.amount}}，适用税率 9%</text>
+        <text>• 可抵扣进项税额 ¥{{record.taxAmount || '—'}}</text>
+        <text>• 如需专票，请申请换开增值税专用发票</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Tab 2：开发发票（申请换开专票） -->
+  <view class="tab-content" wx:if="{{activeTab === 2}}">
+    <view class="upgrade-card">
+      <text class="upgrade-title">申请增值税专用发票</text>
+      <text class="upgrade-desc">如您的公司需要进项税抵扣，可申请将普通发票换开为增值税专用发票（需提供完整开票信息）</text>
+      <view class="upgrade-notice">
+        <text>• 换开专票需要提供税号、开户行、银行账号、注册地址、注册电话</text>
+        <text>• 普通发票开具后7个工作日内可申请换开</text>
+        <text>• 换开成功后原发票将作废</text>
+      </view>
+      <view class="upgrade-btn" bindtap="openReissue">申请换开专票</view>
+    </view>
+  </view>
+
+</view>
+
+<view class="loading-page" wx:elif="{{loading}}">
+  <text>加载中...</text>
+</view>
+
+<!-- 换开/人工申请弹窗 -->
+<view class="modal-mask" wx:if="{{showChangeModal}}" bindtap="closeChangeModal"></view>
+<view class="change-modal" wx:if="{{showChangeModal}}">
+  <view class="modal-header">
+    <text class="modal-title">{{changeType === 'REISSUE' ? '申请换开发票' : '申请人工处理'}}</text>
+    <text class="modal-close" bindtap="closeChangeModal">✕</text>
+  </view>
+  <view class="modal-body">
+    <view class="form-group">
+      <text class="form-label">{{changeType === 'REISSUE' ? '换开原因' : '处理说明'}} *</text>
+      <textarea class="change-textarea"
+                placeholder="{{changeType === 'REISSUE' ? '请说明换开原因（如需要专票、信息有误等）' : '请描述您遇到的问题，客服将尽快联系您'}}"
+                value="{{changeReason}}"
+                bindinput="onChangeReasonInput"
+                maxlength="200" auto-height/>
+    </view>
+    <view class="change-notice" wx:if="{{changeType === 'REISSUE'}}">
+      提示：换开申请提交后，客服将在1-3个工作日内处理，原发票将作废。
+    </view>
+    <view class="change-notice" wx:if="{{changeType === 'MANUAL'}}">
+      提示：提交后客服将主动联系您处理，请保持手机畅通。
+    </view>
+  </view>
+  <view class="modal-submit {{submittingChange ? 'disabled' : ''}}" bindtap="submitChangeRequest">
+    {{submittingChange ? '提交中...' : '提交申请'}}
+  </view>
+</view>

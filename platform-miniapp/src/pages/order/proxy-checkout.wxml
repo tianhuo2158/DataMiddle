@@ -1,0 +1,97 @@
+<!-- 代客下单落地页 - 客服分享商品给顾客，顾客填写地址后下单 -->
+<view class="page">
+
+  <!-- 骨架屏 -->
+  <view class="skeleton" wx:if="{{loading}}">
+    <view class="sk-hero"></view>
+    <view class="sk-card"></view>
+    <view class="sk-card"></view>
+  </view>
+
+  <view wx:elif="{{!product}}">
+    <view class="error-state">
+      <text class="error-icon">😕</text>
+      <text class="error-text">商品信息无法加载</text>
+      <view class="error-sub">链接已失效，请重新获取</view>
+    </view>
+  </view>
+
+  <view wx:else>
+    <!-- 代客标识条 -->
+    <view class="proxy-banner" wx:if="{{proxyNickname}}">
+      <text class="proxy-avatar">👤</text>
+      <text class="proxy-tip">{{proxyNickname}} 为您推荐了这件商品</text>
+    </view>
+
+    <!-- 商品卡片（不显示价格） -->
+    <view class="product-card">
+      <view class="prod-img-wrap">
+        <image wx:if="{{product.imageUrl || product.productImage}}" class="prod-img"
+               src="{{product.imageUrl || product.productImage}}" mode="aspectFill"/>
+        <view wx:else class="prod-img-ph"><text>📦</text></view>
+      </view>
+      <view class="prod-info">
+        <text class="prod-name">{{product.productName}}</text>
+        <text class="prod-desc" wx:if="{{product.description}}">{{product.description}}</text>
+        <!-- 规格选择 -->
+        <view class="spec-row" wx:if="{{specOptions.length > 0}}">
+          <text class="spec-label">规格</text>
+          <view class="spec-btns">
+            <view class="spec-btn {{selectedSpecIdx === idx ? 'active' : ''}}"
+                  wx:for="{{specOptions}}" wx:key="*this" wx:for-index="idx"
+                  bindtap="selectSpec" data-idx="{{idx}}">
+              {{item}}
+            </view>
+          </view>
+        </view>
+        <!-- 数量 -->
+        <view class="qty-row">
+          <text class="qty-label">数量</text>
+          <view class="qty-ctrl">
+            <view class="qty-btn" bindtap="changeQty" data-delta="{{-1}}">−</view>
+            <text class="qty-num">{{quantity}}</text>
+            <view class="qty-btn" bindtap="changeQty" data-delta="{{1}}">+</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 收货地址 -->
+    <view class="section-card" bindtap="selectAddress">
+      <view class="section-title">收货地址</view>
+      <view wx:if="{{selectedAddr}}" class="addr-row">
+        <view class="addr-left">
+          <view class="addr-top">
+            <text class="addr-name">{{selectedAddr.receiverName}}</text>
+            <text class="addr-phone">{{selectedAddr.receiverPhone}}</text>
+          </view>
+          <text class="addr-detail">{{selectedAddr.province}}{{selectedAddr.city}}{{selectedAddr.district}}{{selectedAddr.address}}</text>
+        </view>
+        <text class="addr-arrow">›</text>
+      </view>
+      <view wx:else class="add-addr-tip">
+        <text class="add-icon">+</text>
+        <text class="add-text">点击添加收货地址</text>
+      </view>
+    </view>
+
+    <!-- 备注 -->
+    <view class="section-card">
+      <view class="remark-row">
+        <text class="remark-label">备注</text>
+        <input class="remark-input" placeholder="选填，留言给客服" value="{{remark}}" bindinput="onRemarkInput"/>
+      </view>
+    </view>
+
+    <view style="height:160rpx;"></view>
+
+    <!-- 底部提交 -->
+    <view class="submit-bar">
+      <view class="submit-notice">商品价格由客服协助确认</view>
+      <view class="submit-btn {{submitting ? 'disabled' : ''}}" bindtap="submitOrder">
+        {{submitting ? '提交中...' : '确认下单'}}
+      </view>
+    </view>
+  </view>
+
+</view>

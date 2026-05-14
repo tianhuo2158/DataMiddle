@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.platform.module.finance.mapper.CostTransactionMapper">
+
+    <!-- 汇总实际成本 -->
+    <select id="sumActualCost" resultType="map">
+        SELECT
+            SUM(total_cost) AS totalCost,
+            SUM(material_cost) AS materialCost,
+            SUM(labor_cost) AS laborCost,
+            SUM(overhead_cost) AS overheadCost
+        FROM cost_transaction
+        WHERE product_id = #{productId}
+          AND legal_entity_id = #{legalEntityId}
+          AND DATE_FORMAT(transaction_date, '%Y-%m') = #{period}
+    </select>
+
+</mapper>

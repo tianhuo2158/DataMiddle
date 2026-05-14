@@ -1,0 +1,84 @@
+<!-- 会员码 -->
+<view class="page" wx:if="{{!loading}}">
+
+  <!-- 卡片 -->
+  <view class="card">
+    <!-- 卡片顶部：渐变背景 -->
+    <view class="card-header">
+      <view class="card-brand">
+        <text class="brand-name">供应链商城</text>
+        <text class="brand-sub">会员专属码</text>
+      </view>
+      <view class="level-badge">
+        <text>{{levelInfo.levelName || userInfo.levelCode || '普通会员'}}</text>
+      </view>
+    </view>
+
+    <!-- 会员信息 -->
+    <view class="member-info">
+      <view class="member-avatar">
+        <text>{{userInfo.realName ? userInfo.realName[0] : userInfo.nickname ? userInfo.nickname[0] : '会'}}</text>
+      </view>
+      <view class="member-meta">
+        <text class="member-name">{{userInfo.realName || userInfo.nickname || '会员'}}</text>
+        <text class="member-no">会员号：{{cardNo}}</text>
+      </view>
+      <view class="points-wrap">
+        <text class="points-val">{{userInfo.availablePoints || 0}}</text>
+        <text class="points-label">可用积分</text>
+      </view>
+    </view>
+
+    <!-- 二维码区域 -->
+    <view class="qr-area">
+      <!-- 模拟二维码（实际使用wx.createQRCode或后端生成） -->
+      <view class="qr-mock">
+        <view class="qr-inner">
+          <text class="qr-code-text">{{dynamicCode}}</text>
+          <text class="qr-tip">动态验证码</text>
+        </view>
+      </view>
+
+      <!-- 进度条 -->
+      <view class="progress-wrap">
+        <view class="progress-bar">
+          <view class="progress-fill" style="width: {{codeExpire / 60 * 100}}%"></view>
+        </view>
+        <text class="expire-text">{{codeExpire}}秒后刷新</text>
+      </view>
+    </view>
+
+    <!-- 卡号条码区 -->
+    <view class="barcode-area">
+      <view class="barcode-mock">
+        <view wx:for="{{20}}" wx:key="index" class="bar-line" style="height: {{40 + (index % 4) * 20}}rpx"></view>
+      </view>
+      <text class="barcode-text">{{cardNo}}</text>
+    </view>
+
+    <!-- 底部时间 -->
+    <view class="card-footer">
+      <text class="footer-time">{{currentTime}}</text>
+      <text class="footer-tip">请向收银员展示此码</text>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="actions">
+    <view class="action-btn" bindtap="refreshCode">
+      <text class="action-icon">🔄</text>
+      <text class="action-text">刷新验证码</text>
+    </view>
+    <view class="action-btn" bindtap="saveCard">
+      <text class="action-icon">💾</text>
+      <text class="action-text">保存卡片</text>
+    </view>
+  </view>
+
+  <view class="hint">
+    <text>此码每60秒自动刷新，请勿截图使用</text>
+  </view>
+
+</view>
+
+<view class="loading-wrap" wx:else><text>加载中...</text></view>

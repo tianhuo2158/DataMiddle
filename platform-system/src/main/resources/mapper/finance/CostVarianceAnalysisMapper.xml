@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.platform.module.finance.mapper.CostVarianceAnalysisMapper">
+
+    <!-- 查询差异趋势 -->
+    <select id="getVarianceTrend" resultType="com.platform.module.finance.entity.CostVarianceAnalysis">
+        SELECT *
+        FROM cost_variance_analysis
+        WHERE product_id = #{productId}
+          AND legal_entity_id = #{legalEntityId}
+          AND analysis_period BETWEEN #{startPeriod} AND #{endPeriod}
+        ORDER BY analysis_period ASC
+    </select>
+
+</mapper>

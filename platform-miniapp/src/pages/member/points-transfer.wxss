@@ -1,0 +1,68 @@
+/* pages/member/points-transfer.wxss */
+page { background: #F5F5F5; }
+.container { min-height: 100vh; }
+
+/* 积分余额卡片 */
+.balance-card {
+  background: linear-gradient(135deg, #52b26b 0%, #3a9958 100%);
+  padding: 48rpx 40rpx 56rpx;
+  display: flex; flex-direction: column; align-items: center;
+}
+.bal-label { font-size: 26rpx; color: rgba(255,255,255,0.8); margin-bottom: 12rpx; }
+.bal-num { font-size: 72rpx; font-weight: 700; color: #fff; letter-spacing: 2rpx; }
+.bal-tip { font-size: 22rpx; color: rgba(255,255,255,0.7); margin-top: 12rpx; }
+
+/* 标签栏 */
+.tabs-bar { display: flex; background: #fff; border-bottom: 1rpx solid #f0f0f0; }
+.tab-item { flex: 1; text-align: center; padding: 28rpx 0; font-size: 28rpx; color: #666; position: relative; }
+.tab-item.active { color: #222; font-weight: 600; }
+.tab-item.active::after {
+  content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 40rpx; height: 4rpx; background: #222; border-radius: 2rpx;
+}
+
+/* 表单 */
+.form-card { background: #fff; margin-top: 16rpx; padding: 32rpx 32rpx; }
+.form-section { margin-bottom: 32rpx; }
+.form-section-title { font-size: 26rpx; color: #999; display: block; margin-bottom: 16rpx; }
+.input-wrap { background: #F7F7F7; border-radius: 12rpx; padding: 0 24rpx; display: flex; align-items: center; }
+.form-input { flex: 1; height: 88rpx; font-size: 30rpx; color: #222; }
+.amount-wrap { }
+.amount-input { }
+.input-unit { font-size: 28rpx; color: #999; flex-shrink: 0; margin-left: 12rpx; }
+
+/* 快速选择 */
+.quick-row { display: flex; gap: 16rpx; margin-top: 20rpx; }
+.quick-btn {
+  flex: 1; text-align: center; padding: 16rpx 0;
+  background: #F0F0F0; border-radius: 8rpx;
+  font-size: 26rpx; color: #555;
+}
+
+/* 说明 */
+.notice-box { background: #F9F9F9; border-radius: 12rpx; padding: 24rpx; }
+.notice-item { display: block; font-size: 24rpx; color: #999; line-height: 2; }
+
+/* 提交栏 */
+.submit-bar { padding: 24rpx 32rpx; padding-bottom: calc(24rpx + env(safe-area-inset-bottom)); background: #fff; margin-top: 16rpx; }
+.submit-btn {
+  background: #222; color: #fff; text-align: center;
+  padding: 28rpx; border-radius: 50rpx; font-size: 30rpx; font-weight: 600;
+}
+.submit-btn.disabled { background: #ccc; }
+
+/* 记录 */
+.record-card {
+  background: #fff; margin: 16rpx 24rpx 0; padding: 28rpx 24rpx;
+  border-radius: 12rpx; display: flex; justify-content: space-between; align-items: center;
+}
+.record-left { flex: 1; }
+.record-phone { display: block; font-size: 28rpx; color: #222; margin-bottom: 8rpx; }
+.record-time { font-size: 24rpx; color: #aaa; }
+.record-amount { font-size: 30rpx; font-weight: 700; color: #e84026; }
+
+/* 空状态 */
+.empty-tip { display: flex; flex-direction: column; align-items: center; padding-top: 120rpx; }
+.empty-icon { font-size: 80rpx; margin-bottom: 24rpx; }
+.empty-text { font-size: 28rpx; color: #bbb; }
+.loading-tip { text-align: center; padding-top: 80rpx; color: #ccc; font-size: 26rpx; }

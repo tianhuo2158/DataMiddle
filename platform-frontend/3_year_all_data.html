@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>三年费用分析报告 | 集团经营汇报</title>
+    <!-- 字体 & 图表库 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f4f7fd;
+            font-family: 'Inter', sans-serif;
+            padding: 32px 28px;
+            color: #1e2f3e;
+        }
+
+        .report-container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        /* 头部 */
+        .header {
+            margin-bottom: 28px;
+        }
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1f4b6e, #2c7aa0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+        .header p {
+            color: #5f7e9c;
+            font-size: 14px;
+            margin-top: 8px;
+            border-left: 3px solid #2b6e9e;
+            padding-left: 14px;
+        }
+
+        /* KPI卡片 */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+        .kpi-card {
+            background: white;
+            border-radius: 24px;
+            padding: 18px 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            border: 1px solid #eef2f8;
+            transition: transform 0.2s;
+        }
+        .kpi-card:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(0,0,0,0.05); }
+        .kpi-title {
+            font-size: 13px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #6c86a3;
+            margin-bottom: 10px;
+        }
+        .kpi-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1e3a5f;
+            line-height: 1.2;
+        }
+        .kpi-trend {
+            font-size: 13px;
+            margin-top: 8px;
+            display: inline-block;
+            background: #f0f4fa;
+            padding: 2px 10px;
+            border-radius: 20px;
+        }
+        .trend-up { color: #2b7e3a; background: #e6f4ea; }
+        .trend-down { color: #c23d2b; background: #feece9; }
+
+        /* 图表双栏 */
+        .chart-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+        .chart-card {
+            flex: 1;
+            background: white;
+            border-radius: 24px;
+            padding: 20px;
+            border: 1px solid #eef2f8;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+        .chart-card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 18px;
+            padding-left: 12px;
+            border-left: 4px solid #2b6e9e;
+            color: #2c4c6e;
+        }
+        canvas { max-height: 280px; width: 100%; }
+
+        /* 表格区域 */
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 28px 0 16px 0;
+            color: #1f486b;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .data-table-wrapper {
+            background: white;
+            border-radius: 24px;
+            border: 1px solid #eef2f8;
+            overflow-x: auto;
+            margin-bottom: 28px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            min-width: 800px;
+        }
+        th {
+            background: #f8fafd;
+            padding: 14px 12px;
+            text-align: center;
+            font-weight: 600;
+            color: #1f3b4c;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 13px;
+        }
+        td {
+            padding: 10px 12px;
+            text-align: right;
+            border-bottom: 1px solid #edf2f7;
+            color: #2c3f55;
+        }
+        td:first-child, th:first-child {
+            text-align: left;
+            font-weight: 500;
+            position: sticky;
+            left: 0;
+            background: white;
+            z-index: 2;
+        }
+        tr:hover td {
+            background-color: #fafcff;
+        }
+        .badge-change {
+            font-weight: 600;
+            border-radius: 20px;
+            padding: 2px 8px;
+            display: inline-block;
+            font-size: 12px;
+        }
+        .negative { color: #c23d2b; background: #feece9; }
+        .positive { color: #2b7e3a; background: #e6f4ea; }
+        .footer-note {
+            margin-top: 24px;
+            font-size: 12px;
+            color: #7f9bbc;
+            text-align: right;
+            border-top: 1px solid #e2eaf1;
+            padding-top: 16px;
+        }
+        @media (max-width: 700px) {
+            body { padding: 20px 16px; }
+            .kpi-value { font-size: 26px; }
+        }
+    </style>
+</head>
+<body>
+<div class="report-container">
+    <div class="header">
+        <h1><i class="fas fa-chart-line" style="margin-right: 12px; color: #2b6e9e;"></i>三年费用分析报告</h1>
+        <p>2023-2025 管理口径费用全景 | 同比变动 & 结构优化洞察</p>
+    </div>
+
+    <!-- KPI 卡片 -->
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <!-- 趋势图表区 -->
+    <div class="chart-row">
+        <div class="chart-card">
+            <h3><i class="fas fa-chart-column"></i> 总费用趋势 (合并口径)</h3>
+            <canvas id="totalExpenseChart"></canvas>
+        </div>
+        <div class="chart-card">
+            <h3><i class="fas fa-users"></i> 人工薪酬对比</h3>
+            <canvas id="salaryChart"></canvas>
+        </div>
+        <div class="chart-card">
+            <h3><i class="fas fa-chart-pie"></i> 2025年费用构成</h3>
+            <canvas id="pieChart2025"></canvas>
+        </div>
+    </div>
+
+    <!-- 详细费用表格：合并费用明细（含同比） -->
+    <div class="section-title">
+        <i class="fas fa-table-list"></i> 合并费用明细 (管理费用+销售费用)
+        <span style="font-size:13px; font-weight:normal; margin-left:8px;">单位：万元</span>
+    </div>
+    <div class="data-table-wrapper" id="combinedTableWrapper">
+        <!-- 动态渲染合并费用表格 -->
+    </div>
+
+    <div class="footer-note">
+        ⚡ 数据源自2023-2025年管理报表；合并费用包含管理费用与销售费用总计；快递费用为独立统计项，已包含在总计中。<br>
+        📊 2025年总费用（合并+快递）为4,389.43万元，同比2024年增长4.57%。
+    </div>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // 基于提供的MD文件，提取三年费用核心数据 (管理费用、销售费用、合并费用)
+    // 构建详细明细数组用于渲染表格
+    // --------------------------------------------------------------
+
+    // 管理费用明细 (2023-2025)
+    const adminExpenses = [
+        { name: "（一）人工薪酬", y23: 1328.90, y24: 1392.22, y25: 1444.30 },
+        { name: "1、工资", y23: 1100.57, y24: 1198.61, y25: 1205.06 },
+        { name: "2、离职工资", y23: 1.72, y24: 2.30, y25: 5.16 },
+        { name: "3、年金奖", y23: 18.40, y24: 19.85, y25: 24.42 },
+        { name: "5、奖金、绩效、分红", y23: 4.33, y24: 1.06, y25: 1.06 },
+        { name: "6、职工福利", y23: 47.16, y24: 40.00, y25: 50.33 },
+        { name: "9、社保", y23: 135.86, y24: 107.45, y25: 143.93 },
+        { name: "（二）固定资产折旧及摊销费用", y23: 407.72, y24: 437.05, y25: 488.65 },
+        { name: "1、折旧费", y23: 217.60, y24: 285.29, y25: 298.28 },
+        { name: "2、摊销费", y23: 190.11, y24: 151.76, y25: 190.36 },
+        { name: "（三）其他费用", y23: 824.74, y24: 851.21, y25: 674.17 },
+        { name: "5、业务宣传、广告费", y23: 291.40, y24: 168.98, y25: 30.67 },
+        { name: "16、水电暖费", y23: 79.90, y24: 99.90, y25: 124.79 },
+        { name: "23、税费", y23: 31.29, y24: 100.34, y25: 82.08 }
+    ];
+
+    // 销售费用明细
+    const salesExpenses = [
+        { name: "（一）人工薪酬", y23: 522.39, y24: 612.24, y25: 754.77 },
+        { name: "1、工资", y23: 368.99, y24: 478.25, y25: 581.91 },
+        { name: "6、职工福利", y23: 31.68, y24: 13.84, y25: 32.64 },
+        { name: "9、社保", y23: 60.76, y24: 103.50, y25: 114.28 },
+        { name: "（二）固定资产折旧及摊销费用", y23: 182.99, y24: 196.80, y25: 229.68 },
+        { name: "（三）其他费用", y23: 255.48, y24: 305.22, y25: 418.01 },
+        { name: "5、业务宣传、广告费", y23: 85.30, y24: 77.65, y25: 125.41 },
+        { name: "12、业务费", y23: 48.56, y24: 88.46, y25: 79.31 },
+        { name: "14、办公、邮电费", y23: 20.09, y24: 29.99, y25: 27.15 }
+    ];
+
+    // 合并费用明细 (管理费用+销售费用，同表内容)
+    const combinedExpenses = [
+        { name: "（一）人工薪酬", y23: 1851.28, y24: 2004.46, y25: 2199.07, diff: 194.61 },
+        { name: "1、工资", y23: 1469.56, y24: 1676.86, y25: 1786.96, diff: 110.10 },
+        { name: "2、离职工资", y23: 13.39, y24: 7.48, y25: 15.97, diff: 8.49 },
+        { name: "3、年金奖", y23: 21.20, y24: 27.12, y25: 33.84, diff: 6.72 },
+        { name: "6、职工福利", y23: 78.84, y24: 53.84, y25: 82.97, diff: 29.13 },
+        { name: "9、社保", y23: 196.62, y24: 210.96, y25: 258.21, diff: 47.25 },
+        { name: "（二）固定资产折旧及摊销费用", y23: 590.70, y24: 633.85, y25: 718.33, diff: 84.48 },
+        { name: "1、折旧费", y23: 247.55, y24: 298.19, y25: 310.09, diff: 11.90 },
+        { name: "2、摊销费", y23: 357.90, y24: 335.66, y25: 415.12, diff: 79.46 },
+        { name: "其中： 办公租赁及物业费", y23: 103.57, y24: 91.16, y25: 204.49, diff: 113.33 },
+        { name: "店面租赁费摊销", y23: 348.77, y24: 222.24, y25: 137.95, diff: -84.29 },
+        { name: "（三）其他费用", y23: 1080.22, y24: 1156.42, y25: 1092.19, diff: -64.23 },
+        { name: "1、运输费", y23: 77.74, y24: 41.32, y25: 48.43, diff: 7.11 },
+        { name: "5、业务宣传、广告费", y23: 376.70, y24: 246.63, y25: 156.08, diff: -90.55 },
+        { name: "6、车辆使用费", y23: 35.65, y24: 38.59, y25: 39.99, diff: 1.40 },
+        { name: "7、系统使用服务费", y23: 20.35, y24: 46.47, y25: 69.21, diff: 22.74 },
+        { name: "8、物料消耗费", y23: 51.06, y24: 9.85, y25: 44.40, diff: 34.55 },
+        { name: "11、差旅费", y23: 78.86, y24: 18.38, y25: 11.35, diff: -7.03 },
+        { name: "12、业务费", y23: 103.87, y24: 160.80, y25: 160.39, diff: -0.41 },
+        { name: "13、业务招待费", y23: 9.63, y24: 6.49, y25: 16.23, diff: 9.74 },
+        { name: "14、办公、邮电费", y23: 62.09, y24: 127.82, y25: 65.04, diff: -62.78 },
+        { name: "15、修理费", y23: 9.69, y24: 65.80, y25: 16.04, diff: -49.76 },
+        { name: "16、水电暖费", y23: 102.07, y24: 123.58, y25: 148.64, diff: 25.06 },
+        { name: "23、税费", y23: 35.56, y24: 103.02, y25: 105.03, diff: 2.01 },
+        { name: "28、主营业务成本--实际费用", y23: 38.35, y24: 69.87, y25: 108.56, diff: 38.69 },
+        { name: "29、检验检测费", y23: 7.22, y24: 3.15, y25: 11.02, diff: 7.87 },
+        { name: "30、招聘费", y23: 0.79, y24: 0.63, y25: 7.53, diff: 6.90 },
+        { name: "合计（合并）", y23: 3482.58, y24: 3794.74, y25: 4009.59, diff: 214.85 },
+        { name: "快递费用", y23: 430.98, y24: 402.62, y25: 379.85, diff: -22.77 },
+        { name: "总计（含快递）", y23: 3913.55, y24: 4197.36, y25: 4389.43, diff: 192.07 }
+    ];
+
+    // 渲染KPI卡片
+    function renderKPI() {
+        const total2025 = combinedExpenses.find(e => e.name === "总计（含快递）").y25;
+        const total2024 = combinedExpenses.find(e => e.name === "总计（含快递）").y24;
+        const total2023 = combinedExpenses.find(e => e.name === "总计（含快递）").y23;
+        const labor2025 = combinedExpenses.find(e => e.name === "（一）人工薪酬").y25;
+        const dep2025 = combinedExpenses.find(e => e.name === "（二）固定资产折旧及摊销费用").y25;
+        const yoy = ((total2025 - total2024) / total2024 * 100).toFixed(1);
+        const yoyClass = yoy >= 0 ? 'positive' : 'negative';
+        const container = document.getElementById('kpiGrid');
+        container.innerHTML = `
+            <div class="kpi-card"><div class="kpi-title"><i class="fas fa-chart-line"></i> 总费用 (含快递)</div><div class="kpi-value">${total2025.toFixed(2)} 万</div><div class="kpi-trend ${yoyClass}">同比 ${yoy >= 0 ? '+' : ''}${yoy}%</div><div class="kpi-sub">2024: ${total2024.toFixed(2)}万 | 2023: ${total2023.toFixed(2)}万</div></div>
+            <div class="kpi-card"><div class="kpi-title"><i class="fas fa-user-tie"></i> 人工薪酬总额</div><div class="kpi-value">${labor2025.toFixed(2)} 万</div><div class="kpi-trend">占费用比 ${(labor2025/total2025*100).toFixed(1)}%</div><div class="kpi-sub">同比 +${(labor2025 - combinedExpenses.find(e=>e.name==="（一）人工薪酬").y24).toFixed(2)}万</div></div>
+            <div class="kpi-card"><div class="kpi-title"><i class="fas fa-building"></i> 折旧及摊销</div><div class="kpi-value">${dep2025.toFixed(2)} 万</div><div class="kpi-trend">同比 +${(dep2025 - combinedExpenses.find(e=>e.name==="（二）固定资产折旧及摊销费用").y24).toFixed(2)}万</div><div class="kpi-sub">固定资产投入加大</div></div>
+            <div class="kpi-card"><div class="kpi-title"><i class="fas fa-chart-simple"></i> 其他费用</div><div class="kpi-value">${(total2025 - labor2025 - dep2025).toFixed(2)} 万</div><div class="kpi-trend">较2024变化 ${((total2025 - labor2025 - dep2025) - (total2024 - combinedExpenses.find(e=>e.name==="（一）人工薪酬").y24 - combinedExpenses.find(e=>e.name==="（二）固定资产折旧及摊销费用").y24)).toFixed(2)}万</div></div>
+        `;
+    }
+
+    // 图表1: 总费用趋势
+    let totalChart, salaryChart, pieChart;
+    function initCharts() {
+        const years = ['2023', '2024', '2025'];
+        const totalWithExpress = combinedExpenses.filter(e => e.name === "总计（含快递）").map(e => e.y23).concat(combinedExpenses.filter(e => e.name === "总计（含快递）").map(e => e.y24)).concat(combinedExpenses.filter(e => e.name === "总计（含快递）").map(e => e.y25));
+        const laborTotal = combinedExpenses.filter(e => e.name === "（一）人工薪酬").map(e => [e.y23, e.y24, e.y25])[0];
+        const depTotal = combinedExpenses.filter(e => e.name === "（二）固定资产折旧及摊销费用").map(e => [e.y23, e.y24, e.y25])[0];
+
+        const ctxTotal = document.getElementById('totalExpenseChart').getContext('2d');
+        totalChart = new Chart(ctxTotal, {
+            type: 'line',
+            data: { labels: years, datasets: [{ label: '总费用 (含快递) 万元', data: totalWithExpress, borderColor: '#2c7aa0', backgroundColor: 'rgba(44,122,160,0.05)', tension: 0.2, fill: true, pointRadius: 5, pointBackgroundColor: '#1f5e82' }] },
+            options: { responsive: true, plugins: { tooltip: { callbacks: { label: (ctx) => `${ctx.raw.toFixed(2)} 万元` } } } }
+        });
+
+        const ctxSalary = document.getElementById('salaryChart').getContext('2d');
+        salaryChart = new Chart(ctxSalary, {
+            type: 'bar',
+            data: { labels: years, datasets: [{ label: '人工薪酬总额 (万元)', data: laborTotal, backgroundColor: '#e68a2e', borderRadius: 8 }] },
+            options: { responsive: true }
+        });
+
+        // 2025费用构成饼图
+        const labor2025 = laborTotal[2];
+        const dep2025 = depTotal[2];
+        const other2025 = totalWithExpress[2] - labor2025 - dep2025;
+        const ctxPie = document.getElementById('pieChart2025').getContext('2d');
+        pieChart = new Chart(ctxPie, {
+            type: 'pie',
+            data: { labels: ['人工薪酬', '折旧及摊销', '其他费用'], datasets: [{ data: [labor2025, dep2025, other2025], backgroundColor: ['#2c6280', '#6fbf73', '#f2c94c'] }] },
+            options: { plugins: { tooltip: { callbacks: { label: (ctx) => `${ctx.label}: ${ctx.raw.toFixed(2)}万元 (${(ctx.raw/totalWithExpress[2]*100).toFixed(1)}%)` } } } }
+        });
+    }
+
+    // 渲染合并费用明细表格 (完整)
+    function renderCombinedTable() {
+        const container = document.getElementById('combinedTableWrapper');
+        let html = `<table style="min-width: 800px;">
+            <thead>
+                <tr>
+                    <th>费用项目</th>
+                    <th>2023合计 (万元)</th>
+                    <th>2024合计 (万元)</th>
+                    <th>2025合计 (万元)</th>
+                    <th>25 vs 24 (万元)</th>
+                </tr>
+            </thead>
+            <tbody>`;
+        combinedExpenses.forEach(item => {
+            const diffVal = item.diff !== undefined ? item.diff : (item.y25 - item.y24);
+            const diffClass = diffVal >= 0 ? 'positive' : 'negative';
+            const diffDisplay = diffVal.toFixed(2);
+            html += `<tr>
+                <td style="text-align:left;">${item.name}</td>
+                <td style="text-align:center;">${item.y23.toFixed(2)}</td>
+                <td style="text-align:center;">${item.y24.toFixed(2)}</td>
+                <td style="text-align:center;">${item.y25.toFixed(2)}</td>
+                <td style="text-align:center;"><span class="badge-change ${diffClass}">${diffVal >= 0 ? '+' : ''}${diffDisplay}</span></td>
+            </tr>`;
+        });
+        html += `</tbody></table>`;
+        container.innerHTML = html;
+    }
+
+    // 辅助: 由于管理费用和销售费用明细表格也很有价值，但页面过长，可选择性添加折叠或简单展示概要。为了完整，我们增加一个可切换的概要卡片或另附表格
+    // 为了更完整汇报，再生成一个管理费用和销售费用摘要表格 (主要项目)
+    function renderAdminSalesSummary() {
+        const summaryDiv = document.createElement('div');
+        summaryDiv.className = 'section-title';
+        summaryDiv.innerHTML = '<i class="fas fa-chart-simple"></i> 管理费用 & 销售费用核心对比 (2023-2025)';
+        const wrapper = document.createElement('div');
+        wrapper.className = 'data-table-wrapper';
+        wrapper.style.marginBottom = '20px';
+
+        // 管理费用核心行
+        const adminCore = adminExpenses.filter(e => e.name === "（一）人工薪酬" || e.name === "（二）固定资产折旧及摊销费用" || e.name === "（三）其他费用");
+        const salesCore = salesExpenses.filter(e => e.name === "（一）人工薪酬" || e.name === "（二）固定资产折旧及摊销费用" || e.name === "（三）其他费用");
+
+        let html = `<table><thead><tr><th>费用分类</th><th>科目</th><th>2023</th><th>2024</th><th>2025</th></tr></thead><tbody>`;
+        adminCore.forEach(a => {
+            html += `<tr><td style="background:#f9fbfe;">管理费用</td><td>${a.name}</td><td>${a.y23.toFixed(2)}</td><td>${a.y24.toFixed(2)}</td><td>${a.y25.toFixed(2)}</td></tr>`;
+        });
+        salesCore.forEach(s => {
+            html += `<tr><td style="background:#f9fbfe;">销售费用</td><td>${s.name}</td><td>${s.y23.toFixed(2)}</td><td>${s.y24.toFixed(2)}</td><td>${s.y25.toFixed(2)}</td></tr>`;
+        });
+        html += `</tbody></table>`;
+        wrapper.innerHTML = html;
+        const combinedTableWrapper = document.getElementById('combinedTableWrapper');
+        combinedTableWrapper.parentNode.insertBefore(summaryDiv, combinedTableWrapper);
+        combinedTableWrapper.parentNode.insertBefore(wrapper, combinedTableWrapper);
+    }
+
+    // 初始化所有
+    function init() {
+        renderKPI();
+        initCharts();
+        renderCombinedTable();
+    }
+
+    init();
+</script>
+</body>
+</html>

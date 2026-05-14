@@ -1,0 +1,100 @@
+/* pages/exchange/detail.wxss */
+.container { display: flex; flex-direction: column; min-height: 100vh; background: #f5f5f5; }
+
+/* 骨架屏 */
+.loading-page { padding: 0 0 160rpx; }
+.sk-image { width: 100%; height: 680rpx; background: #f0f0f0; }
+.sk-info { padding: 24rpx; background: #fff; margin-top: 16rpx; }
+.sk-line { height: 28rpx; background: #f0f0f0; border-radius: 8rpx; margin-bottom: 16rpx; }
+.sk-line.long { width: 60%; }
+.sk-line.mid { width: 40%; }
+.sk-line.short { width: 30%; }
+
+.content-scroll { flex: 1; }
+
+/* 商品图片 */
+.product-image-wrap { width: 100%; height: 680rpx; background: #fff; }
+.product-image { width: 100%; height: 100%; }
+.product-image-placeholder {
+  width: 100%; height: 100%;
+  background: linear-gradient(135deg, #FF6B35, #FF8C00);
+  display: flex; align-items: center; justify-content: center;
+}
+.product-image-placeholder text { font-size: 120rpx; color: #fff; font-weight: bold; }
+
+/* 商品信息卡片 */
+.product-info-card { background: #fff; padding: 24rpx; margin-bottom: 16rpx; }
+.points-cost { display: flex; align-items: baseline; margin-bottom: 12rpx; }
+.cost-val { font-size: 56rpx; color: #FF6B35; font-weight: bold; margin-right: 4rpx; }
+.cost-unit { font-size: 26rpx; color: #FF6B35; }
+.product-name { font-size: 34rpx; color: #333; font-weight: bold; display: block; margin-bottom: 12rpx; }
+.product-desc { font-size: 26rpx; color: #999; display: block; margin-bottom: 20rpx; }
+.product-meta { display: flex; border-top: 1rpx solid #f5f5f5; padding-top: 20rpx; }
+.meta-item { flex: 1; display: flex; flex-direction: column; align-items: center; }
+.meta-label { font-size: 22rpx; color: #999; }
+.meta-val { font-size: 28rpx; color: #333; font-weight: 500; margin-top: 6rpx; }
+.meta-val.low { color: #F44336; }
+.meta-val.points { color: #FF6B35; }
+
+/* 数量选择 */
+.quantity-card { background: #fff; padding: 24rpx; margin-bottom: 16rpx; }
+.card-title { font-size: 28rpx; color: #333; font-weight: bold; display: block; margin-bottom: 20rpx; }
+.quantity-selector { display: flex; align-items: center; margin-bottom: 16rpx; }
+.qty-btn {
+  width: 72rpx; height: 72rpx; border-radius: 50%;
+  background: #f5f5f5;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 40rpx; color: #333;
+}
+.qty-btn.disabled { color: #ccc; }
+.qty-val { font-size: 40rpx; color: #333; font-weight: bold; min-width: 80rpx; text-align: center; margin: 0 8rpx; }
+.qty-hint { font-size: 24rpx; color: #FF6B35; }
+
+/* 地址卡片 */
+.address-card {
+  background: #fff; padding: 24rpx; margin-bottom: 16rpx;
+  display: flex; align-items: center;
+}
+.address-info { flex: 1; }
+.address-placeholder { flex: 1; display: flex; align-items: center; }
+.addr-icon { font-size: 40rpx; margin-right: 12rpx; }
+.addr-tip { font-size: 28rpx; color: #999; }
+.addr-arrow { font-size: 36rpx; color: #ccc; margin-left: 8rpx; }
+.address-top { display: flex; margin-bottom: 8rpx; }
+.addr-name { font-size: 28rpx; color: #333; font-weight: 500; margin-right: 16rpx; }
+.addr-phone { font-size: 26rpx; color: #666; }
+.addr-detail { font-size: 24rpx; color: #999; display: block; }
+
+/* 空状态 */
+.empty-state {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; padding: 200rpx 0;
+}
+.empty-icon { font-size: 96rpx; display: block; margin-bottom: 24rpx; }
+.empty-text { font-size: 28rpx; color: #999; display: block; margin-bottom: 32rpx; }
+.go-back-btn {
+  background: #FF6B35; color: #fff;
+  padding: 16rpx 48rpx; border-radius: 40rpx; font-size: 28rpx;
+}
+
+/* 底部操作栏 */
+.bottom-bar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20rpx 32rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  background: #fff;
+  border-top: 1rpx solid #f0f0f0;
+  box-shadow: 0 -4rpx 16rpx rgba(0,0,0,0.06);
+}
+.points-summary { display: flex; align-items: baseline; }
+.summary-label { font-size: 24rpx; color: #999; margin-right: 4rpx; }
+.summary-points { font-size: 48rpx; color: #FF6B35; font-weight: bold; margin-right: 4rpx; }
+.summary-unit { font-size: 22rpx; color: #FF6B35; }
+.exchange-btn {
+  background: linear-gradient(135deg, #FF6B35, #FF4444);
+  color: #fff; font-size: 30rpx; font-weight: bold;
+  padding: 0 64rpx; height: 88rpx; line-height: 88rpx;
+  border-radius: 44rpx;
+}
+.exchange-btn.disabled { background: linear-gradient(135deg, #ccc, #aaa); }

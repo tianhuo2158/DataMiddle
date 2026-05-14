@@ -1,0 +1,70 @@
+/* 编辑资料样式 */
+.page { background: #F5F5F5; min-height: 100vh; }
+
+.loading-wrap { display: flex; justify-content: center; align-items: center; height: 400rpx; color: #999; font-size: 28rpx; }
+
+/* 头像区 */
+.avatar-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60rpx 0 40rpx;
+  background: #fff;
+  margin-bottom: 20rpx;
+}
+.avatar-wrap {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  background: #F0F0F0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16rpx;
+  border: 4rpx solid #E8E8E8;
+}
+.avatar-ph { font-size: 80rpx; }
+.avatar-tip { font-size: 24rpx; color: #999; }
+
+/* 表单卡片 */
+.form-card { background: #fff; margin-bottom: 20rpx; }
+.form-item {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 32rpx;
+  min-height: 96rpx;
+}
+.form-item-col { flex-direction: column; align-items: flex-start; gap: 16rpx; }
+.form-divider { height: 1rpx; background: #F5F5F5; margin: 0 32rpx; }
+
+.form-label { width: 140rpx; font-size: 28rpx; color: #333; flex-shrink: 0; font-weight: 500; }
+.form-input { flex: 1; font-size: 28rpx; color: #222; }
+.form-textarea { width: 100%; font-size: 26rpx; color: #222; min-height: 100rpx; line-height: 1.6; }
+.form-value-gray { font-size: 28rpx; color: #999; flex: 1; }
+.form-readonly { font-size: 22rpx; color: #bbb; }
+
+.picker-val {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 8rpx;
+}
+.picker-val text:first-child { font-size: 28rpx; color: #222; flex: 1; }
+.picker-val .placeholder { color: #bbb; }
+.picker-arrow { font-size: 36rpx; color: #ccc; }
+
+/* 保存按钮 */
+.btn-wrap { padding: 40rpx 32rpx; }
+.btn-save {
+  background: #222 !important;
+  color: #fff !important;
+  border-radius: 8rpx !important;
+  height: 96rpx !important;
+  line-height: 96rpx !important;
+  font-size: 30rpx !important;
+  font-weight: 600 !important;
+  border: none !important;
+  letter-spacing: 4rpx !important;
+}
+.btn-save::after { border: none !important; }

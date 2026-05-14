@@ -1,0 +1,88 @@
+package com.platform.module.inventory.service.impl;
+
+import com.platform.module.inventory.mapper.StockReportMapper;
+import com.platform.module.inventory.service.StockReportService;
+import com.platform.module.inventory.vo.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
+
+/**
+ * 库存报表服务实现类
+ *
+ * @author platform
+ * @since 2026-01-09
+ */
+@Service
+public class StockReportServiceImpl implements StockReportService {
+
+    private static final Logger log = LoggerFactory.getLogger(StockReportServiceImpl.class);
+
+    @Autowired
+    private StockReportMapper stockReportMapper;
+
+    @Override
+    public List<StockDailyReportVO> queryDailyReport(LocalDate reportDate, String warehouseCode, String productCode) {
+        log.info("查询库存日报: date={}, warehouse={}, product={}", reportDate, warehouseCode, productCode);
+        return stockReportMapper.queryDailyReport(reportDate, warehouseCode, productCode);
+    }
+
+    @Override
+    public List<StockMonthlyReportVO> queryMonthlyReport(String reportMonth, String warehouseCode, String productCode) {
+        log.info("查询库存月报: month={}, warehouse={}, product={}", reportMonth, warehouseCode, productCode);
+        return stockReportMapper.queryMonthlyReport(reportMonth, warehouseCode, productCode);
+    }
+
+    @Override
+    public List<StockAgeAnalysisVO> analyzeStockAge(String warehouseCode, String productCode, Integer minDays) {
+        log.info("库龄分析: warehouse={}, product={}, minDays={}", warehouseCode, productCode, minDays);
+        return stockReportMapper.analyzeStockAge(warehouseCode, productCode, minDays);
+    }
+
+    @Override
+    public List<StockTurnoverReportVO> analyzeTurnover(String startDate, String endDate, 
+                                                       String warehouseCode, String productCode) {
+        log.info("周转率分析: period={} to {}, warehouse={}, product={}", 
+                startDate, endDate, warehouseCode, productCode);
+        return stockReportMapper.analyzeTurnover(startDate, endDate, warehouseCode, productCode);
+    }
+
+    @Override
+    public StockReportVO generateSummaryReport(String warehouseCode) {
+        log.info("生成库存汇总报表: warehouse={}", warehouseCode);
+        
+        StockReportVO report = new StockReportVO();
+        LocalDate today = LocalDate.now();
+        
+        // 设置报表基本信息
+        report.setReportDate(today);
+        report.setWarehouseCode(warehouseCode);
+        
+        // 获取日报数据
+        List<StockDailyReportVO> dailyData = queryDailyReport(today, warehouseCode, null);
+        report.setDailyData(dailyData);
+        
+        // 获取月报数据
+        String currentMonth = today.format(DateTimeFormatter.ofPattern("yyyy-MM"));
+        List<StockMonthlyReportVO> monthlyData = queryMonthlyReport(currentMonth, warehouseCode, null);
+        report.setMonthlyData(monthlyData);
+        
+        // 获取库龄分析(30天以上)
+        List<StockAgeAnalysisVO> ageAnalysis = analyzeStockAge(warehouseCode, null, 30);
+        report.setAgeAnalysis(ageAnalysis);
+        
+        // 获取周转率分析(最近30天)
+        String startDate = today.minusDays(30).toString();
+        String endDate = today.toString();
+        List<StockTurnoverReportVO> turnoverAnalysis = analyzeTurnover(startDate, endDate, warehouseCode, null);
+        report.setTurnoverAnalysis(turnoverAnalysis);
+        
+        log.info("库存汇总报表生成完成: warehouse={}", warehouseCode);
+        return report;
+    }
+}

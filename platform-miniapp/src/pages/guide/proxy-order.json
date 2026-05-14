@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "代客下单",
+  "navigationBarBackgroundColor": "#52b26b",
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": false,
+  "usingComponents": {}
+}

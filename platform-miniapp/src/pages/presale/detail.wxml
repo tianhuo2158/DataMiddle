@@ -1,0 +1,184 @@
+<!-- 预售详情页 - 小巴依 水墨黑白主题 -->
+<view class="page">
+
+  <!-- 商品图（占位） -->
+  <view class="detail-img-wrap">
+    <image wx:if="{{activity.coverImage}}" class="detail-img" src="{{activity.coverImage}}" mode="aspectFill"/>
+    <view wx:else class="detail-img-ph">
+      <view class="ph-sheep">
+        <view class="sh-body"></view>
+        <view class="sh-head"></view>
+        <view class="sh-ear-l"></view>
+        <view class="sh-ear-r"></view>
+        <view class="sh-leg sh-leg1"></view>
+        <view class="sh-leg sh-leg2"></view>
+        <view class="sh-leg sh-leg3"></view>
+        <view class="sh-leg sh-leg4"></view>
+      </view>
+    </view>
+    <!-- 活动状态浮层 -->
+    <view class="act-badge act-badge-{{activity.statusKey}}">{{activity.statusText}}</view>
+  </view>
+
+  <!-- 基本信息 -->
+  <view class="card">
+    <text class="prod-name">{{activity.activityName}}</text>
+    <text class="prod-desc">{{activity.description}}</text>
+
+    <!-- 价格区 -->
+    <view class="price-bar">
+      <view class="price-main">
+        <text class="price-label-sm">预售价</text>
+        <text class="price-big">¥{{activity.presalePrice}}</text>
+      </view>
+      <view class="price-sub-wrap">
+        <text class="price-origin-txt">市场价 ¥{{activity.originalPrice}}</text>
+        <text class="price-save-txt">立省 ¥{{activity.savingAmount}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 预售规则 -->
+  <view class="card">
+    <view class="section-title-row">
+      <view class="title-bar"></view>
+      <text class="section-title">预售规则</text>
+    </view>
+    <view class="rule-list">
+      <view class="rule-item">
+        <view class="rule-icon rule-icon-deposit"></view>
+        <view class="rule-text-wrap">
+          <text class="rule-title">支付定金</text>
+          <text class="rule-desc">现在支付定金 ¥{{activity.depositAmount}}，锁定预售名额</text>
+        </view>
+      </view>
+      <view class="rule-arrow-wrap">
+        <view class="rule-arrow"></view>
+      </view>
+      <view class="rule-item">
+        <view class="rule-icon rule-icon-pay"></view>
+        <view class="rule-text-wrap">
+          <text class="rule-title">支付尾款</text>
+          <text class="rule-desc">尾款 ¥{{activity.balanceAmount}}，需在 {{activity.tailPayDeadline}} 前完成支付</text>
+        </view>
+      </view>
+      <view class="rule-arrow-wrap">
+        <view class="rule-arrow"></view>
+      </view>
+      <view class="rule-item">
+        <view class="rule-icon rule-icon-ship"></view>
+        <view class="rule-text-wrap">
+          <text class="rule-title">发货出库</text>
+          <text class="rule-desc">预计 {{activity.deliveryDate}} 开始发货，全国顺丰包邮</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 配额信息 -->
+  <view class="card">
+    <view class="section-title-row">
+      <view class="title-bar"></view>
+      <text class="section-title">名额情况</text>
+    </view>
+    <view class="quota-detail">
+      <view class="quota-nums">
+        <view class="qnum-block">
+          <text class="qnum-val">{{activity.totalQuota}}</text>
+          <text class="qnum-label">总名额</text>
+        </view>
+        <view class="qnum-block">
+          <text class="qnum-val qnum-remain">{{activity.remainQuota}}</text>
+          <text class="qnum-label">剩余</text>
+        </view>
+        <view class="qnum-block">
+          <text class="qnum-val">{{activity.soldQuota}}</text>
+          <text class="qnum-label">已预订</text>
+        </view>
+      </view>
+      <view class="quota-bar-full">
+        <view class="quota-bar-inner" style="width: {{activity.soldPercent}}%"></view>
+        <text class="quota-pct-txt">{{activity.soldPercent}}%</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 商品详情（富文本/说明） -->
+  <view class="card">
+    <view class="section-title-row">
+      <view class="title-bar"></view>
+      <text class="section-title">商品详情</text>
+    </view>
+    <view class="prod-detail-list">
+      <view class="detail-row" wx:for="{{activity.details}}" wx:key="label">
+        <text class="detail-label">{{item.label}}</text>
+        <text class="detail-val">{{item.value}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作栏占位 -->
+  <view class="bottom-placeholder"></view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <view class="bottom-bar-inner">
+      <view class="deposit-info">
+        <text class="deposit-label">定金</text>
+        <text class="deposit-amount">¥{{activity.depositAmount}}</text>
+      </view>
+      <view class="btn-group">
+        <view class="btn-secondary" bindtap="goMyOrders">我的预售</view>
+        <view
+          class="btn-primary btn-primary-{{activity.statusKey}}"
+          bindtap="onPresale"
+        >{{activity.btnText}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 地址选择弹窗遮罩 -->
+  <view class="addr-mask" wx:if="{{showAddrPicker}}" bindtap="closeAddrPicker"></view>
+
+  <!-- 地址选择面板 -->
+  <view class="addr-sheet" wx:if="{{showAddrPicker}}">
+    <view class="addr-sheet-header">
+      <text class="addr-sheet-title">选择收货地址</text>
+      <view class="addr-sheet-close" bindtap="closeAddrPicker">×</view>
+    </view>
+
+    <!-- 地址列表 -->
+    <scroll-view class="addr-list" scroll-y wx:if="{{addresses.length > 0}}">
+      <view
+        class="addr-item {{selectedAddr && selectedAddr.id === item.id ? 'addr-item-active' : ''}}"
+        wx:for="{{addresses}}"
+        wx:key="id"
+        bindtap="selectAddr"
+        data-addr="{{item}}"
+      >
+        <view class="addr-item-left">
+          <view class="addr-item-top">
+            <text class="addr-name">{{item.receiverName}}</text>
+            <text class="addr-phone">{{item.receiverPhone}}</text>
+            <view class="addr-default-tag" wx:if="{{item.isDefault}}">默认</view>
+          </view>
+          <text class="addr-detail">{{item.province}}{{item.city}}{{item.district}}{{item.address}}</text>
+        </view>
+        <view class="addr-check" wx:if="{{selectedAddr && selectedAddr.id === item.id}}"></view>
+      </view>
+    </scroll-view>
+
+    <!-- 空地址提示 -->
+    <view class="addr-empty" wx:if="{{addresses.length === 0}}">
+      <text class="addr-empty-tip">暂无收货地址</text>
+      <view class="addr-add-btn" bindtap="goAddAddress">+ 添加收货地址</view>
+    </view>
+
+    <!-- 底部按钮 -->
+    <view class="addr-sheet-footer">
+      <view class="addr-add-link" bindtap="goAddAddress" wx:if="{{addresses.length > 0}}">+ 新增地址</view>
+      <view class="addr-skip-btn" bindtap="skipAddr">暂不填写，直接预订</view>
+    </view>
+  </view>
+
+</view>

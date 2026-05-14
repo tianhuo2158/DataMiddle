@@ -1,0 +1,57 @@
+@import "/static/icons/icon-library.wxss";
+.page { background: #f5f5f5; min-height: 100vh; }
+.page-header { background: #fff; padding: 48rpx 32rpx 32rpx; display: flex; flex-direction: column; align-items: center; gap: 16rpx; }
+.page-title { font-size: 36rpx; font-weight: 700; color: #111; }
+.page-sub { font-size: 24rpx; color: #999; }
+.birthday-card { background: #fff; margin: 16rpx 0 0; padding: 8rpx 32rpx; }
+.bd-info-row { display: flex; justify-content: space-between; align-items: center; padding: 24rpx 0; border-bottom: 1rpx solid #f5f5f5; }
+.bd-info-row:last-child { border-bottom: none; }
+.bd-info-label { font-size: 26rpx; color: #888; }
+.bd-info-val { display: flex; align-items: center; gap: 12rpx; font-size: 26rpx; color: #222; }
+.bd-edit-tip { font-size: 22rpx; color: #52b26b; }
+.bd-info-val-num { font-size: 32rpx; font-weight: 700; color: #1a1a1a; }
+.gifts-section { padding: 0 24rpx; }
+.sec-title { font-size: 28rpx; font-weight: 600; color: #333; display: block; padding: 24rpx 0 16rpx; }
+.gift-card { background: #fff; border-radius: 12rpx; padding: 24rpx 28rpx; margin-bottom: 16rpx; display: flex; justify-content: space-between; align-items: center; }
+.gift-name { font-size: 28rpx; font-weight: 600; color: #222; display: block; margin-bottom: 6rpx; }
+.gift-desc { font-size: 22rpx; color: #999; }
+.st-recv { background: #f5f5f5; color: #bbb; padding: 8rpx 20rpx; border-radius: 20rpx; font-size: 22rpx; }
+.st-pending { background: #e8f5ec; color: #52b26b; padding: 8rpx 20rpx; border-radius: 20rpx; font-size: 22rpx; }
+.empty-state { display: flex; flex-direction: column; align-items: center; padding: 80rpx 40rpx; gap: 24rpx; }
+.empty-tip { font-size: 26rpx; color: #999; }
+.set-btn { background: #1a1a1a; color: #fff; padding: 24rpx 60rpx; border-radius: 8rpx; font-size: 28rpx; }
+.safe-bottom { height: 60rpx; }
+
+/* 编辑表单弹层 */
+.form-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 100; }
+.form-panel {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  background: #fff; border-radius: 24rpx 24rpx 0 0;
+  padding: 32rpx 32rpx calc(env(safe-area-inset-bottom) + 32rpx);
+  z-index: 101;
+  transform: translateY(100%); transition: transform 0.3s ease;
+}
+.form-panel.show { transform: translateY(0); }
+.form-panel-title { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32rpx; }
+.form-panel-title text { font-size: 32rpx; font-weight: 700; color: #111; }
+.form-close { font-size: 32rpx; color: #999; padding: 8rpx 16rpx; }
+.fp-item { display: flex; align-items: center; padding: 24rpx 0; }
+.fp-label { font-size: 28rpx; color: #555; width: 160rpx; flex-shrink: 0; }
+.fp-input { flex: 1; font-size: 28rpx; color: #111; }
+.fp-picker-val { flex: 1; display: flex; justify-content: space-between; align-items: center; }
+.fp-placeholder { color: #ccc; font-size: 28rpx; }
+.fp-arrow { font-size: 28rpx; color: #999; }
+.fp-divider { height: 1rpx; background: #f5f5f5; }
+.lunar-preview {
+  display: flex; align-items: center; gap: 12rpx;
+  background: #fff8e7; padding: 16rpx 24rpx; border-radius: 12rpx; margin: 16rpx 0;
+}
+.lunar-icon { font-size: 28rpx; }
+.lunar-text { font-size: 26rpx; color: #b8860b; }
+.fp-notice { font-size: 22rpx; color: #bbb; margin: 16rpx 0 32rpx; line-height: 1.6; }
+.fp-save-btn {
+  background: #1a1a1a; color: #fff; text-align: center;
+  padding: 28rpx; border-radius: 12rpx; font-size: 30rpx; font-weight: 600;
+}
+.fp-save-btn.disabled { background: #ccc; }
+

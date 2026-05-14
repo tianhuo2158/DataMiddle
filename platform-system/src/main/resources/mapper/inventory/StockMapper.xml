@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.platform.module.inventory.mapper.StockMapper">
+
+    <!-- 增加库存（入库）- 使用乐观锁 -->
+    <update id="increaseStock">
+        UPDATE stock
+        SET available_quantity = available_quantity + #{quantity},
+            total_quantity = total_quantity + #{quantity},
+            version = version + 1,
+            update_time = NOW()
+        WHERE warehouse_id = #{warehouseId}
+          AND product_id = #{productId}
+          AND legal_entity_id = #{legalEntityId}
+          AND version = #{version}
+    </update>
+
+    <!-- 减少库存（出库）- 使用乐观锁 -->
+    <update id="decreaseStock">
+        UPDATE stock
+        SET available_quantity = available_quantity - #{quantity},
+            total_quantity = total_quantity - #{quantity},
+            version = version + 1,
+            update_time = NOW()
+        WHERE warehouse_id = #{warehouseId}
+          AND product_id = #{productId}
+          AND legal_entity_id = #{legalEntityId}
+          AND version = #{version}
+          AND available_quantity >= #{quantity}
+    </update>
+
+    <!-- 分页查询库存列表 -->
+    <select id="selectStockPage" resultType="com.platform.module.inventory.vo.StockVO">
+        SELECT
+            s.id,
+            s.warehouse_id AS warehouseId,
+            w.warehouse_name AS warehouseName,
+            s.product_id AS productId,
+            p.product_code AS productCode,
+            p.product_name AS productName,
+            p.product_type AS productType,
+            p.product_type AS productTypeName,
+            p.unit,
+            s.legal_entity_id AS legalEntityId,
+            '默认法人' AS legalEntityName,
+            s.available_quantity AS availableQuantity,
+            s.locked_quantity AS lockedQuantity,
+            IFNULL(s.in_transit_quantity, 0) AS inTransitQuantity,
+            s.total_quantity AS totalQuantity,
+            IFNULL(r.min_threshold, 0) AS minStock,
+            IFNULL(r.max_threshold, 0) AS maxStock,
+            CASE
+                WHEN r.min_threshold IS NOT NULL AND s.available_quantity &lt; r.min_threshold THEN 1
+                WHEN r.max_threshold IS NOT NULL AND s.available_quantity &gt; r.max_threshold THEN 2
+                ELSE 0
+            END AS alertStatus,
+            CASE
+                WHEN r.min_threshold IS NOT NULL AND s.available_quantity &lt; r.min_threshold THEN CONCAT('库存不足，低于最小库存', r.min_threshold)
+                WHEN r.max_threshold IS NOT NULL AND s.available_quantity &gt; r.max_threshold THEN CONCAT('库存过多，超过最大库存', r.max_threshold)
+                ELSE '库存正常'
+            END AS alertMessage,
+            s.update_time AS updateTime
+        FROM stock s
+        INNER JOIN tb_product p ON s.product_id = p.id
+        LEFT JOIN warehouse w ON s.warehouse_id = w.id
+        LEFT JOIN stock_alert_rule r ON s.warehouse_id = r.warehouse_id 
+            AND s.product_id = r.product_id
+        WHERE 1=1
+        <if test="query.warehouseId != null">
+            AND s.warehouse_id = #{query.warehouseId}
+        </if>
+        <if test="query.productId != null">
+            AND s.product_id = #{query.productId}
+        </if>
+        <if test="query.productCode != null and query.productCode != ''">
+            AND p.product_code = #{query.productCode}
+        </if>
+        <if test="query.productName != null and query.productName != ''">
+            AND p.product_name LIKE CONCAT('%', #{query.productName}, '%')
+        </if>
+        <if test="query.legalEntityId != null">
+            AND s.legal_entity_id = #{query.legalEntityId}
+        </if>
+        <if test="query.productType != null">
+            AND p.product_type = #{query.productType}
+        </if>
+        <if test="query.alertType != null and query.alertType == 1">
+            AND r.min_threshold IS NOT NULL AND s.available_quantity &lt; r.min_threshold
+        </if>
+        <if test="query.alertType != null and query.alertType == 2">
+            AND r.max_threshold IS NOT NULL AND s.available_quantity &gt; r.max_threshold
+        </if>
+        ORDER BY s.update_time DESC
+    </select>
+
+    <!-- 查询库存统计 -->
+    <select id="selectStockStatistics" resultType="com.platform.module.inventory.vo.StockStatisticsVO">
+        SELECT
+            COUNT(DISTINCT s.product_id) AS totalProducts,
+            SUM(s.total_quantity) AS totalQuantity,
+            SUM(s.available_quantity) AS totalAvailableQuantity,
+            SUM(s.locked_quantity) AS totalLockedQuantity,
+            SUM(IFNULL(s.in_transit_quantity, 0)) AS totalInTransitQuantity,
+            SUM(s.available_quantity * IFNULL(p.purchase_price, 0)) AS totalAmount,
+            SUM(CASE WHEN r.min_threshold IS NOT NULL AND (s.available_quantity &lt; r.min_threshold OR s.available_quantity &gt; r.max_threshold) THEN 1 ELSE 0 END) AS alertProductCount,
+            SUM(CASE WHEN r.min_threshold IS NOT NULL AND s.available_quantity &lt; r.min_threshold THEN 1 ELSE 0 END) AS lowStockCount,
+            SUM(CASE WHEN r.max_threshold IS NOT NULL AND s.available_quantity &gt; r.max_threshold THEN 1 ELSE 0 END) AS highStockCount,
+            SUM(CASE WHEN s.available_quantity = 0 THEN 1 ELSE 0 END) AS zeroStockCount
+        FROM stock s
+        INNER JOIN tb_product p ON s.product_id = p.id
+        LEFT JOIN stock_alert_rule r ON s.warehouse_id = r.warehouse_id 
+            AND s.product_id = r.product_id
+        WHERE 1=1
+        <if test="query.warehouseId != null">
+            AND s.warehouse_id = #{query.warehouseId}
+        </if>
+        <if test="query.legalEntityId != null">
+            AND s.legal_entity_id = #{query.legalEntityId}
+        </if>
+        <if test="query.productType != null">
+            AND p.product_type = #{query.productType}
+        </if>
+    </select>
+
+    <!-- 查询预警库存列表 -->
+    <select id="selectAlertStocks" resultType="com.platform.module.inventory.vo.StockVO">
+        SELECT
+            s.id,
+            s.warehouse_id AS warehouseId,
+            w.warehouse_name AS warehouseName,
+            s.product_id AS productId,
+            p.product_code AS productCode,
+            p.product_name AS productName,
+            p.product_type AS productType,
+            p.product_type AS productTypeName,
+            p.unit,
+            s.legal_entity_id AS legalEntityId,
+            '默认法人' AS legalEntityName,
+            s.available_quantity AS availableQuantity,
+            s.locked_quantity AS lockedQuantity,
+            IFNULL(s.in_transit_quantity, 0) AS inTransitQuantity,
+            s.total_quantity AS totalQuantity,
+            r.min_threshold AS minStock,
+            r.max_threshold AS maxStock,
+            CASE
+                WHEN s.available_quantity &lt; r.min_threshold THEN 1
+                WHEN s.available_quantity &gt; r.max_threshold THEN 2
+                ELSE 0
+            END AS alertStatus,
+            CASE
+                WHEN s.available_quantity &lt; r.min_threshold THEN CONCAT('库存不足，低于最小库存', r.min_threshold)
+                WHEN s.available_quantity &gt; r.max_threshold THEN CONCAT('库存过多，超过最大库存', r.max_threshold)
+                ELSE '库存正常'
+            END AS alertMessage,
+            s.update_time AS updateTime
+        FROM stock s
+        INNER JOIN tb_product p ON s.product_id = p.id
+        LEFT JOIN warehouse w ON s.warehouse_id = w.id
+        INNER JOIN stock_alert_rule r ON s.warehouse_id = r.warehouse_id 
+            AND s.product_id = r.product_id
+        WHERE (s.available_quantity &lt; r.min_threshold OR s.available_quantity &gt; r.max_threshold)
+        AND r.enabled = 1
+        <if test="query.warehouseId != null">
+            AND s.warehouse_id = #{query.warehouseId}
+        </if>
+        <if test="query.legalEntityId != null">
+            AND s.legal_entity_id = #{query.legalEntityId}
+        </if>
+        <if test="query.productType != null">
+            AND p.product_type = #{query.productType}
+        </if>
+        <if test="query.alertType != null and query.alertType == 1">
+            AND s.available_quantity &lt; r.min_threshold
+        </if>
+        <if test="query.alertType != null and query.alertType == 2">
+            AND s.available_quantity &gt; r.max_threshold
+        </if>
+        ORDER BY s.update_time DESC
+    </select>
+
+</mapper>

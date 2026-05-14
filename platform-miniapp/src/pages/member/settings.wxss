@@ -1,0 +1,75 @@
+/* 设置页样式 */
+.page {
+  background: #F5F5F5;
+  min-height: 100vh;
+}
+
+.section-title-bar {
+  padding: 24rpx 32rpx 12rpx;
+  font-size: 24rpx;
+  color: #999;
+  letter-spacing: 1rpx;
+}
+
+.menu-card {
+  background: #fff;
+  border-radius: 0;
+  overflow: hidden;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32rpx;
+  border-bottom: 1rpx solid #F5F5F5;
+}
+.menu-item:last-child { border-bottom: none; }
+
+.menu-left {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  flex: 1;
+}
+
+.menu-icon { font-size: 36rpx; }
+
+.menu-label {
+  font-size: 28rpx;
+  color: #222;
+}
+
+.menu-right {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.menu-value {
+  font-size: 24rpx;
+  color: #999;
+  max-width: 260rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.menu-arrow {
+  font-size: 36rpx;
+  color: #ccc;
+  line-height: 1;
+}
+
+.logout-btn {
+  margin: 40rpx 32rpx 0;
+  background: #fff;
+  border-radius: 12rpx;
+  text-align: center;
+  padding: 36rpx;
+  font-size: 30rpx;
+  color: #e84026;
+  font-weight: 500;
+}
+
+.safe-bottom { height: 60rpx; }

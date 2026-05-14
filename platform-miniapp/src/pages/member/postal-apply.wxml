@@ -1,0 +1,199 @@
+<!-- pages/member/postal-apply.wxml -->
+<view class="page">
+
+  <!-- Tab切换 -->
+  <view class="tabs">
+    <view class="tab-item {{activeTab === 0 ? 'active' : ''}}" bindtap="switchTab" data-idx="0">申请代邮寄</view>
+    <view class="tab-item {{activeTab === 1 ? 'active' : ''}}" bindtap="switchTab" data-idx="1">申请记录</view>
+  </view>
+
+  <!-- =================== 申请页 =================== -->
+  <view class="apply-wrap" wx:if="{{activeTab === 0}}">
+
+    <!-- 提示说明 -->
+    <view class="notice-banner">
+      <text class="notice-icon">ℹ</text>
+      <text class="notice-text">您可申请将门店寄存或自带入店的物品代为邮寄，填写好收件地址后，门店将在1-2个工作日内安排发货</text>
+    </view>
+
+    <!-- 物品信息 -->
+    <view class="form-card">
+      <view class="form-section-title">物品信息</view>
+
+      <view class="form-item">
+        <text class="label required">物品来源</text>
+        <picker mode="selector" range="{{sourceOptions}}" value="{{sourceIndex}}" bindchange="onSourceChange">
+          <view class="picker-wrap">
+            <text class="picker-val">{{sourceOptions[sourceIndex]}}</text>
+            <text class="picker-arrow">›</text>
+          </view>
+        </picker>
+      </view>
+      <view class="form-divider"></view>
+
+      <view class="form-item textarea-item">
+        <text class="label required">物品描述</text>
+        <textarea
+          class="textarea"
+          placeholder="请描述物品名称、数量等（如：乳羔羊礼盒 x2）"
+          value="{{form.itemDesc}}"
+          bindinput="onInput"
+          data-field="itemDesc"
+          maxlength="200"
+          auto-height
+        />
+      </view>
+      <view class="form-divider"></view>
+
+      <view class="form-item textarea-item">
+        <text class="label">备注</text>
+        <textarea
+          class="textarea"
+          placeholder="其他特殊要求（选填）"
+          value="{{form.remark}}"
+          bindinput="onInput"
+          data-field="remark"
+          maxlength="200"
+          auto-height
+        />
+      </view>
+    </view>
+
+    <!-- 收件信息 -->
+    <view class="form-card">
+      <view class="form-section-head">
+        <text class="form-section-title">收件信息</text>
+        <view class="quick-addr-btn" bindtap="showAddrPicker">
+          <text class="quick-addr-text">从地址簿选择</text>
+        </view>
+      </view>
+
+      <view class="form-item">
+        <text class="label required">收件人</text>
+        <input class="input" placeholder="请输入收件人姓名" value="{{form.receiverName}}" bindinput="onInput" data-field="receiverName"/>
+      </view>
+      <view class="form-divider"></view>
+
+      <view class="form-item">
+        <text class="label required">手机号码</text>
+        <input class="input" type="number" placeholder="请输入手机号" value="{{form.receiverPhone}}" bindinput="onInput" data-field="receiverPhone" maxlength="11"/>
+      </view>
+      <view class="form-divider"></view>
+
+      <view class="form-item">
+        <text class="label">省/市/区</text>
+        <input class="input" placeholder="省市区（选填）" value="{{form.province}}{{form.city}}{{form.district}}" bindinput="onInput" data-field="province"/>
+      </view>
+      <view class="form-divider"></view>
+
+      <view class="form-item textarea-item">
+        <text class="label required">详细地址</text>
+        <textarea
+          class="textarea"
+          placeholder="请填写详细街道门牌号"
+          value="{{form.detailAddress}}"
+          bindinput="onInput"
+          data-field="detailAddress"
+          maxlength="200"
+          auto-height
+        />
+      </view>
+    </view>
+
+    <view style="height: 160rpx;"></view>
+
+    <!-- 提交按钮 -->
+    <view class="submit-bar">
+      <view class="submit-btn {{submitting ? 'disabled' : ''}}" bindtap="submit">
+        {{submitting ? '提交中...' : '提交申请'}}
+      </view>
+    </view>
+  </view>
+
+  <!-- =================== 记录页 =================== -->
+  <view class="records-wrap" wx:elif="{{activeTab === 1}}">
+    <view class="record-card" wx:for="{{records}}" wx:key="id">
+      <view class="rc-header">
+        <text class="rc-no">申请单 {{item.applyNo}}</text>
+        <text class="rc-status status-{{item.status}}">{{statusMap[item.status] || item.status}}</text>
+      </view>
+      <view class="rc-body">
+        <view class="rc-row">
+          <text class="rc-label">物品</text>
+          <text class="rc-val">{{item.itemDesc}}</text>
+        </view>
+        <view class="rc-row">
+          <text class="rc-label">收件人</text>
+          <text class="rc-val">{{item.receiverName}} {{item.receiverPhone}}</text>
+        </view>
+        <view class="rc-row">
+          <text class="rc-label">地址</text>
+          <text class="rc-val">{{item.province}}{{item.city}}{{item.district}}{{item.detailAddress}}</text>
+        </view>
+        <view class="rc-row" wx:if="{{item.logisticsCompany}}">
+          <text class="rc-label">物流</text>
+          <text class="rc-val">{{item.logisticsCompany}}</text>
+        </view>
+        <view class="rc-row" wx:if="{{item.logisticsNo}}">
+          <text class="rc-label">运单号</text>
+          <view class="rc-val-wrap">
+            <text class="rc-val">{{item.logisticsNo}}</text>
+            <text class="copy-btn" bindtap="copyLogisticsNo" data-no="{{item.logisticsNo}}">复制</text>
+          </view>
+        </view>
+        <view class="rc-row">
+          <text class="rc-label">申请时间</text>
+          <text class="rc-val">{{item.createTime}}</text>
+        </view>
+      </view>
+      <!-- 操作按钮 -->
+      <view class="rc-actions">
+        <!-- 待处理/处理中：催发货 -->
+        <view class="rc-btn btn-urge"
+              wx:if="{{item.status === 'PENDING' || item.status === 'PROCESSING'}}"
+              catchtap="urgeShipping" data-id="{{item.id}}" data-no="{{item.applyNo}}">
+          催发货
+        </view>
+        <!-- 已发出：查看物流 -->
+        <view class="rc-btn btn-logistics"
+              wx:if="{{item.status === 'SHIPPED' && item.logisticsNo}}"
+              catchtap="viewLogistics" data-item="{{item}}">
+          查看物流
+        </view>
+        <!-- 已发出：确认收货 -->
+        <view class="rc-btn btn-confirm-recv"
+              wx:if="{{item.status === 'SHIPPED'}}"
+              catchtap="confirmReceive" data-id="{{item.id}}">
+          确认收货
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-wrap" wx:if="{{records.length === 0 && !loadingRecords}}">
+      <text class="empty-icon">📮</text>
+      <text class="empty-text">暂无申请记录</text>
+    </view>
+  </view>
+
+</view>
+
+<!-- 地址选择弹窗 -->
+<view class="addr-mask" wx:if="{{showAddrPicker}}" bindtap="hideAddrPicker"></view>
+<view class="addr-panel {{showAddrPicker ? 'show' : ''}}">
+  <view class="panel-header">
+    <text class="panel-title">选择收货地址</text>
+    <text class="panel-close" bindtap="hideAddrPicker">✕</text>
+  </view>
+  <view class="addr-list">
+    <view class="addr-opt" wx:for="{{addresses}}" wx:key="id" bindtap="selectAddr" data-addr="{{item}}">
+      <view class="addr-opt-name-row">
+        <text class="addr-opt-name">{{item.receiverName}}</text>
+        <text class="addr-opt-phone">{{item.receiverPhone}}</text>
+        <text class="addr-opt-default" wx:if="{{item.isDefault}}">默认</text>
+      </view>
+      <text class="addr-opt-detail">{{item.province}}{{item.city}}{{item.district}}{{item.address || item.detailAddress}}</text>
+    </view>
+    <view class="add-addr-btn" bindtap="goAddAddress">+ 新增收货地址</view>
+  </view>
+</view>

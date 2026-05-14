@@ -1,0 +1,373 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>海南控股集团 · 垂直树形组织架构（全平台一行布局）</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #eef2f7 0%, #e0e7ef 100%);
+            font-family: 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            padding: 2rem 1rem;
+            color: #1e2f3e;
+        }
+
+        /* 主容器 - 树形图布局，支持横向滚动 */
+        .tree-container {
+            max-width: 100%;
+            margin: 0 auto;
+            background: #fefefe;
+            border-radius: 48px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.15);
+            padding: 2rem 1rem 3rem;
+            position: relative;
+            overflow-x: auto;
+        }
+
+        /* 根节点 */
+        .root {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        .root-card {
+            display: inline-block;
+            background: linear-gradient(135deg, #1f6e6b, #0e4a48);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 60px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            font-weight: 700;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+            border: 1px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(2px);
+        }
+        .root-sub {
+            font-size: 0.8rem;
+            opacity: 0.9;
+            margin-top: 0.4rem;
+            color: #cfe6e3;
+        }
+
+        /* 根节点向下的中心竖线 */
+        .root::after {
+            content: '';
+            position: absolute;
+            bottom: -32px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 32px;
+            background: #b9cfdf;
+        }
+
+        /* 平台层：强制一行，不换行 */
+        .platforms {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: nowrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0 0.5rem;
+            position: relative;
+            overflow-x: auto;
+            padding-bottom: 1rem;
+            /* 平滑滚动 */
+            scroll-behavior: smooth;
+        }
+
+        /* 自定义滚动条美观 */
+        .platforms::-webkit-scrollbar {
+            height: 6px;
+        }
+        .platforms::-webkit-scrollbar-track {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+        .platforms::-webkit-scrollbar-thumb {
+            background: #8ba9c2;
+            border-radius: 10px;
+        }
+
+        /* 每个平台节点卡片 */
+        .platform-node {
+            flex: 0 0 280px;          /* 固定宽度，不缩放，保证一行能排下5个需要1400px以上宽度 */
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.08);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            position: relative;
+            margin-bottom: 1rem;
+            border: 1px solid #e2edf5;
+            display: flex;
+            flex-direction: column;
+        }
+        .platform-node:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 32px -14px rgba(0, 0, 0, 0.2);
+        }
+
+        /* 平台节点与根节点的连线 (每个平台顶部竖线) */
+        .platform-node::before {
+            content: '';
+            position: absolute;
+            top: -32px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 32px;
+            background: #b9cfdf;
+        }
+
+        /* 平台头部 */
+        .platform-header {
+            background: #f9fbfd;
+            padding: 1.2rem 1rem 0.9rem;
+            border-bottom: 2px solid #eef2f8;
+            border-radius: 32px 32px 0 0;
+        }
+        .platform-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        .platform-icon {
+            font-size: 1.8rem;
+        }
+        .platform-name {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #1c5d58;
+            letter-spacing: -0.2px;
+            line-height: 1.3;
+        }
+        .business-tag {
+            font-size: 0.7rem;
+            background: #eef2fa;
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            color: #2c7a6e;
+            margin-top: 8px;
+        }
+
+        /* 子公司列表 (树形缩进) */
+        .subsidiary-tree {
+            padding: 1rem 1rem 1.2rem;
+            background: white;
+            border-radius: 0 0 32px 32px;
+            flex: 1;
+        }
+        .sub-item {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            padding: 0.5rem 0 0.5rem 1.2rem;
+            border-left: 2px solid #dce8f0;
+            margin-left: 8px;
+            position: relative;
+            font-size: 0.85rem;
+        }
+        /* 连接线小圆点 */
+        .sub-item::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 0.9rem;
+            width: 10px;
+            height: 10px;
+            background: #9bb8d0;
+            border-radius: 50%;
+            border: 2px solid white;
+            box-shadow: 0 0 0 1px #cbdde9;
+        }
+        /* 最后一个子项去掉左边框，保持视觉干净 */
+        .sub-item:last-child {
+            border-left-color: transparent;
+        }
+        .company-name {
+            font-weight: 500;
+            color: #2a405c;
+            flex: 1;
+            word-break: break-word;
+        }
+        .status {
+            font-size: 0.65rem;
+            background: #ecf7f2;
+            padding: 0.2rem 0.6rem;
+            border-radius: 30px;
+            color: #1e6b5c;
+            white-space: nowrap;
+        }
+        .status.pending {
+            background: #fff0db;
+            color: #b45f1b;
+        }
+        .status.registered {
+            background: #e0f2e9;
+            color: #1f7840;
+        }
+
+        /* 辅助说明 */
+        .note {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.75rem;
+            color: #7d97b5;
+            background: #f0f5fb;
+            display: inline-block;
+            width: auto;
+            padding: 0.5rem 1.5rem;
+            border-radius: 40px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.7rem;
+            color: #7a8ea8;
+            border-top: 1px solid #dce5ef;
+            padding-top: 1.5rem;
+        }
+
+        /* 小屏幕优化：让根节点和卡片整体可滚动时不错位 */
+        @media (max-width: 1450px) {
+            .platforms {
+                justify-content: flex-start;
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+        }
+        @media (max-width: 1000px) {
+            .platform-node {
+                flex: 0 0 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="tree-container">
+    <!-- 根节点：海南控股集团 -->
+    <div class="root">
+        <div class="root-card">
+            🏢 海南控股集团<br>
+            <span style="font-size: 0.8rem;">（海南九果科技创新有限公司 · 100%控股）</span>
+        </div>
+        <div class="root-sub">全产业链战略管控平台</div>
+    </div>
+
+    <!-- 五大平台层（不换行，横向排列，科技与品牌平台在右边） -->
+    <div class="platforms">
+        <!-- 1. 原料基地平台 -->
+        <div class="platform-node">
+            <div class="platform-header">
+                <div class="platform-title">
+                    <span class="platform-icon">🌾</span>
+                    <span class="platform-name">原料基地平台</span>
+                </div>
+                <div class="business-tag">🐑 活牛羊养殖 · 收购 · 蔬菜种植</div>
+            </div>
+            <div class="subsidiary-tree">
+                <div class="sub-item"><span class="company-name">嘎巴公司</span><span class="status registered">营业中</span></div>
+                <div class="sub-item"><span class="company-name">彦巴公司</span><span class="status pending">待注册</span></div>
+                <div class="sub-item"><span class="company-name">蔬菜公司</span><span class="status pending">待注册</span></div>
+                <div class="sub-item"><span class="company-name">顺天牛场</span><span class="status registered">营业中</span></div>
+                <div class="sub-item"><span class="company-name">旭禾牧云</span><span class="status registered">营业中</span></div>
+            </div>
+        </div>
+
+        <!-- 2. 生产制造平台 -->
+        <div class="platform-node">
+            <div class="platform-header">
+                <div class="platform-title">
+                    <span class="platform-icon">🏭</span>
+                    <span class="platform-name">生产制造平台</span>
+                </div>
+                <div class="business-tag">🔪 屠宰 · 加工 · 冷链运输</div>
+            </div>
+            <div class="subsidiary-tree">
+                <div class="sub-item"><span class="company-name">新疆畅北肉制品有限公司</span><span class="status registered">屠宰</span></div>
+                <div class="sub-item"><span class="company-name">新疆牧西食品有限公司</span><span class="status registered">冷鲜加工</span></div>
+                <div class="sub-item"><span class="company-name">新疆巴唯食品有限公司</span><span class="status registered">熟食加工</span></div>
+                <div class="sub-item"><span class="company-name">阿依布里斯食品坊</span><span class="status registered">生鲜加工</span></div>
+                <div class="sub-item"><span class="company-name">嘉盛经营部</span><span class="status registered">生鲜加工</span></div>
+                <div class="sub-item"><span class="company-name">新疆立到达多式联运有限公司</span><span class="status registered">冷链运输</span></div>
+            </div>
+        </div>
+
+        <!-- 3. 国内贸易平台 -->
+        <div class="platform-node">
+            <div class="platform-header">
+                <div class="platform-title">
+                    <span class="platform-icon">🛍️</span>
+                    <span class="platform-name">国内贸易平台</span>
+                </div>
+                <div class="business-tag">📱 线上线下全渠道 · 直营餐厅 · 会员服务</div>
+            </div>
+            <div class="subsidiary-tree">
+                <div class="sub-item"><span class="company-name">(上海)供应链管理有限公司</span><span class="status registered">线上平台</span></div>
+                <div class="sub-item"><span class="company-name">新疆玛挪亚畜牧发展有限公司</span><span class="status registered">线上平台</span></div>
+                <div class="sub-item"><span class="company-name">克西路店个体——贸易公司</span><span class="status pending">待注册</span></div>
+                <div class="sub-item"><span class="company-name">北京路店个体——亚伯</span><span class="status registered">营业中</span></div>
+                <div class="sub-item"><span class="company-name">河北路店个体——亚伯</span><span class="status registered">营业中</span></div>
+                <div class="sub-item"><span class="company-name">青年路店个体——新疆供应链</span><span class="status registered">营业中</span></div>
+                <div class="sub-item"><span class="company-name">南湖店个体——牧至城</span><span class="status registered">营业中</span></div>
+                <div class="sub-item"><span class="company-name">哪餐（个体）——(上海)餐饮</span><span class="status registered">营业中</span></div>
+                <div class="sub-item"><span class="company-name">会员服务公司</span><span class="status pending">待注册</span></div>
+            </div>
+        </div>
+
+        <!-- 4. 国际贸易平台（香港） -->
+        <div class="platform-node">
+            <div class="platform-header">
+                <div class="platform-title">
+                    <span class="platform-icon">🌐</span>
+                    <span class="platform-name">国际贸易平台（香港）</span>
+                </div>
+                <div class="business-tag">✈️ 进出口 · 跨境业务</div>
+            </div>
+            <div class="subsidiary-tree">
+                <div class="sub-item"><span class="company-name">英特莱有限公司</span><span class="status registered">营业中</span></div>
+                <div class="sub-item" style="border-left-color: transparent; opacity: 0.75;"><span class="company-name">（同时为科技平台研发成果持有方）</span><span class="status">协同</span></div>
+            </div>
+        </div>
+
+        <!-- 5. 科技与品牌平台（放在国际贸易平台右边） -->
+        <div class="platform-node">
+            <div class="platform-header">
+                <div class="platform-title">
+                    <span class="platform-icon">⚙️</span>
+                    <span class="platform-name">科技与品牌平台</span>
+                </div>
+                <div class="business-tag">🧪 品牌管理 · 研发创新 · 信息技术</div>
+            </div>
+            <div class="subsidiary-tree">
+                <div class="sub-item"><span class="company-name">新疆牧业有限公司</span><span class="status registered">品牌、商标</span></div>
+                <div class="sub-item"><span class="company-name">上海启界源科技有限公司</span><span class="status registered">信息技术</span></div>
+                <div class="sub-item"><span class="company-name">新疆金险峰农牧科技创新有限公司</span><span class="status registered">养殖实验</span></div>
+                <div class="sub-item"><span class="company-name">英特莱有限公司</span><span class="status registered">研发成果持有方</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 补充控股说明 & 树形图脚注 -->
+    <div style="text-align: center; margin-top: 1.5rem;">
+        <div class="note">
+            🧩 集团通过全资控股「海南九果科技创新有限公司」整合五大业务平台，构建从牧场到餐桌的全产业链生态。
+        </div>
+    </div>
+    <div class="footer">
+        © 2026 海南控股集团 · 垂直树形组织架构（全平台横向布局） | 待注册子公司计划于年内完成落地 | 数据更新于2026年3月
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,700 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.platform.module.inventory.mapper.StockReportMapper">
+
+    <!-- 库存日报 -->
+    <select id="queryDailyReport" resultType="com.platform.module.inventory.vo.StockDailyReportVO">
+        SELECT
+            #{reportDate} as report_date,
+            i.warehouse_code,
+            w.warehouse_name,
+            i.product_code,
+            p.product_name,
+            -- 期初库存 = 当前库存 - 今日入库 + 今日出库
+            (i.total_quantity - COALESCE(today_in.in_qty, 0) + COALESCE(today_out.out_qty, 0)) as begin_quantity,
+            COALESCE(today_in.in_qty, 0) as in_quantity,
+            COALESCE(today_out.out_qty, 0) as out_quantity,
+            i.total_quantity as end_quantity,
+            i.total_quantity * p.cost_price as stock_amount,
+            -- 周转率 = 出库量 / 平均库存
+            CASE
+                WHEN (i.total_quantity + COALESCE(today_in.in_qty, 0) - COALESCE(today_out.out_qty, 0)) / 2 > 0
+                THEN COALESCE(today_out.out_qty, 0) / ((i.total_quantity + COALESCE(today_in.in_qty, 0) - COALESCE(today_out.out_qty, 0)) / 2)
+                ELSE 0
+            END as turnover_rate
+        FROM tb_inventory i
+        LEFT JOIN tb_warehouse w ON i.warehouse_code = w.warehouse_code
+        LEFT JOIN tb_product p ON i.product_code = p.product_code
+        LEFT JOIN (
+            -- 今日入库汇总
+            SELECT warehouse_code, product_code, SUM(quantity) as in_qty
+            FROM tb_stock_in
+            WHERE DATE(in_time) = #{reportDate}
+            GROUP BY warehouse_code, product_code
+        ) today_in ON i.warehouse_code = today_in.warehouse_code AND i.product_code = today_in.product_code
+        LEFT JOIN (
+            -- 今日出库汇总
+            SELECT warehouse_code, product_code, SUM(quantity) as out_qty
+            FROM tb_stock_out
+            WHERE DATE(out_time) = #{reportDate}
+            GROUP BY warehouse_code, product_code
+        ) today_out ON i.warehouse_code = today_out.warehouse_code AND i.product_code = today_out.product_code
+        WHERE 1=1
+        <if test="warehouseCode != null and warehouseCode != ''">
+            AND i.warehouse_code = #{warehouseCode}
+        </if>
+        <if test="productCode != null and productCode != ''">
+            AND i.product_code = #{productCode}
+        </if>
+        ORDER BY i.warehouse_code, i.product_code
+    </select>
+
+    <!-- 库存月报 -->
+    <select id="queryMonthlyReport" resultType="com.platform.module.inventory.vo.StockMonthlyReportVO">
+        SELECT
+            #{reportMonth} as report_month,
+            i.warehouse_code,
+            w.warehouse_name,
+            i.product_code,
+            p.product_name,
+            -- 期初库存
+            (i.total_quantity - COALESCE(month_in.in_qty, 0) + COALESCE(month_out.out_qty, 0)) as begin_quantity,
+            COALESCE(month_in.in_qty, 0) as in_quantity,
+            COALESCE(month_out.out_qty, 0) as out_quantity,
+            i.total_quantity as end_quantity,
+            -- 平均库存
+            ((i.total_quantity + (i.total_quantity - COALESCE(month_in.in_qty, 0) + COALESCE(month_out.out_qty, 0))) / 2) as avg_quantity,
+            COALESCE(month_max.max_qty, i.total_quantity) as max_quantity,
+            COALESCE(month_min.min_qty, i.total_quantity) as min_quantity,
+            i.total_quantity * p.cost_price as stock_amount,
+            -- 月周转率
+            CASE
+                WHEN ((i.total_quantity + (i.total_quantity - COALESCE(month_in.in_qty, 0) + COALESCE(month_out.out_qty, 0))) / 2) > 0
+                THEN COALESCE(month_out.out_qty, 0) / ((i.total_quantity + (i.total_quantity - COALESCE(month_in.in_qty, 0) + COALESCE(month_out.out_qty, 0))) / 2)
+                ELSE 0
+            END as monthly_turnover_rate,
+            -- 周转次数
+            CASE
+                WHEN ((i.total_quantity + (i.total_quantity - COALESCE(month_in.in_qty, 0) + COALESCE(month_out.out_qty, 0))) / 2) > 0
+                THEN FLOOR(COALESCE(month_out.out_qty, 0) / ((i.total_quantity + (i.total_quantity - COALESCE(month_in.in_qty, 0) + COALESCE(month_out.out_qty, 0))) / 2))
+                ELSE 0
+            END as turnover_times
+        FROM tb_inventory i
+        LEFT JOIN tb_warehouse w ON i.warehouse_code = w.warehouse_code
+        LEFT JOIN tb_product p ON i.product_code = p.product_code
+        LEFT JOIN (
+            -- 本月入库汇总
+            SELECT warehouse_code, product_code, SUM(quantity) as in_qty
+            FROM tb_stock_in
+            WHERE DATE_FORMAT(in_time, '%Y-%m') = #{reportMonth}
+            GROUP BY warehouse_code, product_code
+        ) month_in ON i.warehouse_code = month_in.warehouse_code AND i.product_code = month_in.product_code
+        LEFT JOIN (
+            -- 本月出库汇总
+            SELECT warehouse_code, product_code, SUM(quantity) as out_qty
+            FROM tb_stock_out
+            WHERE DATE_FORMAT(out_time, '%Y-%m') = #{reportMonth}
+            GROUP BY warehouse_code, product_code
+        ) month_out ON i.warehouse_code = month_out.warehouse_code AND i.product_code = month_out.product_code
+        LEFT JOIN (
+            -- 本月最高库存(简化计算)
+            SELECT warehouse_code, product_code, MAX(quantity) as max_qty
+            FROM tb_batch_info
+            WHERE DATE_FORMAT(in_time, '%Y-%m') = #{reportMonth}
+            GROUP BY warehouse_code, product_code
+        ) month_max ON i.warehouse_code = month_max.warehouse_code AND i.product_code = month_max.product_code
+        LEFT JOIN (
+            -- 本月最低库存(简化计算)
+            SELECT warehouse_code, product_code, MIN(quantity) as min_qty
+            FROM tb_batch_info
+            WHERE DATE_FORMAT(in_time, '%Y-%m') = #{reportMonth}
+            GROUP BY warehouse_code, product_code
+        ) month_min ON i.warehouse_code = month_min.warehouse_code AND i.product_code = month_min.product_code
+        WHERE 1=1
+        <if test="warehouseCode != null and warehouseCode != ''">
+            AND i.warehouse_code = #{warehouseCode}
+        </if>
+        <if test="productCode != null and productCode != ''">
+            AND i.product_code = #{productCode}
+        </if>
+        ORDER BY monthly_turnover_rate DESC
+    </select>
+
+    <!-- 库龄分析 -->
+    <select id="analyzeStockAge" resultType="com.platform.module.inventory.vo.StockAgeAnalysisVO">
+        SELECT
+            b.warehouse_code,
+            w.warehouse_name,
+            b.product_code,
+            p.product_name,
+            b.batch_no,
+            DATE_FORMAT(b.in_time, '%Y-%m-%d') as in_date,
+            DATEDIFF(NOW(), b.in_time) as age_days,
+            CASE
+                WHEN DATEDIFF(NOW(), b.in_time) &lt;= 30 THEN '0-30天'
+                WHEN DATEDIFF(NOW(), b.in_time) &lt;= 60 THEN '31-60天'
+                WHEN DATEDIFF(NOW(), b.in_time) &lt;= 90 THEN '61-90天'
+                WHEN DATEDIFF(NOW(), b.in_time) &lt;= 180 THEN '91-180天'
+                ELSE '180天以上'
+            END as age_range,
+            b.quantity,
+            b.quantity * p.cost_price as amount,
+            -- 占比（需要子查询计算总库存）
+            ROUND(b.quantity * 100 / (
+                SELECT SUM(quantity)
+                FROM tb_batch_info
+                WHERE status = 1
+                <if test="warehouseCode != null and warehouseCode != ''">
+                    AND warehouse_code = #{warehouseCode}
+                </if>
+            ), 2) as percentage,
+            CASE
+                WHEN DATEDIFF(NOW(), b.in_time) &gt;= 180 THEN '高风险'
+                WHEN DATEDIFF(NOW(), b.in_time) &gt;= 90 THEN '中风险'
+                ELSE '低风险'
+            END as risk_level
+        FROM tb_batch_info b
+        LEFT JOIN tb_warehouse w ON b.warehouse_code = w.warehouse_code
+        LEFT JOIN tb_product p ON b.product_code = p.product_code
+        WHERE b.status = 1
+            AND b.quantity > 0
+        <if test="warehouseCode != null and warehouseCode != ''">
+            AND b.warehouse_code = #{warehouseCode}
+        </if>
+        <if test="productCode != null and productCode != ''">
+            AND b.product_code = #{productCode}
+        </if>
+        <if test="minDays != null">
+            AND DATEDIFF(NOW(), b.in_time) &gt;= #{minDays}
+        </if>
+        ORDER BY age_days DESC, b.quantity DESC
+    </select>
+
+    <!-- 周转率分析 -->
+    <select id="analyzeTurnover" resultType="com.platform.module.inventory.vo.StockTurnoverReportVO">
+        SELECT
+            i.warehouse_code,
+            w.warehouse_name,
+            i.product_code,
+            p.product_name,
+            CONCAT(#{startDate}, ' ~ ', #{endDate}) as period,
+            -- 平均库存
+            i.total_quantity as avg_stock,
+            -- 期间出库总量
+            COALESCE(period_out.out_qty, 0) as total_out,
+            -- 周转率 = 出库量 / 平均库存
+            CASE
+                WHEN i.total_quantity > 0
+                THEN ROUND(COALESCE(period_out.out_qty, 0) / i.total_quantity, 2)
+                ELSE 0
+            END as turnover_rate,
+            -- 周转天数 = 统计天数 / 周转次数
+            CASE
+                WHEN COALESCE(period_out.out_qty, 0) > 0 AND i.total_quantity > 0
+                THEN ROUND(DATEDIFF(#{endDate}, #{startDate}) / (COALESCE(period_out.out_qty, 0) / i.total_quantity))
+                ELSE 0
+            END as turnover_days,
+            -- 周转次数
+            CASE
+                WHEN i.total_quantity > 0
+                THEN FLOOR(COALESCE(period_out.out_qty, 0) / i.total_quantity)
+                ELSE 0
+            END as turnover_times,
+            -- 评级
+            CASE
+                WHEN i.total_quantity = 0 THEN '无库存'
+                WHEN (COALESCE(period_out.out_qty, 0) / i.total_quantity) >= 3 THEN '优秀'
+                WHEN (COALESCE(period_out.out_qty, 0) / i.total_quantity) >= 2 THEN '良好'
+                WHEN (COALESCE(period_out.out_qty, 0) / i.total_quantity) >= 1 THEN '一般'
+                ELSE '较差'
+            END as rating
+        FROM tb_inventory i
+        LEFT JOIN tb_warehouse w ON i.warehouse_code = w.warehouse_code
+        LEFT JOIN tb_product p ON i.product_code = p.product_code
+        LEFT JOIN (
+            -- 期间出库汇总
+            SELECT warehouse_code, product_code, SUM(quantity) as out_qty
+            FROM tb_stock_out
+            WHERE DATE(out_time) BETWEEN #{startDate} AND #{endDate}
+            GROUP BY warehouse_code, product_code
+        ) period_out ON i.warehouse_code = period_out.warehouse_code AND i.product_code = period_out.product_code
+        WHERE 1=1
+        <if test="warehouseCode != null and warehouseCode != ''">
+            AND i.warehouse_code = #{warehouseCode}
+        </if>
+        <if test="productCode != null and productCode != ''">
+            AND i.product_code = #{productCode}
+        </if>
+        ORDER BY turnover_rate DESC
+    </select>
+
+    <!-- 库存成本分析 -->
+    <select id="selectCostAnalysis" resultType="java.util.HashMap">
+        SELECT
+        <choose>
+            <when test="dto.groupBy == 'WAREHOUSE'">
+                w.warehouse_name as dimension_name,
+                w.warehouse_code as dimension_code,
+            </when>
+            <when test="dto.groupBy == 'PRODUCT'">
+                p.CPMC as dimension_name,
+                p.CPBM as dimension_code,
+            </when>
+            <when test="dto.groupBy == 'CATEGORY'">
+                COALESCE(p.CPLB, '未分类') as dimension_name,
+                COALESCE(p.CPLB, 'UNKNOWN') as dimension_code,
+            </when>
+            <otherwise>
+                w.warehouse_name as dimension_name,
+                w.warehouse_code as dimension_code,
+            </otherwise>
+        </choose>
+            SUM(b.available_qty) as quantity,
+            SUM(COALESCE(b.available_qty, 0) * COALESCE(b.unit_cost, 0)) as cost
+        FROM tb_batch_info b
+        LEFT JOIN tb_warehouse w ON b.warehouse_id = w.id
+        LEFT JOIN tb_spjcb p ON b.product_id = p.id
+        WHERE b.status = 1
+          AND b.available_qty > 0
+        <if test="dto.legalEntityId != null">
+            AND b.legal_entity_id = #{dto.legalEntityId}
+        </if>
+        <if test="dto.warehouseCode != null and dto.warehouseCode != ''">
+            AND w.warehouse_code = #{dto.warehouseCode}
+        </if>
+        <if test="dto.productCode != null and dto.productCode != ''">
+            AND p.CPBM = #{dto.productCode}
+        </if>
+        <if test="dto.startDate != null">
+            AND DATE(b.inbound_date) &gt;= #{dto.startDate}
+        </if>
+        <if test="dto.endDate != null">
+            AND DATE(b.inbound_date) &lt;= #{dto.endDate}
+        </if>
+        <choose>
+            <when test="dto.groupBy == 'WAREHOUSE'">
+                GROUP BY w.warehouse_code, w.warehouse_name
+            </when>
+            <when test="dto.groupBy == 'PRODUCT'">
+                GROUP BY p.CPBM, p.CPMC
+            </when>
+            <when test="dto.groupBy == 'CATEGORY'">
+                GROUP BY COALESCE(p.CPLB, 'UNKNOWN')
+            </when>
+            <otherwise>
+                GROUP BY w.warehouse_code, w.warehouse_name
+            </otherwise>
+        </choose>
+        ORDER BY cost DESC
+    </select>
+
+    <!-- 库存分布分析 -->
+    <select id="selectDistributionAnalysis" resultType="java.util.HashMap">
+        SELECT
+        <choose>
+            <when test="dto.dimension == 'BY_WAREHOUSE'">
+                w.warehouse_name as dimension_name,
+                w.warehouse_code as dimension_code,
+            </when>
+            <when test="dto.dimension == 'BY_PRODUCT'">
+                p.CPMC as dimension_name,
+                p.CPBM as dimension_code,
+            </when>
+            <when test="dto.dimension == 'BY_CATEGORY'">
+                COALESCE(p.CPLB, '未分类') as dimension_name,
+                COALESCE(p.CPLB, 'UNKNOWN') as dimension_code,
+            </when>
+            <otherwise>
+                w.warehouse_name as dimension_name,
+                w.warehouse_code as dimension_code,
+            </otherwise>
+        </choose>
+            SUM(b.available_qty) as total_quantity,
+            SUM(b.available_qty) as available_qty,
+            SUM(b.locked_qty) as locked_qty,
+            0 as in_transit_qty
+        FROM tb_batch_info b
+        LEFT JOIN tb_warehouse w ON b.warehouse_id = w.id
+        LEFT JOIN tb_spjcb p ON b.product_id = p.id
+        WHERE b.status = 1
+        <if test="dto.legalEntityId != null">
+            AND b.legal_entity_id = #{dto.legalEntityId}
+        </if>
+        <if test="dto.warehouseCode != null and dto.warehouseCode != ''">
+            AND w.warehouse_code = #{dto.warehouseCode}
+        </if>
+        <if test="dto.productCode != null and dto.productCode != ''">
+            AND p.CPBM = #{dto.productCode}
+        </if>
+        <if test="dto.category != null and dto.category != ''">
+            AND p.CPLB = #{dto.category}
+        </if>
+        <choose>
+            <when test="dto.dimension == 'BY_WAREHOUSE'">
+                GROUP BY w.warehouse_code, w.warehouse_name
+            </when>
+            <when test="dto.dimension == 'BY_PRODUCT'">
+                GROUP BY p.CPBM, p.CPMC
+            </when>
+            <when test="dto.dimension == 'BY_CATEGORY'">
+                GROUP BY COALESCE(p.CPLB, 'UNKNOWN')
+            </when>
+            <otherwise>
+                GROUP BY w.warehouse_code, w.warehouse_name
+            </otherwise>
+        </choose>
+        ORDER BY total_quantity DESC
+    </select>
+
+    <!-- 库存分布汇总 -->
+    <select id="selectDistributionSummary" resultType="java.util.HashMap">
+        SELECT
+            COUNT(DISTINCT b.warehouse_id) as warehouse_count,
+            COUNT(DISTINCT b.product_id) as product_count
+        FROM tb_batch_info b
+        LEFT JOIN tb_warehouse w ON b.warehouse_id = w.id
+        LEFT JOIN tb_spjcb p ON b.product_id = p.id
+        WHERE b.status = 1
+          AND b.available_qty > 0
+        <if test="dto.legalEntityId != null">
+            AND b.legal_entity_id = #{dto.legalEntityId}
+        </if>
+        <if test="dto.warehouseCode != null and dto.warehouseCode != ''">
+            AND w.warehouse_code = #{dto.warehouseCode}
+        </if>
+        <if test="dto.productCode != null and dto.productCode != ''">
+            AND p.CPBM = #{dto.productCode}
+        </if>
+    </select>
+
+    <!-- 滞销商品分析 -->
+    <select id="selectSlowMovingProducts" resultType="java.util.HashMap">
+        SELECT
+            p.CPBM as product_code,
+            p.CPMC as product_name,
+            w.warehouse_code,
+            w.warehouse_name,
+            SUM(b.available_qty) as quantity,
+            SUM(b.available_qty * COALESCE(b.unit_cost, 0)) as cost,
+            MAX(t.create_time) as last_outbound_time
+        FROM tb_batch_info b
+        LEFT JOIN tb_warehouse w ON b.warehouse_id = w.id
+        LEFT JOIN tb_spjcb p ON b.product_id = p.id
+        LEFT JOIN inv_transaction t ON t.product_id = b.product_id
+            AND t.warehouse_id = b.warehouse_id
+            AND t.transaction_type = 2
+        WHERE b.status = 1
+          AND b.available_qty > #{dto.minQuantity}
+        <if test="dto.legalEntityId != null">
+            AND b.legal_entity_id = #{dto.legalEntityId}
+        </if>
+        <if test="dto.warehouseCode != null and dto.warehouseCode != ''">
+            AND w.warehouse_code = #{dto.warehouseCode}
+        </if>
+        GROUP BY p.CPBM, p.CPMC, w.warehouse_code, w.warehouse_name
+        HAVING
+            (MAX(t.create_time) IS NULL
+            OR DATEDIFF(NOW(), MAX(t.create_time)) &gt;= #{dto.daysThreshold})
+        <choose>
+            <when test="dto.orderBy == 'QUANTITY'">
+                ORDER BY quantity ${dto.orderDir}
+            </when>
+            <when test="dto.orderBy == 'COST'">
+                ORDER BY cost ${dto.orderDir}
+            </when>
+            <otherwise>
+                ORDER BY last_outbound_time ASC
+            </otherwise>
+        </choose>
+        LIMIT 100
+    </select>
+
+    <!-- ========== Phase 2 新增查询 ========== -->
+
+    <!-- 库存周转率分析（多维度） -->
+    <select id="selectTurnoverAnalysis" resultType="java.util.HashMap">
+        SELECT
+        <choose>
+            <when test="dto.groupBy == 'WAREHOUSE'">
+                w.warehouse_name as dimension_name,
+                w.warehouse_code as dimension_code,
+            </when>
+            <when test="dto.groupBy == 'PRODUCT'">
+                p.CPMC as dimension_name,
+                p.CPBM as dimension_code,
+            </when>
+            <when test="dto.groupBy == 'CATEGORY'">
+                COALESCE(p.CPLB, '未分类') as dimension_name,
+                COALESCE(p.CPLB, 'UNKNOWN') as dimension_code,
+            </when>
+            <otherwise>
+                w.warehouse_name as dimension_name,
+                w.warehouse_code as dimension_code,
+            </otherwise>
+        </choose>
+            AVG(b.available_qty) as avg_stock,
+            AVG(b.available_qty * COALESCE(b.unit_cost, 0)) as avg_stock_value,
+            COALESCE(SUM(t.quantity), 0) as total_out_qty,
+            COALESCE(SUM(t.amount), 0) as total_out_value
+        FROM tb_batch_info b
+        LEFT JOIN tb_warehouse w ON b.warehouse_id = w.id
+        LEFT JOIN tb_spjcb p ON b.product_id = p.id
+        LEFT JOIN inv_transaction t ON t.product_id = b.product_id
+            AND t.warehouse_id = b.warehouse_id
+            AND t.transaction_type = 2
+            AND DATE(t.create_time) BETWEEN #{dto.startDate} AND #{dto.endDate}
+        WHERE b.status = 1
+        <if test="dto.legalEntityId != null">
+            AND b.legal_entity_id = #{dto.legalEntityId}
+        </if>
+        <if test="dto.warehouseCode != null and dto.warehouseCode != ''">
+            AND w.warehouse_code = #{dto.warehouseCode}
+        </if>
+        <if test="dto.productCode != null and dto.productCode != ''">
+            AND p.CPBM = #{dto.productCode}
+        </if>
+        <if test="dto.category != null and dto.category != ''">
+            AND p.CPLB = #{dto.category}
+        </if>
+        <choose>
+            <when test="dto.groupBy == 'WAREHOUSE'">
+                GROUP BY w.warehouse_code, w.warehouse_name
+            </when>
+            <when test="dto.groupBy == 'PRODUCT'">
+                GROUP BY p.CPBM, p.CPMC
+            </when>
+            <when test="dto.groupBy == 'CATEGORY'">
+                GROUP BY COALESCE(p.CPLB, 'UNKNOWN')
+            </when>
+            <otherwise>
+                GROUP BY w.warehouse_code, w.warehouse_name
+            </otherwise>
+        </choose>
+        ORDER BY total_out_qty DESC
+    </select>
+
+    <!-- 周转率分级统计 -->
+    <select id="selectTurnoverGrading" resultType="java.util.HashMap">
+        SELECT
+            SUM(CASE WHEN turnover_rate >= 12 THEN 1 ELSE 0 END) as fast_count,
+            SUM(CASE WHEN turnover_rate >= 4 AND turnover_rate &lt; 12 THEN 1 ELSE 0 END) as normal_count,
+            SUM(CASE WHEN turnover_rate &lt; 4 THEN 1 ELSE 0 END) as slow_count
+        FROM (
+            SELECT
+                AVG(b.available_qty) as avg_stock,
+                COALESCE(SUM(t.quantity), 0) as total_out,
+                CASE
+                    WHEN AVG(b.available_qty) > 0
+                    THEN (COALESCE(SUM(t.quantity), 0) / AVG(b.available_qty)) * 365 / DATEDIFF(#{dto.endDate}, #{dto.startDate})
+                    ELSE 0
+                END as turnover_rate
+            FROM tb_batch_info b
+            LEFT JOIN tb_warehouse w ON b.warehouse_id = w.id
+            LEFT JOIN tb_spjcb p ON b.product_id = p.id
+            LEFT JOIN inv_transaction t ON t.product_id = b.product_id
+                AND t.warehouse_id = b.warehouse_id
+                AND t.transaction_type = 2
+                AND DATE(t.create_time) BETWEEN #{dto.startDate} AND #{dto.endDate}
+            WHERE b.status = 1
+            <if test="dto.legalEntityId != null">
+                AND b.legal_entity_id = #{dto.legalEntityId}
+            </if>
+            <if test="dto.warehouseCode != null and dto.warehouseCode != ''">
+                AND w.warehouse_code = #{dto.warehouseCode}
+            </if>
+            GROUP BY b.product_id, b.warehouse_id
+        ) turnover_calc
+    </select>
+
+    <!-- ABC分类分析数据 -->
+    <select id="selectAbcAnalysisData" resultType="java.util.HashMap">
+        SELECT
+            p.CPBM as product_code,
+            p.CPMC as product_name,
+            w.warehouse_code,
+            w.warehouse_name,
+            SUM(b.available_qty) as quantity,
+            SUM(b.available_qty * COALESCE(b.unit_cost, 0)) as value,
+            0 as turnover_rate
+        FROM tb_batch_info b
+        LEFT JOIN tb_warehouse w ON b.warehouse_id = w.id
+        LEFT JOIN tb_spjcb p ON b.product_id = p.id
+        WHERE b.status = 1
+          AND b.available_qty > 0
+        <if test="dto.legalEntityId != null">
+            AND b.legal_entity_id = #{dto.legalEntityId}
+        </if>
+        <if test="dto.warehouseCode != null and dto.warehouseCode != ''">
+            AND w.warehouse_code = #{dto.warehouseCode}
+        </if>
+        <if test="dto.category != null and dto.category != ''">
+            AND p.CPLB = #{dto.category}
+        </if>
+        GROUP BY p.CPBM, p.CPMC, w.warehouse_code, w.warehouse_name
+        <choose>
+            <when test="dto.dimension == 'VALUE'">
+                ORDER BY value DESC
+            </when>
+            <when test="dto.dimension == 'QUANTITY'">
+                ORDER BY quantity DESC
+            </when>
+            <otherwise>
+                ORDER BY value DESC
+            </otherwise>
+        </choose>
+    </select>
+
+    <!-- 库龄深度分析 -->
+    <select id="selectStockAgeDetails" resultType="java.util.HashMap">
+        SELECT
+        <choose>
+            <when test="dto.groupBy == 'WAREHOUSE'">
+                w.warehouse_name as dimension_name,
+                w.warehouse_code as dimension_code,
+            </when>
+            <when test="dto.groupBy == 'PRODUCT'">
+                p.CPMC as dimension_name,
+                p.CPBM as dimension_code,
+            </when>
+            <when test="dto.groupBy == 'CATEGORY'">
+                COALESCE(p.CPLB, '未分类') as dimension_name,
+                COALESCE(p.CPLB, 'UNKNOWN') as dimension_code,
+            </when>
+            <otherwise>
+                '0-30天' as dimension_name,
+                '0-30' as dimension_code,
+            </otherwise>
+        </choose>
+            SUM(b.available_qty) as quantity,
+            SUM(b.available_qty * COALESCE(b.unit_cost, 0)) as cost,
+            AVG(DATEDIFF(NOW(), b.inbound_date)) as avg_age_days,
+            MAX(DATEDIFF(NOW(), b.inbound_date)) as max_age_days,
+            MIN(DATEDIFF(NOW(), b.inbound_date)) as min_age_days
+        FROM tb_batch_info b
+        LEFT JOIN tb_warehouse w ON b.warehouse_id = w.id
+        LEFT JOIN tb_spjcb p ON b.product_id = p.id
+        WHERE b.status = 1
+          AND b.available_qty > 0
+        <if test="dto.legalEntityId != null">
+            AND b.legal_entity_id = #{dto.legalEntityId}
+        </if>
+        <if test="dto.warehouseCode != null and dto.warehouseCode != ''">
+            AND w.warehouse_code = #{dto.warehouseCode}
+        </if>
+        <if test="dto.productCode != null and dto.productCode != ''">
+            AND p.CPBM = #{dto.productCode}
+        </if>
+        <if test="dto.category != null and dto.category != ''">
+            AND p.CPLB = #{dto.category}
+        </if>
+        <if test="dto.minDays != null">
+            AND DATEDIFF(NOW(), b.inbound_date) >= #{dto.minDays}
+        </if>
+        <if test="dto.maxDays != null">
+            AND DATEDIFF(NOW(), b.inbound_date) &lt;= #{dto.maxDays}
+        </if>
+        <choose>
+            <when test="dto.groupBy == 'WAREHOUSE'">
+                GROUP BY w.warehouse_code, w.warehouse_name
+            </when>
+            <when test="dto.groupBy == 'PRODUCT'">
+                GROUP BY p.CPBM, p.CPMC
+            </when>
+            <when test="dto.groupBy == 'CATEGORY'">
+                GROUP BY COALESCE(p.CPLB, 'UNKNOWN')
+            </when>
+            <otherwise>
+                GROUP BY
+                    CASE
+                        WHEN DATEDIFF(NOW(), b.inbound_date) &lt;= 30 THEN '0-30天'
+                        WHEN DATEDIFF(NOW(), b.inbound_date) &lt;= 60 THEN '31-60天'
+                        WHEN DATEDIFF(NOW(), b.inbound_date) &lt;= 90 THEN '61-90天'
+                        WHEN DATEDIFF(NOW(), b.inbound_date) &lt;= 180 THEN '91-180天'
+                        ELSE '180天以上'
+                    END
+            </otherwise>
+        </choose>
+        ORDER BY avg_age_days DESC
+    </select>
+
+    <!-- 库龄区间统计 -->
+    <select id="selectAgeRangeStatistics" resultType="java.util.HashMap">
+        SELECT
+            SUM(CASE WHEN DATEDIFF(NOW(), b.inbound_date) &lt;= 30 THEN b.available_qty ELSE 0 END) as qty_0_to_30,
+            SUM(CASE WHEN DATEDIFF(NOW(), b.inbound_date) BETWEEN 31 AND 60 THEN b.available_qty ELSE 0 END) as qty_31_to_60,
+            SUM(CASE WHEN DATEDIFF(NOW(), b.inbound_date) BETWEEN 61 AND 90 THEN b.available_qty ELSE 0 END) as qty_61_to_90,
+            SUM(CASE WHEN DATEDIFF(NOW(), b.inbound_date) BETWEEN 91 AND 180 THEN b.available_qty ELSE 0 END) as qty_91_to_180,
+            SUM(CASE WHEN DATEDIFF(NOW(), b.inbound_date) > 180 THEN b.available_qty ELSE 0 END) as qty_over_180
+        FROM tb_batch_info b
+        LEFT JOIN tb_warehouse w ON b.warehouse_id = w.id
+        LEFT JOIN tb_spjcb p ON b.product_id = p.id
+        WHERE b.status = 1
+          AND b.available_qty > 0
+        <if test="dto.legalEntityId != null">
+            AND b.legal_entity_id = #{dto.legalEntityId}
+        </if>
+        <if test="dto.warehouseCode != null and dto.warehouseCode != ''">
+            AND w.warehouse_code = #{dto.warehouseCode}
+        </if>
+        <if test="dto.productCode != null and dto.productCode != ''">
+            AND p.CPBM = #{dto.productCode}
+        </if>
+    </select>
+
+    <!-- 查询历史出库数据（用于预测） -->
+    <select id="selectHistoricalOutbound" resultType="java.util.HashMap">
+        SELECT
+            p.CPBM as product_code,
+            w.warehouse_code,
+            SUM(t.quantity) as out_qty
+        FROM inv_transaction t
+        INNER JOIN tb_warehouse w ON t.warehouse_id = w.id
+        INNER JOIN tb_spjcb p ON t.product_id = p.id
+        WHERE t.transaction_type = 2
+          AND DATE(t.create_time) >= DATE_SUB(NOW(), INTERVAL #{dto.historyDays} DAY)
+        <if test="dto.legalEntityId != null">
+            AND t.legal_entity_id = #{dto.legalEntityId}
+        </if>
+        <if test="dto.warehouseCode != null and dto.warehouseCode != ''">
+            AND w.warehouse_code = #{dto.warehouseCode}
+        </if>
+        <if test="dto.productCode != null and dto.productCode != ''">
+            AND p.CPBM = #{dto.productCode}
+        </if>
+        <if test="dto.category != null and dto.category != ''">
+            AND p.CPLB = #{dto.category}
+        </if>
+        GROUP BY p.CPBM, w.warehouse_code
+    </select>
+
+    <!-- 查询当前库存（用于预测） -->
+    <select id="selectCurrentStockForForecast" resultType="java.util.HashMap">
+        SELECT
+            p.CPBM as product_code,
+            p.CPMC as product_name,
+            w.warehouse_code,
+            w.warehouse_name,
+            SUM(b.available_qty + b.locked_qty) as current_stock,
+            SUM(b.available_qty) as available_stock,
+            SUM(b.locked_qty) as locked_stock
+        FROM tb_batch_info b
+        LEFT JOIN tb_warehouse w ON b.warehouse_id = w.id
+        LEFT JOIN tb_spjcb p ON b.product_id = p.id
+        WHERE b.status = 1
+        <if test="dto.legalEntityId != null">
+            AND b.legal_entity_id = #{dto.legalEntityId}
+        </if>
+        <if test="dto.warehouseCode != null and dto.warehouseCode != ''">
+            AND w.warehouse_code = #{dto.warehouseCode}
+        </if>
+        <if test="dto.productCode != null and dto.productCode != ''">
+            AND p.CPBM = #{dto.productCode}
+        </if>
+        <if test="dto.category != null and dto.category != ''">
+            AND p.CPLB = #{dto.category}
+        </if>
+        GROUP BY p.CPBM, p.CPMC, w.warehouse_code, w.warehouse_name
+    </select>
+
+</mapper>
+

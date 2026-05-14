@@ -1,0 +1,214 @@
+<!-- pages/order/checkout.wxml -->
+<view class="container">
+
+  <!-- 买给自己 / 送给朋友 Tab -->
+  <view class="order-mode-tabs">
+    <view class="omode-btn {{orderMode === 'self' ? 'active' : ''}}"
+          bindtap="switchOrderMode" data-mode="self">买给自己</view>
+    <view class="omode-btn {{orderMode === 'gift' ? 'active' : ''}}"
+          bindtap="switchOrderMode" data-mode="gift">送给朋友</view>
+  </view>
+
+  <!-- 收货地址（自购模式显示，送礼模式隐藏） -->
+  <view class="addr-card" bindtap="selectAddress" wx:if="{{orderMode === 'self'}}">
+    <view class="addr-left">
+      <view wx:if="{{selectedAddr}}">
+        <view class="addr-top">
+          <text class="addr-name">{{selectedAddr.receiverName}}</text>
+          <text class="addr-phone">{{selectedAddr.receiverPhone}}</text>
+        </view>
+        <text class="addr-detail">{{selectedAddr.province}}{{selectedAddr.city}}{{selectedAddr.district}}{{selectedAddr.address}}</text>
+      </view>
+      <view class="add-addr" wx:else>
+        <text class="add-addr-icon">+</text>
+        <text class="add-addr-text">添加收货地址</text>
+      </view>
+    </view>
+    <text class="addr-arrow">›</text>
+  </view>
+
+  <!-- 商品清单 -->
+  <view class="section-card">
+    <view class="section-title">商品清单</view>
+    <view class="order-item" wx:for="{{cartItems}}" wx:key="id">
+      <view class="item-img-wrap">
+        <image class="item-img" src="{{item.productImage}}" mode="aspectFill" wx:if="{{item.productImage}}"/>
+        <view class="item-img-ph" wx:else><text>📦</text></view>
+      </view>
+      <view class="item-info">
+        <text class="item-name">{{item.productName}}</text>
+        <text class="item-spec" wx:if="{{item.specification}}">{{item.specification}}</text>
+        <view class="item-bottom">
+          <text class="item-price">¥{{item.productPrice}}</text>
+          <text class="item-qty">×{{item.quantity}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="item-empty" wx:if="{{cartItems.length === 0}}">
+      <text>加载商品信息中...</text>
+    </view>
+  </view>
+
+  <!-- 配送方式选择 -->
+  <view class="section-card">
+    <view class="row-item">
+      <text class="row-label">配送方式</text>
+      <view class="row-right">
+        <view class="delivery-type-tabs">
+          <view class="dtype-btn {{deliveryType === 'express' ? 'active' : ''}}" bindtap="setDeliveryType" data-type="express">全国发货</view>
+          <view class="dtype-btn {{deliveryType === 'local' ? 'active' : ''}}" bindtap="setDeliveryType" data-type="local">同城配送</view>
+          <view class="dtype-btn {{deliveryType === 'pickup' ? 'active' : ''}}" bindtap="setDeliveryType" data-type="pickup">到店自提</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 配送时间选择（同城配送时显示） -->
+  <view class="section-card" wx:if="{{deliveryType === 'local'}}">
+    <view class="row-item" bindtap="showTimePicker">
+      <text class="row-label">配送时间</text>
+      <view class="row-right">
+        <text class="time-selected" wx:if="{{selectedDeliveryTime}}">{{selectedDeliveryTime}}</text>
+        <text class="time-placeholder" wx:else>请选择配送时间</text>
+        <text class="row-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 优惠券 -->
+  <view class="section-card" bindtap="showCouponPicker">
+    <view class="row-item">
+      <text class="row-label">优惠券</text>
+      <view class="row-right">
+        <text class="coupon-text" wx:if="{{selectedCoupon}}">- ¥{{selectedCoupon.discountAmount || selectedCoupon.couponAmount}}</text>
+        <text class="coupon-none" wx:elif="{{availableCoupons.length > 0}}">{{availableCoupons.length}}张可用</text>
+        <text class="coupon-none" wx:else>暂无可用</text>
+        <text class="row-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 积分抵扣 -->
+  <view class="section-card">
+    <view class="row-item">
+      <text class="row-label">积分抵扣</text>
+      <view class="row-right">
+        <text class="points-info">可用积分 {{memberPoints}}</text>
+        <switch checked="{{usePoints}}" bindchange="onPointsToggle" color="#222" style="transform:scale(0.8)"/>
+      </view>
+    </view>
+    <view class="points-tip" wx:if="{{usePoints && memberPoints > 0}}">使用 {{pointsToUse}} 积分，抵扣 ¥{{pointsDiscount}}</view>
+  </view>
+
+  <!-- 备注 -->
+  <view class="section-card">
+    <view class="remark-wrap">
+      <text class="row-label">备注</text>
+      <input class="remark-input" placeholder="选填，填写备注信息" value="{{remark}}" bindinput="onRemarkInput"/>
+    </view>
+  </view>
+
+  <!-- 礼物留言（送礼模式） -->
+  <view class="section-card" wx:if="{{orderMode === 'gift'}}">
+    <view class="remark-wrap">
+      <text class="row-label">礼物留言</text>
+      <input class="remark-input" placeholder="选填，填写给收礼人的祝福语" value="{{giftMessage}}" bindinput="onGiftMessageInput" maxlength="50"/>
+    </view>
+    <view class="gift-mode-tip">
+      收礼人不会看到价格 · 填写收货地址后自动发货 · 30天未填写自动退款
+    </view>
+  </view>
+
+  <!-- 金额汇总 -->
+  <view class="section-card">
+    <view class="total-row"><text class="total-label">商品合计</text><text class="total-val">¥{{summary.totalAmount}}</text></view>
+    <view class="total-row" wx:if="{{selectedCoupon}}">
+      <text class="total-label">优惠券抵扣</text>
+      <text class="total-val discount">-¥{{couponDiscount}}</text>
+    </view>
+    <view class="total-row" wx:if="{{usePoints && memberPoints > 0}}">
+      <text class="total-label">积分抵扣</text>
+      <text class="total-val discount">-¥{{pointsDiscount}}</text>
+    </view>
+    <view class="total-row"><text class="total-label">运费</text><text class="total-val">免运费</text></view>
+    <view class="total-row final">
+      <text class="total-label">实付金额</text>
+      <text class="total-val price">¥{{summary.actualAmount}}</text>
+    </view>
+  </view>
+
+  <view style="height:140rpx;"></view>
+
+  <!-- 底部提交栏 -->
+  <view class="submit-bar">
+    <view class="submit-price-wrap" wx:if="{{orderMode === 'self'}}">
+      <text class="submit-label">实付：</text>
+      <text class="submit-price">¥{{summary.actualAmount}}</text>
+    </view>
+    <view class="submit-price-wrap" wx:else>
+      <text class="submit-label">礼物金额：</text>
+      <text class="submit-price">¥{{summary.totalAmount}}</text>
+    </view>
+    <view class="submit-btn {{submitting ? 'disabled' : ''}} {{orderMode === 'gift' ? 'gift-btn' : ''}}" bindtap="submitOrder">
+      <text>{{submitting ? '提交中...' : (orderMode === 'gift' ? '立即付款·送出礼物' : '提交订单')}}</text>
+    </view>
+  </view>
+
+</view>
+
+<!-- 配送时间弹窗 -->
+<view class="coupon-mask" wx:if="{{showTimePick}}" bindtap="hideTimePicker"></view>
+<view class="coupon-panel {{showTimePick ? 'show' : ''}}">
+  <view class="panel-header">
+    <text class="panel-title">选择配送时间</text>
+    <text class="panel-close" bindtap="hideTimePicker">✕</text>
+  </view>
+  <!-- 日期选择 -->
+  <view class="time-section-label">送达日期</view>
+  <view class="time-date-row">
+    <view class="time-date-btn {{selectedDateIdx === idx ? 'active' : ''}}"
+          wx:for="{{dateOptions}}" wx:key="*this" wx:for-index="idx"
+          bindtap="selectDate" data-idx="{{idx}}">
+      {{item}}
+    </view>
+  </view>
+  <!-- 时段选择（选了日期后显示） -->
+  <view wx:if="{{selectedDateIdx >= 0}}">
+    <view class="time-section-label">送达时段</view>
+    <view class="time-slot-grid">
+      <view class="time-slot-btn {{selectedSlotIdx === idx ? 'active' : ''}}"
+            wx:for="{{slotOptions}}" wx:key="*this" wx:for-index="idx"
+            bindtap="selectSlot" data-idx="{{idx}}">
+        {{item}}
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 优惠券选择弹窗 -->
+<view class="coupon-mask" wx:if="{{showCoupon}}" bindtap="hideCouponPicker"></view>
+<view class="coupon-panel {{showCoupon ? 'show' : ''}}">
+  <view class="panel-header">
+    <text class="panel-title">选择优惠券</text>
+    <text class="panel-close" bindtap="hideCouponPicker">✕</text>
+  </view>
+  <view class="coupon-list">
+    <view class="coupon-item {{selectedCoupon && selectedCoupon.id === item.id ? 'selected' : ''}}"
+      wx:for="{{availableCoupons}}" wx:key="id"
+      bindtap="selectCoupon" data-coupon="{{item}}">
+      <view class="coupon-left">
+        <text class="coupon-amount">¥{{item.discountAmount || item.couponAmount}}</text>
+        <text class="coupon-min">满{{item.minimumAmount}}可用</text>
+      </view>
+      <view class="coupon-right">
+        <text class="coupon-name">{{item.couponName}}</text>
+        <text class="coupon-expire">{{item.expireTime}}</text>
+      </view>
+      <view class="coupon-check" wx:if="{{selectedCoupon && selectedCoupon.id === item.id}}">✓</view>
+    </view>
+    <view class="coupon-no-use" bindtap="noCoupon">
+      <text>不使用优惠券</text>
+    </view>
+    <view class="empty-tip" wx:if="{{availableCoupons.length === 0}}"><text>暂无可用优惠券</text></view>
+  </view>
+</view>

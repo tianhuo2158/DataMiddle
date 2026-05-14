@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" width="400" height="120">
+  <!-- 手绘风格木质栅栏 - 对标肖君设计稿 -->
+  <!-- 整体略微向右透视，模拟立体感 -->
+
+  <!-- 地面草地线条 -->
+  <path d="M30,98 Q60,94 90,97 Q120,100 150,96 Q180,92 210,95 Q240,98 270,94 Q300,90 330,93 Q360,96 380,92" 
+        stroke="#1a1a1a" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- 草地小叶片 -->
+  <path d="M40,98 Q38,90 42,88 Q44,90 41,98" fill="#1a1a1a" opacity="0.7"/>
+  <path d="M55,97 Q53,89 57,87 Q59,89 56,97" fill="#1a1a1a" opacity="0.6"/>
+  <path d="M130,96 Q128,88 132,86 Q134,89 131,96" fill="#1a1a1a" opacity="0.7"/>
+  <path d="M145,97 Q143,89 147,87" stroke="#1a1a1a" stroke-width="1.5" fill="none"/>
+  <path d="M230,95 Q228,87 232,85 Q234,88 231,95" fill="#1a1a1a" opacity="0.65"/>
+  <path d="M310,93 Q308,85 312,83 Q314,86 311,93" fill="#1a1a1a" opacity="0.7"/>
+  <path d="M325,94 Q323,86 327,84" stroke="#1a1a1a" stroke-width="1.5" fill="none"/>
+  <path d="M360,92 Q358,84 362,82 Q364,85 361,92" fill="#1a1a1a" opacity="0.6"/>
+
+  <!-- 横梁 上 - 略带弧度模拟手绘 -->
+  <path d="M28,52 Q80,49 140,50 Q200,51 260,49 Q320,47 372,50" 
+        stroke="#1a1a1a" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <!-- 横梁 下 -->
+  <path d="M30,72 Q82,70 142,71 Q202,72 262,70 Q322,68 370,71" 
+        stroke="#1a1a1a" stroke-width="5" fill="none" stroke-linecap="round"/>
+
+  <!-- 竖桩 - 7根，顶部略尖，模拟手绘木桩 -->
+  <!-- 桩1 -->
+  <path d="M38,14 Q36,16 35,98" stroke="#1a1a1a" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <path d="M38,10 L35,18 L41,18 Z" fill="#1a1a1a"/>
+
+  <!-- 桩2 -->
+  <path d="M96,16 Q94,18 93,98" stroke="#1a1a1a" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <path d="M96,12 L93,20 L99,20 Z" fill="#1a1a1a"/>
+
+  <!-- 桩3 -->
+  <path d="M154,16 Q152,18 151,98" stroke="#1a1a1a" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <path d="M154,12 L151,20 L157,20 Z" fill="#1a1a1a"/>
+
+  <!-- 桩4（中间，透视略大） -->
+  <path d="M210,14 Q208,16 207,98" stroke="#1a1a1a" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <path d="M210,10 L207,18 L213,18 Z" fill="#1a1a1a"/>
+
+  <!-- 桩5 -->
+  <path d="M266,16 Q264,18 263,98" stroke="#1a1a1a" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <path d="M266,12 L263,20 L269,20 Z" fill="#1a1a1a"/>
+
+  <!-- 桩6 -->
+  <path d="M322,16 Q320,18 319,98" stroke="#1a1a1a" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <path d="M322,12 L319,20 L325,20 Z" fill="#1a1a1a"/>
+
+  <!-- 桩7 -->
+  <path d="M368,18 Q366,20 365,98" stroke="#1a1a1a" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path d="M368,14 L365,22 L371,22 Z" fill="#1a1a1a"/>
+
+  <!-- 木纹细节（手绘感线条） -->
+  <line x1="37" y1="30" x2="36" y2="40" stroke="#555" stroke-width="1" opacity="0.5"/>
+  <line x1="95" y1="28" x2="94" y2="38" stroke="#555" stroke-width="1" opacity="0.5"/>
+  <line x1="153" y1="32" x2="152" y2="42" stroke="#555" stroke-width="1" opacity="0.5"/>
+  <line x1="209" y1="28" x2="208" y2="38" stroke="#555" stroke-width="1" opacity="0.5"/>
+  <line x1="265" y1="30" x2="264" y2="40" stroke="#555" stroke-width="1" opacity="0.5"/>
+  <line x1="321" y1="32" x2="320" y2="42" stroke="#555" stroke-width="1" opacity="0.5"/>
+</svg>

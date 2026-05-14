@@ -1,0 +1,167 @@
+<!-- pages/seckill/index.wxml -->
+<view class="page">
+
+  <!-- 顶部 Banner -->
+  <view class="seckill-banner">
+    <view class="banner-title">限时秒杀</view>
+    <view class="banner-subtitle">超低折扣 · 限时抢购</view>
+  </view>
+
+  <!-- 场次选择 -->
+  <view class="session-bar">
+    <scroll-view scroll-x class="session-scroll">
+      <view class="session-list">
+        <!-- 进行中 -->
+        <block wx:for="{{activeList}}" wx:key="id">
+          <view
+            class="session-item {{currentActivity && currentActivity.id === item.id ? 'active' : ''}}"
+            bindtap="onSelectActivity"
+            data-id="{{item.id}}"
+          >
+            <view class="session-time">{{item.sessionName || item.sessionStartTime}}</view>
+            <view class="session-status ongoing">进行中</view>
+          </view>
+        </block>
+        <!-- 即将开始 -->
+        <block wx:for="{{upcomingList}}" wx:key="id">
+          <view
+            class="session-item {{currentActivity && currentActivity.id === item.id ? 'active' : ''}} upcoming"
+            bindtap="onSelectActivity"
+            data-id="{{item.id}}"
+          >
+            <view class="session-time">{{item.sessionName || item.sessionStartTime}}</view>
+            <view class="session-status">即将开始</view>
+          </view>
+        </block>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 倒计时条 -->
+  <view class="countdown-bar" wx:if="{{currentActivity && countdownText}}">
+    <view class="countdown-icon">⏰</view>
+    <view class="countdown-text">{{countdownText}}</view>
+    <view class="countdown-minprice" wx:if="{{currentActivity.minPrice}}">
+      最低 <text class="price-red">¥{{currentActivity.minPrice}}</text> 起
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-wrap" wx:if="{{loading}}">
+    <view class="loading-dot"></view>
+    <view class="loading-tip">加载中...</view>
+  </view>
+
+  <!-- 无活动 -->
+  <view class="empty-wrap" wx:elif="{{!currentActivity && !loading}}">
+    <image class="empty-img" src="/images/empty.png" mode="aspectFit"></image>
+    <view class="empty-text">暂无秒杀活动</view>
+    <view class="empty-sub">敬请期待下一场</view>
+  </view>
+
+  <!-- 商品列表 -->
+  <view class="product-grid" wx:elif="{{products.length > 0}}">
+    <view class="product-card" wx:for="{{products}}" wx:key="id">
+      <!-- 商品图 -->
+      <view class="product-img-wrap">
+        <image
+          class="product-img"
+          src="{{item.productImage || '/images/default-product.png'}}"
+          mode="aspectFill"
+          lazy-load
+        ></image>
+        <!-- 已售罄遮罩 -->
+        <view class="sold-out-mask" wx:if="{{stockMap[currentActivity.id + '_' + item.productId] === 0}}">
+          <text class="sold-out-text">已售罄</text>
+        </view>
+        <!-- 库存紧张 -->
+        <view class="stock-warn" wx:elif="{{stockMap[currentActivity.id + '_' + item.productId] > 0 && stockMap[currentActivity.id + '_' + item.productId] <= 10}}">
+          仅剩 {{stockMap[currentActivity.id + '_' + item.productId]}} 件
+        </view>
+      </view>
+
+      <!-- 商品信息 -->
+      <view class="product-info">
+        <view class="product-name">{{item.productName}}</view>
+
+        <!-- 价格行 -->
+        <view class="price-row">
+          <view class="price-block">
+            <text class="price-label">秒杀价</text>
+            <text class="price-seckill">¥{{item.activityPrice}}</text>
+          </view>
+          <view class="discount-tag" wx:if="{{item.discountRate}}">
+            {{item.discountRate * 10}}折
+          </view>
+        </view>
+
+        <!-- 限购 & 进度 -->
+        <view class="stock-row" wx:if="{{item.activityStock > 0}}">
+          <view class="stock-bar-wrap">
+            <view
+              class="stock-bar-fill"
+              style="width: {{item.stockPercent}}%"
+            ></view>
+          </view>
+          <text class="stock-percent">
+            已抢 {{item.stockPercent}}%
+          </text>
+        </view>
+        <view class="limit-tip" wx:if="{{item.limitPerUser > 0}}">每人限购 {{item.limitPerUser}} 件</view>
+
+        <!-- 抢购按钮 -->
+        <button
+          class="btn-buy {{currentActivity.status !== 'ACTIVE' || stockMap[currentActivity.id + '_' + item.productId] === 0 ? 'btn-disabled' : ''}}"
+          bindtap="onBuyTap"
+          data-product="{{item}}"
+          disabled="{{currentActivity.status !== 'ACTIVE' || stockMap[currentActivity.id + '_' + item.productId] === 0}}"
+        >
+          {{currentActivity.status === 'ACTIVE' ? (stockMap[currentActivity.id + '_' + item.productId] === 0 ? '已售罄' : '立即抢购') : '即将开始'}}
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 商品列表为空 -->
+  <view class="empty-wrap" wx:elif="{{currentActivity && products.length === 0 && !loading}}">
+    <view class="empty-text">该场次暂无商品</view>
+  </view>
+
+  <!-- 下单确认弹窗 -->
+  <view class="modal-mask" wx:if="{{showOrderModal}}" bindtap="closeOrderModal"></view>
+  <view class="order-modal" wx:if="{{showOrderModal}}">
+    <view class="modal-header">
+      <text class="modal-title">确认抢购</text>
+      <view class="modal-close" bindtap="closeOrderModal">×</view>
+    </view>
+
+    <view class="modal-product" wx:if="{{orderProduct}}">
+      <image
+        class="modal-img"
+        src="{{orderProduct.productImage || '/images/default-product.png'}}"
+        mode="aspectFill"
+      ></image>
+      <view class="modal-product-info">
+        <view class="modal-name">{{orderProduct.productName}}</view>
+        <view class="modal-price">¥{{orderProduct.activityPrice}}</view>
+        <view class="modal-limit" wx:if="{{orderProduct.limitPerUser > 0}}">
+          限购 {{orderProduct.limitPerUser}} 件
+        </view>
+      </view>
+    </view>
+
+    <view class="modal-qty-row">
+      <text class="modal-qty-label">购买数量</text>
+      <view class="qty-control">
+        <view class="qty-btn" bindtap="onQuantityMinus">-</view>
+        <text class="qty-num">{{orderQuantity}}</text>
+        <view class="qty-btn" bindtap="onQuantityPlus">+</view>
+      </view>
+    </view>
+
+    <button class="btn-confirm" bindtap="confirmOrder" loading="{{ordering}}">
+      立即抢购
+    </button>
+  </view>
+
+</view>

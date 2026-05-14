@@ -1,0 +1,43 @@
+# ============================================
+# Sensitive configuration files - DO NOT COMMIT
+# ============================================
+application-prod.yml
+application-prod-aliyun.yml
+**/config/application*.yml
+
+# Database exports - contains real business data
+*.sql
+!platform-system/src/main/resources/sql/*.sql
+
+# Build output
+target/
+**/target/
+*.jar
+*.war
+*.class
+
+# Logs
+logs/
+*.log
+
+# Node modules
+node_modules/
+dist/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment variables file
+.env
+.env.local
+.env.*.local
+
+# Deploy scripts with credentials
+deploy/deploy-to-server.ps1
+deploy/*.ps1

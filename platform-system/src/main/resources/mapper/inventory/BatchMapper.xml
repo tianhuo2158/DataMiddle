@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.platform.module.inventory.mapper.BatchMapper">
+
+    <!-- 批次信息VO结果映射 -->
+    <resultMap id="BatchInfoVOMap" type="com.platform.module.inventory.vo.BatchInfoVO">
+        <id property="id" column="id"/>
+        <result property="batchNo" column="batch_no"/>
+        <result property="productId" column="product_id"/>
+        <result property="productCode" column="product_code"/>
+        <result property="productName" column="product_name"/>
+        <result property="warehouseId" column="warehouse_id"/>
+        <result property="warehouseName" column="warehouse_name"/>
+        <result property="legalEntityId" column="legal_entity_id"/>
+        <result property="inboundQty" column="inbound_qty"/>
+        <result property="availableQty" column="available_qty"/>
+        <result property="lockedQty" column="locked_qty"/>
+        <result property="outboundQty" column="outbound_qty"/>
+        <result property="inboundDate" column="inbound_date"/>
+        <result property="productionDate" column="production_date"/>
+        <result property="expiryDate" column="expiry_date"/>
+        <result property="daysToExpiry" column="days_to_expiry"/>
+        <result property="supplierId" column="supplier_id"/>
+        <result property="supplierName" column="supplier_name"/>
+        <result property="purchaseOrderNo" column="purchase_order_no"/>
+        <result property="unitCost" column="unit_cost"/>
+        <result property="stockAmount" column="stock_amount"/>
+        <result property="status" column="status"/>
+        <result property="statusName" column="status_name"/>
+        <result property="remark" column="remark"/>
+        <result property="createTime" column="create_time"/>
+    </resultMap>
+
+    <!-- 分页查询批次列表 -->
+    <select id="pageList" resultMap="BatchInfoVOMap">
+        SELECT
+            b.id,
+            b.batch_no,
+            b.product_id,
+            b.product_code,
+            b.product_name,
+            b.warehouse_id,
+            '' AS warehouse_name,
+            b.legal_entity_id,
+            b.inbound_qty,
+            b.available_qty,
+            b.locked_qty,
+            b.outbound_qty,
+            b.inbound_date,
+            b.production_date,
+            b.expiry_date,
+            DATEDIFF(b.expiry_date, CURDATE()) AS days_to_expiry,
+            b.supplier_id,
+            '' AS supplier_name,
+            b.purchase_order_no,
+            b.unit_cost,
+            b.available_qty * b.unit_cost AS stock_amount,
+            b.status,
+            CASE b.status
+                WHEN 1 THEN '正常'
+                WHEN 2 THEN '锁定'
+                WHEN 3 THEN '过期'
+                ELSE '未知'
+            END AS status_name,
+            b.remark,
+            b.create_time
+        FROM inv_batch_info b
+        <where>
+            <if test="query.batchNo != null and query.batchNo != ''">
+                AND b.batch_no LIKE CONCAT('%', #{query.batchNo}, '%')
+            </if>
+            <if test="query.productId != null">
+                AND b.product_id = #{query.productId}
+            </if>
+            <if test="query.productCode != null and query.productCode != ''">
+                AND b.product_code LIKE CONCAT('%', #{query.productCode}, '%')
+            </if>
+            <if test="query.productName != null and query.productName != ''">
+                AND b.product_name LIKE CONCAT('%', #{query.productName}, '%')
+            </if>
+            <if test="query.warehouseId != null">
+                AND b.warehouse_id = #{query.warehouseId}
+            </if>
+            <if test="query.legalEntityId != null">
+                AND b.legal_entity_id = #{query.legalEntityId}
+            </if>
+            <if test="query.supplierId != null">
+                AND b.supplier_id = #{query.supplierId}
+            </if>
+            <if test="query.purchaseOrderNo != null and query.purchaseOrderNo != ''">
+                AND b.purchase_order_no LIKE CONCAT('%', #{query.purchaseOrderNo}, '%')
+            </if>
+            <if test="query.status != null">
+                AND b.status = #{query.status}
+            </if>
+            <if test="query.inboundDateStart != null">
+                AND DATE(b.inbound_date) &gt;= #{query.inboundDateStart}
+            </if>
+            <if test="query.inboundDateEnd != null">
+                AND DATE(b.inbound_date) &lt;= #{query.inboundDateEnd}
+            </if>
+            <if test="query.expiringSoon != null and query.expiringSoon">
+                AND b.expiry_date IS NOT NULL
+                AND DATEDIFF(b.expiry_date, CURDATE()) BETWEEN 0 AND 7
+                AND b.status != 3
+            </if>
+            <if test="query.expired != null and query.expired">
+                AND b.expiry_date IS NOT NULL
+                AND b.expiry_date &lt; CURDATE()
+            </if>
+        </where>
+        ORDER BY b.inbound_date DESC, b.batch_no DESC
+    </select>
+
+    <!-- 查询可用批次列表 (FIFO) -->
+    <select id="selectAvailableBatches" resultType="com.platform.module.inventory.entity.BatchInfo">
+        SELECT *
+        FROM inv_batch_info
+        WHERE product_id = #{productId}
+          AND warehouse_id = #{warehouseId}
+          AND legal_entity_id = #{legalEntityId}
+          AND available_qty > 0
+          AND status = 1
+        ORDER BY inbound_date ASC, batch_no ASC
+    </select>
+
+    <!-- 查询即将过期批次 -->
+    <select id="selectExpiringBatches" resultMap="BatchInfoVOMap">
+        SELECT
+            b.id,
+            b.batch_no,
+            b.product_id,
+            b.product_code,
+            b.product_name,
+            b.warehouse_id,
+            b.legal_entity_id,
+            b.available_qty,
+            b.locked_qty,
+            b.inbound_date,
+            b.production_date,
+            b.expiry_date,
+            DATEDIFF(b.expiry_date, CURDATE()) AS days_to_expiry,
+            b.supplier_id,
+            b.unit_cost,
+            b.status,
+            CASE b.status
+                WHEN 1 THEN '正常'
+                WHEN 2 THEN '锁定'
+                WHEN 3 THEN '过期'
+            END AS status_name
+        FROM inv_batch_info b
+        WHERE b.expiry_date IS NOT NULL
+          AND DATEDIFF(b.expiry_date, CURDATE()) BETWEEN 0 AND #{days}
+          AND b.status != 3
+          AND (b.available_qty > 0 OR b.locked_qty > 0)
+        ORDER BY b.expiry_date ASC
+    </select>
+
+    <!-- 根据批次号查询详情 -->
+    <select id="selectByBatchNo" resultMap="BatchInfoVOMap">
+        SELECT
+            b.id,
+            b.batch_no,
+            b.product_id,
+            b.product_code,
+            b.product_name,
+            b.warehouse_id,
+            b.legal_entity_id,
+            b.inbound_qty,
+            b.available_qty,
+            b.locked_qty,
+            b.outbound_qty,
+            b.inbound_date,
+            b.production_date,
+            b.expiry_date,
+            DATEDIFF(b.expiry_date, CURDATE()) AS days_to_expiry,
+            b.supplier_id,
+            b.purchase_order_no,
+            b.unit_cost,
+            b.available_qty * b.unit_cost AS stock_amount,
+            b.status,
+            CASE b.status
+                WHEN 1 THEN '正常'
+                WHEN 2 THEN '锁定'
+                WHEN 3 THEN '过期'
+            END AS status_name,
+            b.remark,
+            b.create_time,
+            b.update_time
+        FROM inv_batch_info b
+        WHERE b.batch_no = #{batchNo}
+    </select>
+
+    <!-- 更新批次数量 -->
+    <update id="updateBatchQty">
+        UPDATE inv_batch_info
+        SET available_qty = available_qty + #{availableQty},
+            locked_qty = locked_qty + #{lockedQty},
+            outbound_qty = outbound_qty + #{outboundQty},
+            update_time = NOW()
+        WHERE batch_no = #{batchNo}
+    </update>
+
+    <!-- 获取批次号序列 -->
+    <select id="getNextBatchSequence" resultType="int">
+        INSERT INTO tb_batch_sequence (date_key, current_value)
+        VALUES (#{dateKey}, 1)
+        ON DUPLICATE KEY UPDATE current_value = current_value + 1;
+        
+        SELECT current_value FROM tb_batch_sequence WHERE date_key = #{dateKey};
+    </select>
+
+</mapper>

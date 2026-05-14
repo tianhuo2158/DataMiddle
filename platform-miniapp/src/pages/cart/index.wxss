@@ -1,0 +1,319 @@
+/* 购物车样式 - 对标旺店通小巴依风格 */
+.page { background: #F5F5F5; min-height: 100vh; }
+
+/* ===== 顶部导航 ===== */
+.nav-bar {
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 32rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.04);
+}
+.nav-left { display: flex; align-items: baseline; gap: 10rpx; }
+.nav-title { font-size: 34rpx; font-weight: 700; color: #1a1a1a; }
+.cart-count { font-size: 26rpx; color: #aaa; }
+.nav-right-row { display: flex; align-items: center; gap: 28rpx; }
+.store-switch-btn { display: flex; align-items: center; gap: 6rpx; background: #f0f9f3; padding: 8rpx 16rpx; border-radius: 20rpx; }
+.store-name-txt { font-size: 22rpx; color: #52b26b; max-width: 120rpx; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.store-switch-ico { font-size: 22rpx; color: #52b26b; }
+.nav-edit { font-size: 28rpx; color: #666; }
+
+/* CSS搜索图标（导航栏） */
+.search-icon-btn { padding: 6rpx; }
+.nav-search-ico {
+  width: 36rpx; height: 36rpx; position: relative;
+}
+.nav-search-ico::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 24rpx; height: 24rpx;
+  border: 3rpx solid #888;
+  border-radius: 50%;
+}
+.nav-search-ico::after {
+  content: '';
+  position: absolute;
+  bottom: 2rpx; right: 2rpx;
+  width: 12rpx; height: 3rpx;
+  background: #888;
+  border-radius: 2rpx;
+  transform: rotate(45deg);
+  transform-origin: right center;
+}
+
+/* ===== 配送Tab ===== */
+.delivery-tabs {
+  background: #fff;
+  display: flex;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+.dtab {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx 0;
+  font-size: 27rpx;
+  color: #999;
+  position: relative;
+}
+.dtab.active {
+  color: #1a1a1a;
+  font-weight: 600;
+}
+.dtab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 48rpx; height: 3rpx;
+  background: #1a1a1a;
+  border-radius: 2rpx;
+}
+
+/* ===== 商品列表项 ===== */
+.cart-item {
+  background: #fff;
+  display: flex;
+  align-items: flex-start;
+  padding: 24rpx 20rpx;
+  margin-bottom: 2rpx;
+  gap: 16rpx;
+}
+.check-box { padding: 6rpx; margin-top: 50rpx; }
+
+/* CSS圆形勾选框 */
+.check-circle {
+  width: 40rpx; height: 40rpx;
+  border: 2rpx solid #ccc;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+  position: relative;
+}
+.check-circle.checked {
+  background: #222;
+  border-color: #222;
+}
+.check-tick {
+  width: 20rpx; height: 12rpx;
+  border-left: 3rpx solid #fff;
+  border-bottom: 3rpx solid #fff;
+  transform: rotate(-45deg) translateY(-3rpx);
+}
+
+/* 商品图 */
+.item-img-wrap {
+  width: 175rpx; height: 175rpx;
+  flex-shrink: 0;
+  border-radius: 12rpx;
+  overflow: hidden;
+  background: linear-gradient(135deg, #e8f5ec 0%, #d4eddb 100%);
+}
+.item-img { width: 100%; height: 100%; }
+.item-img-ph {
+  width: 100%; height: 100%;
+  background: linear-gradient(135deg, #e8f5ec 0%, #d4eddb 100%);
+  display: flex; align-items: center; justify-content: center;
+}
+/* CSS肉类占位图 */
+.cart-ph-icon {
+  width: 70rpx; height: 50rpx;
+  background: rgba(82,178,107,0.3);
+  border-radius: 35rpx 35rpx 20rpx 20rpx;
+  position: relative;
+}
+.cart-ph-icon::before {
+  content: '';
+  position: absolute;
+  top: -18rpx; left: 50%;
+  transform: translateX(-50%);
+  width: 12rpx; height: 24rpx;
+  background: rgba(82,178,107,0.4);
+  border-radius: 6rpx;
+}
+
+/* 商品信息 */
+.item-info { flex: 1; min-width: 0; }
+.item-name {
+  font-size: 26rpx; color: #1a1a1a;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-weight: 500;
+}
+.item-spec { font-size: 22rpx; color: #999; margin-top: 6rpx; display: block; }
+.item-bottom {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  margin-top: 16rpx;
+}
+.price-wrap { display: flex; align-items: baseline; gap: 2rpx; }
+.price-sym { font-size: 22rpx; color: #222; font-weight: 600; }
+.item-price { font-size: 32rpx; font-weight: 700; color: #222; }
+
+/* 数量控制器 */
+.qty-ctrl {
+  display: flex; align-items: center;
+  border: 1rpx solid #E0E0E0;
+  border-radius: 6rpx;
+  overflow: hidden;
+}
+.qty-btn {
+  width: 56rpx; height: 52rpx;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32rpx; color: #333;
+  background: #F7F7F7;
+}
+.qty-btn.plus {
+  background: #222;
+  color: #fff;
+}
+.qty-btn.disabled { color: #ccc; }
+.qty-num {
+  width: 64rpx; height: 52rpx;
+  line-height: 52rpx; text-align: center;
+  font-size: 26rpx; color: #222;
+  background: #fff;
+}
+
+/* 配送信息行（参考图风格） */
+.delivery-info-row {
+  display: flex; align-items: center;
+  gap: 10rpx; margin-top: 14rpx;
+}
+.delivery-badge {
+  display: flex; align-items: center; gap: 6rpx;
+  padding: 4rpx 12rpx;
+  background: #F5F5F5;
+  border-radius: 4rpx;
+}
+/* CSS配送小卡车图标 */
+.delivery-ico {
+  width: 24rpx; height: 16rpx;
+  background: #888;
+  border-radius: 3rpx 3rpx 0 0;
+  position: relative;
+}
+.delivery-ico::before {
+  content: '';
+  position: absolute;
+  bottom: -6rpx; left: 2rpx;
+  width: 8rpx; height: 8rpx;
+  background: #888;
+  border-radius: 50%;
+}
+.delivery-ico::after {
+  content: '';
+  position: absolute;
+  bottom: -6rpx; right: 2rpx;
+  width: 8rpx; height: 8rpx;
+  background: #888;
+  border-radius: 50%;
+}
+.delivery-txt { font-size: 20rpx; color: #888; }
+.delivery-estimate { font-size: 20rpx; color: #aaa; }
+
+/* ===== 结算栏 ===== */
+.checkout-bar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: #fff;
+  border-top: 1rpx solid #EBEBEB;
+  display: flex;
+  align-items: center;
+  padding: 20rpx 24rpx;
+  padding-bottom: calc(20rpx + constant(safe-area-inset-bottom));
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  gap: 12rpx;
+}
+.check-all-row {
+  display: flex; align-items: center; gap: 12rpx;
+  flex-shrink: 0;
+}
+.check-all-text { font-size: 26rpx; color: #333; white-space: nowrap; }
+.total-area { flex: 1; }
+.total-row { display: flex; align-items: baseline; gap: 4rpx; }
+.total-label { font-size: 24rpx; color: #666; }
+.total-sym { font-size: 22rpx; color: #1a1a1a; font-weight: 700; }
+.total-price { font-size: 36rpx; font-weight: 700; color: #1a1a1a; }
+.coupon-hint { font-size: 20rpx; color: #52b26b; display: block; margin-top: 4rpx; }
+
+.btn-checkout {
+  background: #222;
+  color: #fff;
+  padding: 22rpx 32rpx;
+  border-radius: 44rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.btn-delete { background: #FF4444; }
+
+/* ===== 登录/空状态 ===== */
+.login-tip, .empty-state {
+  padding: 120rpx 60rpx;
+  display: flex; flex-direction: column;
+  align-items: center; gap: 32rpx;
+}
+.tip-text { font-size: 28rpx; color: #999; }
+.btn-primary {
+  background: #222; color: #fff;
+  padding: 24rpx 80rpx;
+  border-radius: 40rpx; font-size: 28rpx;
+}
+
+/* CSS空购物车图标 */
+.empty-cart-icon {
+  width: 80rpx; height: 70rpx;
+  border: 4rpx solid #ddd;
+  border-radius: 0 0 12rpx 12rpx;
+  position: relative;
+}
+.empty-cart-icon::before {
+  content: '';
+  position: absolute;
+  top: -30rpx; left: 50%;
+  transform: translateX(-50%);
+  width: 40rpx; height: 30rpx;
+  border: 4rpx solid #ddd;
+  border-bottom: none;
+  border-radius: 20rpx 20rpx 0 0;
+}
+.empty-cart-icon.big {
+  width: 120rpx; height: 100rpx;
+}
+.empty-cart-icon.big::before {
+  width: 60rpx; height: 40rpx;
+  top: -44rpx;
+}
+.empty-title { font-size: 30rpx; color: #888; font-weight: 500; }
+.empty-sub { font-size: 24rpx; color: #bbb; margin-top: -12rpx; }
+.btn-go-shop {
+  background: #222; color: #fff;
+  padding: 22rpx 64rpx;
+  border-radius: 40rpx; font-size: 28rpx;
+  margin-top: 8rpx;
+}
+
+/* 加载 */
+.loading-wrap {
+  padding: 80rpx; display: flex;
+  align-items: center; justify-content: center;
+}
+.loading-dots { display: flex; align-items: center; gap: 12rpx; }
+.d1, .d2, .d3 {
+  width: 14rpx; height: 14rpx; border-radius: 50%;
+  background: #52b26b;
+  animation: bounce 1.2s infinite ease-in-out;
+}
+.d2 { animation-delay: 0.2s; }
+.d3 { animation-delay: 0.4s; }
+@keyframes bounce {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.5; }
+  40% { transform: scale(1); opacity: 1; }
+}

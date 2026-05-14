@@ -1,0 +1,149 @@
+/* 视频页样式 - 参考体验版 */
+page { height: 100%; background: #F5F5F5; }
+.page {
+  background: #F5F5F5;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 搜索 */
+.search-bar {
+  background: #fff;
+  padding: 16rpx 24rpx;
+  flex-shrink: 0;
+}
+.search-input {
+  background: #F5F5F5;
+  border-radius: 40rpx;
+  padding: 16rpx 28rpx;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+.s-icon { font-size: 26rpx; color: #aaa; }
+.s-ph { font-size: 26rpx; color: #bbb; }
+
+/* 分类横向Tab */
+.cat-tabs-wrap {
+  background: #fff;
+  padding: 0;
+  flex-shrink: 0;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+.cat-tabs-scroll { white-space: nowrap; }
+.cat-tabs {
+  display: inline-flex;
+  padding: 0 16rpx;
+}
+.cat-tab {
+  display: inline-flex;
+  align-items: center;
+  padding: 22rpx 20rpx;
+  font-size: 28rpx;
+  color: #666;
+  position: relative;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.cat-tab.active {
+  color: #52b26b;
+  font-weight: 600;
+}
+.cat-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40rpx;
+  height: 4rpx;
+  background: #52b26b;
+  border-radius: 2rpx;
+}
+
+/* 视频滚动区 */
+.video-scroll {
+  flex: 1;
+  padding: 16rpx 20rpx;
+}
+
+/* 视频网格 - 两列 */
+.video-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+.video-card {
+  width: calc(50% - 8rpx);
+  background: #fff;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+.vthumb-wrap {
+  width: 100%;
+  height: 220rpx;
+  background: #EBEBEB;
+  position: relative;
+}
+.vthumb { width: 100%; height: 100%; }
+.vthumb-ph {
+  width: 100%;
+  height: 100%;
+  background: #E8E8E8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.vthumb-icon { font-size: 48rpx; color: #ccc; }
+.play-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 72rpx;
+  height: 72rpx;
+  background: rgba(0,0,0,0.35);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.play-btn-icon { font-size: 30rpx; color: #fff; margin-left: 4rpx; }
+
+.vtitle {
+  display: block;
+  font-size: 24rpx;
+  color: #333;
+  padding: 12rpx 16rpx 4rpx;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.vmeta {
+  display: block;
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #52b26b;
+  padding: 6rpx 16rpx 16rpx;
+}
+
+/* 空/加载状态 */
+.empty-state {
+  padding: 120rpx 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20rpx;
+}
+.empty-icon { font-size: 80rpx; }
+.empty-txt { font-size: 28rpx; color: #999; }
+
+.loading-more, .no-more {
+  text-align: center;
+  padding: 32rpx;
+  font-size: 24rpx;
+  color: #ccc;
+}

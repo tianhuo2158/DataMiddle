@@ -1,0 +1,237 @@
+<!-- pages/gift/send.wxml -->
+<view class="container">
+
+  <!-- ===== A端：送礼流程 ===== -->
+  <block wx:if="{{mode === 'send'}}">
+
+    <!-- Step 0：选商品确认 -->
+    <block wx:if="{{step === 0}}">
+      <view class="gift-hero">
+        <view class="hero-icon">🎁</view>
+        <text class="hero-title">送出一份心意</text>
+        <text class="hero-sub">付款后生成专属礼物链接，收礼人填写地址后订单生效</text>
+      </view>
+
+      <view class="product-card" wx:if="{{product}}">
+        <view class="prod-img-wrap">
+          <image wx:if="{{product.imageUrl}}" class="prod-img" src="{{product.imageUrl}}" mode="aspectFill"/>
+          <view wx:else class="prod-img-ph"><text>🎀</text></view>
+        </view>
+        <view class="prod-info">
+          <text class="prod-name">{{product.productName}}</text>
+          <text class="prod-desc" wx:if="{{product.description}}">{{product.description}}</text>
+          <view class="prod-price-row">
+            <text class="prod-price">¥{{product.salePrice}}</text>
+            <view class="qty-ctrl">
+              <view class="qty-btn" bindtap="changeQty" data-delta="{{-1}}">-</view>
+              <text class="qty-num">{{quantity}}</text>
+              <view class="qty-btn" bindtap="changeQty" data-delta="{{1}}">+</view>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="loading-card" wx:elif="{{loadingProduct}}">
+        <text class="loading-txt">加载商品信息...</text>
+      </view>
+
+      <view class="notice-card">
+        <text class="notice-item">· 收礼人不会看到价格</text>
+        <text class="notice-item">· 收礼人填写地址后，礼物将自动发货</text>
+        <text class="notice-item">· 如地址30天未填写，订单自动取消并退款</text>
+      </view>
+
+      <view class="submit-area">
+        <view class="submit-btn {{submitting ? 'disabled' : ''}}" bindtap="createGiftOrder">
+          {{submitting ? '处理中...' : '立即付款·送出礼物'}}
+        </view>
+      </view>
+    </block>
+
+    <!-- Step 1：支付中提示 -->
+    <block wx:if="{{step === 1}}">
+      <view class="center-tips">
+        <text class="ct-icon">⏳</text>
+        <text class="ct-title">正在唤起支付...</text>
+      </view>
+    </block>
+
+    <!-- Step 2：礼物链接已生成 + 分享卡片 -->
+    <block wx:if="{{step === 2}}">
+      <!-- 支付成功确认区 -->
+      <view class="success-page" wx:if="{{!showGiftCard}}">
+        <view class="success-icon">🎉</view>
+        <text class="success-title">礼物已付款成功！</text>
+        <text class="success-sub">24小时内礼物未被收下将通知给你\n赶快分享给好友吧</text>
+        <text class="success-msg" wx:if="{{giftMessage}}">赠言："{{giftMessage}}"</text>
+
+        <!-- 商品信息 -->
+        <view class="success-product" wx:if="{{product}}">
+          <view class="sp-img-wrap">
+            <image wx:if="{{product.productImage}}" class="sp-img" src="{{product.productImage}}" mode="aspectFill"/>
+            <view wx:else class="sp-img-ph"><text>🎀</text></view>
+          </view>
+          <view class="sp-info">
+            <text class="sp-name">{{product.productName}}</text>
+            <text class="sp-qty">×{{quantity}}</text>
+          </view>
+        </view>
+
+        <!-- 后续步骤提示 -->
+        <view class="steps-tips">
+          <view class="step-tip done"><text class="st-dot">●</text><text class="st-text">支付成功</text></view>
+          <view class="step-tip active"><text class="st-dot">●</text><text class="st-text">分享礼物链接给好友</text></view>
+          <view class="step-tip"><text class="st-dot">●</text><text class="st-text">好友填写收货地址</text></view>
+          <view class="step-tip"><text class="st-dot">●</text><text class="st-text">礼物发货</text></view>
+        </view>
+
+        <view class="share-btns">
+          <view class="share-btn primary" bindtap="showGiftCardPanel">去送给朋友</view>
+          <view class="share-btn secondary" bindtap="copyLink">复制链接</view>
+        </view>
+      </view>
+
+      <!-- 礼物分享卡片（红色） -->
+      <view class="gift-share-card-page" wx:if="{{showGiftCard}}">
+        <view class="gift-share-card">
+          <view class="gsc-header">
+            <text class="gsc-title">心想事成，事事如意</text>
+          </view>
+          <view class="gsc-sender">
+            <text class="gsc-from">{{senderName || '好友'}}送你一份礼物</text>
+          </view>
+          <!-- 商品展示 -->
+          <view class="gsc-product" wx:if="{{product}}">
+            <view class="gsc-img-wrap">
+              <image wx:if="{{product.productImage}}" class="gsc-img" src="{{product.productImage}}" mode="aspectFill"/>
+              <view wx:else class="gsc-img-ph"><text>🎁</text></view>
+            </view>
+            <view class="gsc-info">
+              <text class="gsc-prod-name">{{product.productName}}</text>
+              <text class="gsc-prod-qty">×{{quantity}}</text>
+            </view>
+          </view>
+          <!-- 礼物码二维码区 -->
+          <view class="gsc-qr-area">
+            <view class="gsc-qr-box">
+              <view class="gsc-qr-mock">
+                <view class="gsc-qr-inner"></view>
+              </view>
+            </view>
+            <text class="gsc-scan-hint">扫码领取礼物 · 填写地址后发货</text>
+          </view>
+          <view class="gsc-token-row">
+            <text class="gsc-token-label">礼物码</text>
+            <text class="gsc-token-val">{{giftToken}}</text>
+          </view>
+        </view>
+
+        <!-- 分享按钮 -->
+        <view class="gsc-action-row">
+          <button class="gsc-btn-wx" open-type="share">微信分享</button>
+          <view class="gsc-btn-copy" bindtap="copyLink">复制链接</view>
+        </view>
+        <view class="gsc-back-btn" bindtap="hideGiftCard">返回</view>
+      </view>
+    </block>
+
+  </block>
+
+  <!-- ===== B端：收礼填地址 ===== -->
+  <block wx:if="{{mode === 'receive'}}">
+
+    <!-- Step 0：礼盒封面 -->
+    <view wx:if="{{receiveStep === 0}}" class="gift-box-cover">
+      <view class="gift-box-wrap">
+        <view class="gift-box-img">
+          <text class="gift-box-emoji">🎁</text>
+          <text class="gift-box-open">开</text>
+        </view>
+        <view class="gift-from" wx:if="{{giftInfo}}">
+          <text class="gift-from-label">来自</text>
+          <text class="gift-from-name">{{giftInfo.senderNickname || '好友'}}</text>
+          <text class="gift-from-msg" wx:if="{{giftInfo.message}}">"{{giftInfo.message}}"</text>
+        </view>
+      </view>
+      <view class="gift-cover-hint">收到一份礼物，点击查看</view>
+      <view class="open-gift-btn" bindtap="openGiftBox">收取礼物</view>
+    </view>
+
+    <!-- Step 1：礼物内容 + 填写地址 -->
+    <view wx:elif="{{receiveStep === 1}}">
+      <!-- 礼物信息展示（不显示价格） -->
+      <view class="receive-gift-card" wx:if="{{giftInfo}}">
+        <view class="rg-header">
+          <text class="rg-title">{{giftInfo.senderNickname || '好友'}}送你一份礼物</text>
+          <text class="rg-slogan">"{{giftInfo.message || '心想事成，事事如意'}}"</text>
+        </view>
+        <view class="rg-product">
+          <view class="rg-img-wrap">
+            <image wx:if="{{giftInfo.productImage}}" class="rg-img" src="{{giftInfo.productImage}}" mode="aspectFill"/>
+            <view wx:else class="rg-img-ph"><text>🎀</text></view>
+          </view>
+          <view class="rg-info">
+            <text class="rg-name">{{giftInfo.productName}}</text>
+            <text class="rg-qty">×{{giftInfo.quantity || 1}}</text>
+            <view class="rg-no-price">已为您保密价格</view>
+          </view>
+        </view>
+        <view class="rg-notice">礼物将在您填写收货地址后安排发货</view>
+      </view>
+
+      <!-- 收货地址表单 -->
+      <view class="addr-form-card">
+        <text class="addr-form-title">填写收货地址</text>
+        <view class="form-row">
+          <text class="form-lbl">收件人</text>
+          <input class="form-ipt" placeholder="请输入真实姓名" value="{{receiverForm.receiverName}}"
+                 bindinput="onReceiverInput" data-field="receiverName"/>
+        </view>
+        <view class="form-divider"></view>
+        <view class="form-row">
+          <text class="form-lbl">手机号</text>
+          <input class="form-ipt" type="number" maxlength="11" placeholder="请输入手机号"
+                 value="{{receiverForm.receiverPhone}}"
+                 bindinput="onReceiverInput" data-field="receiverPhone"/>
+        </view>
+        <view class="form-divider"></view>
+        <view class="form-row">
+          <text class="form-lbl">省市区</text>
+          <input class="form-ipt" placeholder="如：广东省深圳市南山区"
+                 value="{{receiverForm.province}}"
+                 bindinput="onReceiverInput" data-field="province"/>
+        </view>
+        <view class="form-divider"></view>
+        <view class="form-row">
+          <text class="form-lbl">详细地址</text>
+          <input class="form-ipt" placeholder="街道、楼栋、门牌号"
+                 value="{{receiverForm.address}}"
+                 bindinput="onReceiverInput" data-field="address"/>
+        </view>
+        <view class="addr-notice">填写地址后，礼物将在1-3个工作日内安排发货</view>
+      </view>
+
+      <view class="submit-area">
+        <view class="submit-btn {{submittingAddr ? 'disabled' : ''}}" bindtap="submitReceiverAddr">
+          {{submittingAddr ? '提交中...' : '确认收货地址'}}
+        </view>
+      </view>
+    </view>
+
+    <!-- Step 2：礼物已收下 -->
+    <view wx:elif="{{receiveStep === 2}}" class="gift-done-page">
+      <view class="gift-done-icon">✅</view>
+      <text class="gift-done-title">礼物已收下</text>
+      <text class="gift-done-sub">礼物将尽快为您安排发货，请耐心等候</text>
+      <view class="gift-done-product" wx:if="{{giftInfo}}">
+        <view class="rg-img-wrap small">
+          <image wx:if="{{giftInfo.productImage}}" class="rg-img" src="{{giftInfo.productImage}}" mode="aspectFill"/>
+          <view wx:else class="rg-img-ph small"><text>🎀</text></view>
+        </view>
+        <text class="rg-name">{{giftInfo.productName}}</text>
+      </view>
+      <view class="go-orders-btn" bindtap="goMyOrders">查看我的订单</view>
+    </view>
+
+  </block>
+
+</view>

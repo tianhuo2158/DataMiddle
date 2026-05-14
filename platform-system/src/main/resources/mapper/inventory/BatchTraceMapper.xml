@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.platform.module.inventory.mapper.BatchTraceMapper">
+
+    <!-- 批次追溯VO结果映射 -->
+    <resultMap id="BatchTraceVOMap" type="com.platform.module.inventory.vo.BatchTraceVO">
+        <id property="id" column="id"/>
+        <result property="batchNo" column="batch_no"/>
+        <result property="traceType" column="trace_type"/>
+        <result property="traceTypeName" column="trace_type_name"/>
+        <result property="relatedDocType" column="related_doc_type"/>
+        <result property="relatedDocNo" column="related_doc_no"/>
+        <result property="quantity" column="quantity"/>
+        <result property="operationTime" column="operation_time"/>
+        <result property="operator" column="operator"/>
+        <result property="remark" column="remark"/>
+    </resultMap>
+
+    <!-- 查询批次追溯记录 -->
+    <select id="selectTraceByBatchNo" resultMap="BatchTraceVOMap">
+        SELECT
+            id,
+            batch_no,
+            trace_type,
+            CASE trace_type
+                WHEN 1 THEN '入库'
+                WHEN 2 THEN '出库'
+                WHEN 3 THEN '锁定'
+                WHEN 4 THEN '释放'
+                WHEN 5 THEN '盘点'
+                ELSE '未知'
+            END AS trace_type_name,
+            related_doc_type,
+            related_doc_no,
+            quantity,
+            operation_time,
+            operator,
+            remark
+        FROM tb_batch_trace
+        WHERE batch_no = #{batchNo}
+        ORDER BY operation_time DESC
+    </select>
+
+    <!-- 根据单据号查询追溯记录 -->
+    <select id="selectTraceByDocNo" resultMap="BatchTraceVOMap">
+        SELECT
+            id,
+            batch_no,
+            trace_type,
+            CASE trace_type
+                WHEN 1 THEN '入库'
+                WHEN 2 THEN '出库'
+                WHEN 3 THEN '锁定'
+                WHEN 4 THEN '释放'
+                WHEN 5 THEN '盘点'
+            END AS trace_type_name,
+            related_doc_type,
+            related_doc_no,
+            quantity,
+            operation_time,
+            operator,
+            remark
+        FROM tb_batch_trace
+        WHERE related_doc_no = #{relatedDocNo}
+        ORDER BY operation_time DESC
+    </select>
+
+</mapper>

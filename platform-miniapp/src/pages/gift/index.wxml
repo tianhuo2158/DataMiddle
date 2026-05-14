@@ -1,0 +1,57 @@
+<!-- pages/gift/index.wxml -->
+<view class="page">
+
+  <!-- 标签栏 -->
+  <view class="tabs-bar">
+    <view class="tab-item {{activeTab === idx ? 'active' : ''}}"
+      wx:for="{{tabs}}" wx:key="value" wx:for-index="idx"
+      bindtap="switchTab" data-idx="{{idx}}">
+      {{item.label}}
+    </view>
+  </view>
+
+  <!-- 商品网格 -->
+  <scroll-view scroll-y class="grid-scroll"
+    refresher-enabled="{{true}}"
+    bindrefresherrefresh="onRefresh"
+    refresher-triggered="{{refreshing}}"
+    bindscrolltolower="onReachBottom">
+
+    <!-- 骨架屏 -->
+    <view class="sk-grid" wx:if="{{loading && gifts.length === 0}}">
+      <view class="sk-item" wx:for="{{[1,2,3,4]}}" wx:key="*this"></view>
+    </view>
+
+    <!-- 礼品网格 -->
+    <view class="gift-grid" wx:if="{{gifts.length > 0}}">
+      <view class="gift-card" wx:for="{{gifts}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+        <view class="card-img-wrap">
+          <image class="card-img" src="{{item.image || item.coverImage || '/static/images/placeholder.png'}}" mode="aspectFill" lazy-load />
+          <view class="card-tag" wx:if="{{item.tag}}">{{item.tag}}</view>
+        </view>
+        <view class="card-info">
+          <text class="card-name">{{item.productName}}</text>
+          <text class="card-condition" wx:if="{{item.condition}}">{{item.condition}}</text>
+          <view class="card-price-row">
+            <view class="price-wrap">
+              <text class="price-free" wx:if="{{item.salePrice === '0' || item.salePrice === 0}}">免费</text>
+              <text class="price-sale" wx:else>¥{{item.salePrice}}</text>
+              <text class="price-original" wx:if="{{item.originalPrice && item.originalPrice !== item.salePrice}}">¥{{item.originalPrice}}</text>
+            </view>
+            <view class="add-btn" catchtap="addToCart" data-id="{{item.id}}" data-name="{{item.productName}}">+</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{!loading && gifts.length === 0}}">
+      <text class="empty-icon">🎁</text>
+      <text class="empty-text">暂无礼品，敬请期待</text>
+    </view>
+
+    <view class="no-more" wx:if="{{!hasMore && gifts.length > 0}}"><text>— 没有更多了 —</text></view>
+
+  </scroll-view>
+
+</view>

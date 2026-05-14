@@ -1,0 +1,148 @@
+<!-- 导购工作台 -->
+<view class="page">
+
+  <!-- 顶部信息区 -->
+  <view class="header">
+    <view class="header-bg"></view>
+    <view class="header-content">
+      <view class="staff-info">
+        <view class="staff-avatar">
+          <text class="staff-initial">{{staffName ? staffName[0] : 'G'}}</text>
+        </view>
+        <view class="staff-detail">
+          <text class="staff-name">{{staffName || '导购员'}}</text>
+          <view class="store-tag">
+            <text class="store-tag-text">{{storeName || '未绑定门店'}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="perf-row">
+        <view class="perf-item">
+          <text class="perf-num">{{stats.todayOrders || 0}}</text>
+          <text class="perf-label">今日订单</text>
+        </view>
+        <view class="perf-divider"></view>
+        <view class="perf-item">
+          <text class="perf-num">{{stats.monthAmount || '0.00'}}</text>
+          <text class="perf-label">本月业绩(元)</text>
+        </view>
+        <view class="perf-divider"></view>
+        <view class="perf-item">
+          <text class="perf-num">{{stats.totalOrders || 0}}</text>
+          <text class="perf-label">累计订单</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 核心操作区 -->
+  <view class="action-grid-card">
+    <view class="action-title">快捷操作</view>
+    <view class="action-grid">
+
+      <view class="action-item" bindtap="goProxyOrder">
+        <view class="action-icon-box action-green">
+          <view class="ai-cart">
+            <view class="ai-cart-body"></view>
+            <view class="ai-cart-wheel1"></view>
+            <view class="ai-cart-wheel2"></view>
+            <view class="ai-cart-handle"></view>
+          </view>
+        </view>
+        <text class="action-label">代客下单</text>
+        <text class="action-desc">帮顾客选品下单</text>
+      </view>
+
+      <view class="action-item" bindtap="showPayCode">
+        <view class="action-icon-box action-blue">
+          <view class="ai-qr">
+            <view class="ai-qr-tl"></view>
+            <view class="ai-qr-tr"></view>
+            <view class="ai-qr-bl"></view>
+            <view class="ai-qr-dot"></view>
+          </view>
+        </view>
+        <text class="action-label">收款码</text>
+        <text class="action-desc">出示给顾客扫码</text>
+      </view>
+
+      <view class="action-item" bindtap="goStockQuery">
+        <view class="action-icon-box action-orange">
+          <view class="ai-box">
+            <view class="ai-box-body"></view>
+            <view class="ai-box-lid"></view>
+            <view class="ai-box-line"></view>
+          </view>
+        </view>
+        <text class="action-label">查库存</text>
+        <text class="action-desc">现场查商品库存</text>
+      </view>
+
+      <view class="action-item" bindtap="goShareProduct">
+        <view class="action-icon-box action-purple">
+          <view class="ai-share">
+            <view class="ai-share-tl"></view>
+            <view class="ai-share-bl"></view>
+            <view class="ai-share-r"></view>
+            <view class="ai-share-l1"></view>
+            <view class="ai-share-l2"></view>
+          </view>
+        </view>
+        <text class="action-label">分享商品</text>
+        <text class="action-desc">生成分享给顾客</text>
+      </view>
+
+    </view>
+  </view>
+
+  <!-- 今日订单 -->
+  <view class="section-card">
+    <view class="section-head">
+      <text class="section-title">今日订单</text>
+      <text class="section-more" bindtap="goMyOrders">全部 ›</text>
+    </view>
+    <view wx:if="{{todayOrders.length === 0}}" class="empty-hint">
+      <text class="empty-text">今天还没有代客订单</text>
+    </view>
+    <view wx:else>
+      <view class="order-item" wx:for="{{todayOrders}}" wx:key="orderId" bindtap="goOrderDetail" data-id="{{item.orderId}}">
+        <view class="order-item-left">
+          <text class="order-no">{{item.orderNo}}</text>
+          <text class="order-time">{{item.createTimeStr}}</text>
+        </view>
+        <view class="order-item-right">
+          <text class="order-amount">¥{{item.totalAmount}}</text>
+          <text class="order-status {{item.statusClass}}">{{item.statusText}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 我的业绩 -->
+  <view class="section-card">
+    <view class="section-head">
+      <text class="section-title">我的业绩</text>
+      <text class="section-more" bindtap="goPerformance">详情 ›</text>
+    </view>
+    <view class="perf-stats">
+      <view class="perf-stat-item">
+        <text class="psi-num">{{stats.weekOrders || 0}}</text>
+        <text class="psi-label">本周订单</text>
+      </view>
+      <view class="perf-stat-item">
+        <text class="psi-num">{{stats.weekAmount || '0.00'}}</text>
+        <text class="psi-label">本周业绩(元)</text>
+      </view>
+      <view class="perf-stat-item">
+        <text class="psi-num">{{stats.monthOrders || 0}}</text>
+        <text class="psi-label">本月订单</text>
+      </view>
+      <view class="perf-stat-item">
+        <text class="psi-num">{{stats.monthAmount || '0.00'}}</text>
+        <text class="psi-label">本月业绩</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

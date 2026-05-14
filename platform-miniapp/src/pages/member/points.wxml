@@ -1,0 +1,86 @@
+<!-- pages/member/points.wxml -->
+<view class="container">
+
+  <!-- 顶部积分汇总卡片 -->
+  <view class="points-header">
+    <view class="points-main">
+      <text class="points-num">{{memberInfo.availablePoints || 0}}</text>
+      <text class="points-unit">积分</text>
+    </view>
+    <view class="points-stats">
+      <view class="stat-item">
+        <text class="stat-num">{{memberInfo.totalPoints || 0}}</text>
+        <text class="stat-label">累计获得</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-num">{{memberInfo.usedPoints || 0}}</text>
+        <text class="stat-label">已使用</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-num">{{memberInfo.expiredPoints || 0}}</text>
+        <text class="stat-label">已过期</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷操作 -->
+  <view class="quick-actions">
+    <view class="quick-item" bindtap="goSign">
+      <text class="quick-icon">📅</text>
+      <text class="quick-text">每日签到</text>
+    </view>
+    <view class="quick-item" bindtap="goExchange">
+      <text class="quick-icon">🎁</text>
+      <text class="quick-text">积分兑换</text>
+    </view>
+  </view>
+
+  <!-- 明细标题 -->
+  <view class="section-title-row">
+    <text class="section-title">积分明细</text>
+  </view>
+
+  <!-- 明细列表 -->
+  <scroll-view scroll-y class="list-scroll" bindscrolltolower="loadMore" refresher-enabled="{{true}}" bindrefresherrefresh="onRefresh" refresher-triggered="{{refreshing}}">
+
+    <view class="record-list" wx:if="{{records.length > 0}}">
+      <view class="record-item" wx:for="{{records}}" wx:key="id">
+        <view class="record-left">
+          <view class="record-icon-wrap type-{{item.changeType}}">
+            <text class="record-icon">
+              <text wx:if="{{item.changeType === 'SIGN'}}">📅</text>
+              <text wx:elif="{{item.changeType === 'ORDER'}}">🛒</text>
+              <text wx:elif="{{item.changeType === 'EXCHANGE'}}">🎁</text>
+              <text wx:elif="{{item.changeType === 'EXPIRE'}}">⏰</text>
+              <text wx:else>💎</text>
+            </text>
+          </view>
+          <view class="record-info">
+            <text class="record-desc">{{item.remark || typeMap[item.changeType] || item.changeType}}</text>
+            <text class="record-time">{{item.createTime}}</text>
+          </view>
+        </view>
+        <text class="record-points {{item.changePoints > 0 ? 'positive' : 'negative'}}">
+          {{item.changePoints > 0 ? '+' : ''}}{{item.changePoints}}
+        </text>
+      </view>
+    </view>
+
+    <view class="load-more" wx:if="{{loadingMore}}"><text>加载中...</text></view>
+    <view class="no-more" wx:elif="{{!hasMore && records.length > 0}}"><text>— 没有更多了 —</text></view>
+
+    <view class="empty-state" wx:if="{{!loading && records.length === 0}}">
+      <text class="empty-icon">💎</text>
+      <text class="empty-text">暂无积分记录</text>
+      <view class="go-sign-btn" bindtap="goSign">去签到领积分</view>
+    </view>
+
+    <view class="loading-state" wx:if="{{loading && records.length === 0}}">
+      <view class="sk-item" wx:for="{{[1,2,3,4,5]}}" wx:key="*this"></view>
+    </view>
+
+  </scroll-view>
+
+</view>

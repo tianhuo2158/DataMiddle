@@ -1,0 +1,199 @@
+/* pages/order/detail.wxss */
+.container { background: #F5F5F5; min-height: 100vh; }
+
+/* 状态头部 */
+.status-header {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 48rpx 32rpx 40rpx; color: #fff;
+}
+.status-bg-PENDING { background: #222; }
+.status-bg-PAID { background: #1565C0; }
+.status-bg-SHIPPED { background: #E65100; }
+.status-bg-COMPLETED { background: #2E7D32; }
+.status-bg-CANCELLED { background: #999; }
+.status-icon { font-size: 64rpx; margin-bottom: 16rpx; }
+.status-text { font-size: 36rpx; font-weight: 700; margin-bottom: 10rpx; }
+.status-sub { font-size: 26rpx; opacity: 0.8; }
+
+/* 通用卡片 */
+.section-card { background: #fff; margin-bottom: 16rpx; padding: 24rpx; }
+.section-title { font-size: 28rpx; font-weight: 600; color: #222; margin-bottom: 20rpx; padding-bottom: 16rpx; border-bottom: 1rpx solid #F5F5F5; }
+
+/* 地址 */
+.addr-section { display: flex; align-items: flex-start; }
+.addr-icon-wrap { margin-right: 20rpx; padding-top: 8rpx; }
+.addr-icon-dot { display: block; width: 16rpx; height: 16rpx; background: #222; border-radius: 50%; }
+.addr-content { flex: 1; }
+.addr-top { display: flex; align-items: center; margin-bottom: 10rpx; }
+.addr-name { font-size: 30rpx; font-weight: 600; color: #222; margin-right: 20rpx; }
+.addr-phone { font-size: 28rpx; color: #555; }
+.addr-detail { font-size: 26rpx; color: #777; line-height: 1.6; }
+
+/* 物流 */
+.logistics-row { display: flex; align-items: center; padding: 10rpx 0; }
+.lg-label { font-size: 26rpx; color: #999; width: 140rpx; flex-shrink: 0; }
+.lg-val { font-size: 27rpx; color: #333; }
+.lg-val-wrap { display: flex; align-items: center; }
+.copy-btn { margin-left: 16rpx; font-size: 24rpx; color: #222; border: 1rpx solid #222; padding: 4rpx 14rpx; border-radius: 20rpx; }
+.logistics-empty { font-size: 26rpx; color: #bbb; padding: 8rpx 0; }
+
+/* 商品项 */
+.order-item { display: flex; align-items: flex-start; padding: 16rpx 0; border-bottom: 1rpx solid #F8F8F8; }
+.order-item:last-child { border-bottom: none; }
+.oi-img-wrap { width: 120rpx; height: 120rpx; margin-right: 20rpx; flex-shrink: 0; }
+.oi-img { width: 100%; height: 100%; border-radius: 8rpx; }
+.oi-img-ph { width: 120rpx; height: 120rpx; background: #F5F5F5; border-radius: 8rpx; display: flex; align-items: center; justify-content: center; font-size: 48rpx; }
+.oi-info { flex: 1; }
+.oi-name { font-size: 27rpx; color: #222; display: block; margin-bottom: 8rpx; line-height: 1.5; }
+.oi-spec { font-size: 24rpx; color: #999; display: block; margin-bottom: 12rpx; }
+.oi-bottom { display: flex; align-items: center; justify-content: space-between; }
+.oi-price { font-size: 28rpx; font-weight: 600; color: #222; }
+.oi-qty { font-size: 25rpx; color: #999; }
+
+/* 金额明细 */
+.amount-row { display: flex; justify-content: space-between; padding: 12rpx 0; }
+.amount-label { font-size: 27rpx; color: #555; }
+.amount-val { font-size: 27rpx; color: #333; }
+.amount-val.discount { color: #E53935; }
+.amount-row.final { border-top: 1rpx solid #F0F0F0; margin-top: 8rpx; padding-top: 20rpx; }
+.amount-label.bold { font-size: 28rpx; font-weight: 600; color: #222; }
+.amount-val.price { font-size: 32rpx; font-weight: 700; color: #222; }
+
+/* 订单信息 */
+.info-row { display: flex; align-items: center; justify-content: space-between; padding: 12rpx 0; border-bottom: 1rpx solid #F8F8F8; }
+.info-row:last-child { border-bottom: none; }
+.info-label { font-size: 26rpx; color: #999; flex-shrink: 0; }
+.info-val-wrap { display: flex; align-items: center; }
+.info-val { font-size: 26rpx; color: #333; text-align: right; }
+
+/* 底部操作栏 */
+.bottom-bar {
+  position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
+  border-top: 1rpx solid #EBEBEB; padding: 20rpx 24rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+}
+.bar-actions { display: flex; gap: 20rpx; justify-content: flex-end; }
+.btn-cancel, .btn-primary {
+  padding: 22rpx 44rpx; border-radius: 50rpx; font-size: 28rpx; font-weight: 500;
+}
+.btn-cancel { border: 1rpx solid #ddd; color: #666; background: #fff; }
+.btn-outline { border: 1rpx solid #FF6B35; color: #FF6B35; background: #fff; padding: 22rpx 44rpx; border-radius: 50rpx; font-size: 28rpx; font-weight: 500; }
+.btn-primary { background: #222; color: #fff; }
+.btn-urge { border: 1rpx solid #E65100; color: #E65100; background: #fff; padding: 22rpx 44rpx; border-radius: 50rpx; font-size: 28rpx; font-weight: 500; }
+.btn-invoice { border: 1rpx solid #1565C0; color: #1565C0; background: #fff; padding: 22rpx 44rpx; border-radius: 50rpx; font-size: 28rpx; font-weight: 500; }
+
+/* 骨架屏 */
+.loading-page { padding: 0; }
+.sk-header { height: 200rpx; background: #E0E0E0; margin-bottom: 16rpx; animation: shimmer 1.2s infinite; }
+.sk-card { height: 180rpx; background: #fff; margin-bottom: 16rpx; animation: shimmer 1.2s infinite; }
+@keyframes shimmer { 0%,100%{opacity:1} 50%{opacity:0.5} }
+
+/* 错误页 */
+.error-page { display: flex; flex-direction: column; align-items: center; padding-top: 200rpx; }
+.error-icon { font-size: 100rpx; margin-bottom: 24rpx; }
+.error-text { font-size: 28rpx; color: #999; margin-bottom: 40rpx; }
+.btn-retry { background: #222; color: #fff; padding: 22rpx 60rpx; border-radius: 50rpx; font-size: 28rpx; }
+
+/* 提货码卡片 */
+.pickup-card {
+  background: #fff;
+  margin-bottom: 16rpx;
+  padding: 40rpx 32rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16rpx;
+}
+.pickup-header {
+  width: 100%; display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 8rpx;
+}
+.pickup-label { font-size: 26rpx; color: #999; }
+.pickup-store { font-size: 26rpx; color: #e84026; }
+/* 二维码区域 */
+.pickup-qr-wrap { padding: 16rpx; }
+.pickup-qr-box {
+  width: 280rpx; height: 280rpx;
+  border: 2rpx solid #E0E0E0;
+  border-radius: 12rpx;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.pickup-qr-mock {
+  width: 100%; height: 100%;
+  background: #fff;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+.qr-grid {
+  width: 200rpx; height: 200rpx;
+  background:
+    conic-gradient(#000 90deg, transparent 0) 0 0 / 28rpx 28rpx,
+    conic-gradient(#000 90deg, transparent 0) 32rpx 0 / 28rpx 28rpx,
+    conic-gradient(#000 90deg, transparent 0) 0 32rpx / 28rpx 28rpx;
+  position: relative;
+  border: 6rpx solid #000;
+}
+.qr-center {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60rpx; height: 60rpx;
+  background: #000; border-radius: 4rpx;
+}
+.qr-corner { display: none; }
+.qr-dot-area { display: none; }
+.qr-code-text { display: none; }
+.pickup-code-big {
+  font-size: 52rpx;
+  font-weight: 700;
+  color: #111;
+  letter-spacing: 8rpx;
+}
+.pickup-tip { font-size: 24rpx; color: #aaa; }
+.pickup-info-rows { width: 100%; margin-top: 16rpx; border-top: 1rpx solid #F5F5F5; padding-top: 16rpx; }
+.pickup-info-row {
+  display: flex; justify-content: space-between;
+  padding: 12rpx 0;
+}
+.pi-label { font-size: 26rpx; color: #999; }
+.pi-val { font-size: 26rpx; color: #333; flex: 1; text-align: right; }
+.pi-val.expire { color: #e84026; }
+
+
+
+/* 售后类型弹窗 */
+.coupon-mask {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.4); z-index: 100;
+}
+.coupon-panel {
+  position: fixed; left: 0; right: 0; bottom: -100%;
+  background: #fff; border-radius: 24rpx 24rpx 0 0;
+  z-index: 101; transition: bottom 0.3s;
+  padding-bottom: calc(0rpx + env(safe-area-inset-bottom));
+}
+.coupon-panel.show { bottom: 0; }
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 32rpx 32rpx 24rpx;
+  border-bottom: 1rpx solid #F5F5F5;
+}
+.panel-title { font-size: 32rpx; font-weight: 600; color: #111; }
+.panel-close { font-size: 36rpx; color: #aaa; padding: 8rpx; }
+
+.aftersale-opts { padding: 16rpx 0; }
+.aftersale-opt {
+  display: flex; align-items: center;
+  padding: 32rpx 32rpx;
+  border-bottom: 1rpx solid #F5F5F5;
+}
+.aftersale-opt:last-child { border-bottom: none; }
+.aftersale-opt-inner { flex: 1; }
+.aftersale-title { font-size: 30rpx; font-weight: 600; color: #222; display: block; margin-bottom: 8rpx; }
+.aftersale-desc { font-size: 24rpx; color: #999; display: block; line-height: 1.5; }
+.aftersale-arrow { font-size: 36rpx; color: #ccc; }
+
+/* 状态PICKUP */
+.status-bg-PICKUP { background: #444; }
+

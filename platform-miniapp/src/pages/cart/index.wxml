@@ -1,0 +1,125 @@
+<!-- 购物车 - 对标旺店通小巴依风格 -->
+<view class="page">
+
+  <!-- 顶部导航 -->
+  <view class="nav-bar">
+    <view class="nav-left">
+      <text class="nav-title">购物车</text>
+      <text class="cart-count" wx:if="{{cartList.length > 0}}">({{cartList.length}})</text>
+    </view>
+    <view class="nav-right-row">
+      <view class="store-switch-btn" wx:if="{{storeName}}" bindtap="goSwitchStore">
+        <text class="store-name-txt">{{storeName}}</text>
+        <text class="store-switch-ico">⇌</text>
+      </view>
+      <view class="search-icon-btn" bindtap="goSearch">
+        <view class="nav-search-ico"></view>
+      </view>
+      <text class="nav-edit" bindtap="toggleEdit">{{editMode ? '完成' : '管理'}}</text>
+    </view>
+  </view>
+
+  <!-- 未登录 -->
+  <view class="login-tip" wx:if="{{!isLogin}}">
+    <view class="empty-cart-icon"></view>
+    <text class="tip-text">登录后查看购物车</text>
+    <view class="btn-primary" bindtap="goLogin">立即登录</view>
+  </view>
+
+  <!-- 已登录有商品 -->
+  <block wx:elif="{{cartList.length > 0}}">
+
+    <!-- 配送方式Tab（参考旺店通） -->
+    <view class="delivery-tabs">
+      <view class="dtab {{cartDelivery === 'nation' ? 'active' : ''}}" bindtap="setCartDelivery" data-type="nation">全国到家</view>
+      <view class="dtab {{cartDelivery === 'local' ? 'active' : ''}}" bindtap="setCartDelivery" data-type="local">同城到家</view>
+      <view class="dtab {{cartDelivery === 'store' ? 'active' : ''}}" bindtap="setCartDelivery" data-type="store">到店自提</view>
+    </view>
+
+    <!-- 商品列表 -->
+    <scroll-view scroll-y style="height: calc(100vh - 280rpx);">
+      <view class="cart-item" wx:for="{{cartList}}" wx:key="id">
+        <!-- 勾选框 -->
+        <view class="check-box" bindtap="toggleCheck" data-id="{{item.id}}">
+          <view class="check-circle {{item.checked ? 'checked' : ''}}">
+            <view class="check-tick" wx:if="{{item.checked}}"></view>
+          </view>
+        </view>
+
+        <!-- 商品图 -->
+        <view class="item-img-wrap">
+          <image class="item-img" src="{{item.productImage}}" mode="aspectFill" wx:if="{{item.productImage}}" lazy-load/>
+          <view class="item-img-ph" wx:else>
+            <view class="cart-ph-icon"></view>
+          </view>
+        </view>
+
+        <!-- 商品信息 -->
+        <view class="item-info">
+          <text class="item-name">{{item.productName}}</text>
+          <text class="item-spec" wx:if="{{item.specification}}">{{item.specification}}</text>
+          <view class="item-bottom">
+            <view class="price-wrap">
+              <text class="price-sym">¥</text>
+              <text class="item-price">{{item.displayPrice}}</text>
+            </view>
+            <view class="qty-ctrl">
+              <view class="qty-btn {{item.quantity <= 1 ? 'disabled' : ''}}" bindtap="minusQty" data-id="{{item.id}}" data-qty="{{item.quantity}}">−</view>
+              <text class="qty-num">{{item.quantity}}</text>
+              <view class="qty-btn plus" bindtap="addQty" data-id="{{item.id}}" data-qty="{{item.quantity}}">+</view>
+            </view>
+          </view>
+          <!-- 配送信息行（参考图中每个商品下方显示配送+预计时间） -->
+          <view class="delivery-info-row">
+            <view class="delivery-badge">
+              <view class="delivery-ico"></view>
+              <text class="delivery-txt">配送</text>
+            </view>
+            <text class="delivery-estimate">预计今天发货</text>
+          </view>
+        </view>
+      </view>
+
+      <view style="height: 160rpx;"></view>
+    </scroll-view>
+
+    <!-- 底部结算栏 -->
+    <view class="checkout-bar">
+      <view class="check-all-row" bindtap="toggleAll">
+        <view class="check-circle {{allChecked ? 'checked' : ''}}">
+          <view class="check-tick" wx:if="{{allChecked}}"></view>
+        </view>
+        <text class="check-all-text">全选</text>
+      </view>
+      <view class="total-area">
+        <view class="total-row">
+          <text class="total-label">总计</text>
+          <view class="total-price-wrap">
+            <text class="total-sym">¥</text>
+            <text class="total-price">{{totalPrice}}</text>
+          </view>
+        </view>
+        <text class="coupon-hint" wx:if="{{couponSave > 0}}">含消费券共减：{{couponSave}}元 | 明细</text>
+      </view>
+      <view class="btn-checkout {{editMode ? 'btn-delete' : ''}}" bindtap="onCheckoutOrDelete">
+        <text>{{editMode ? '删除' : '立即结算(' + checkedCount + ')'}}</text>
+      </view>
+    </view>
+
+  </block>
+
+  <!-- 空购物车 -->
+  <view class="empty-state" wx:elif="{{!loading}}">
+    <view class="empty-cart-icon big"></view>
+    <text class="empty-title">购物车还是空的</text>
+    <text class="empty-sub">快去选购新疆好物吧</text>
+    <view class="btn-go-shop" bindtap="goShop">去购物</view>
+  </view>
+
+  <view class="loading-wrap" wx:if="{{loading}}">
+    <view class="loading-dots">
+      <view class="d1"></view><view class="d2"></view><view class="d3"></view>
+    </view>
+  </view>
+
+</view>

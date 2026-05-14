@@ -1,0 +1,160 @@
+/* app.wxss - 极简黑白风全局样式 */
+page {
+  font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  font-size: 28rpx;
+  color: #222;
+  background-color: #F7F7F7;
+  box-sizing: border-box;
+}
+
+.container {
+  min-height: 100vh;
+  background-color: #F7F7F7;
+}
+
+/* 白色页面背景 */
+.page-white {
+  background: #fff;
+  min-height: 100vh;
+}
+
+/* 卡片 */
+.card {
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 32rpx;
+  margin: 0 24rpx 20rpx;
+}
+
+.card-plain {
+  background: #fff;
+  padding: 32rpx 24rpx;
+}
+
+/* 分割线 */
+.divider {
+  height: 1rpx;
+  background: #F0F0F0;
+}
+
+/* 按钮 - 绿色主按钮 */
+.btn-primary {
+  display: block;
+  background: #52b26b;
+  color: #fff;
+  border-radius: 8rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  letter-spacing: 2rpx;
+  border: none;
+  height: 96rpx;
+  line-height: 96rpx;
+  text-align: center;
+}
+.btn-primary::after { border: none; }
+
+/* 按钮 - 边框按钮 */
+.btn-outline {
+  display: block;
+  background: #fff;
+  color: #52b26b;
+  border: 2rpx solid #52b26b;
+  border-radius: 8rpx;
+  font-size: 30rpx;
+  height: 96rpx;
+  line-height: 96rpx;
+  text-align: center;
+}
+.btn-outline::after { border: none; }
+
+/* 价格 */
+.price-text {
+  color: #52b26b;
+  font-weight: 700;
+}
+
+.price-symbol {
+  font-size: 22rpx;
+  font-weight: 400;
+}
+
+/* 标签 */
+.tag {
+  display: inline-block;
+  padding: 4rpx 16rpx;
+  border-radius: 4rpx;
+  font-size: 22rpx;
+}
+.tag-dark  { background: #222; color: #fff; }
+.tag-gray  { background: #F0F0F0; color: #666; }
+.tag-light { border: 1rpx solid #ddd; color: #666; }
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 40rpx;
+  color: #bbb;
+}
+.empty-state text { font-size: 26rpx; margin-top: 20rpx; }
+
+/* 加载 */
+.loading-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60rpx;
+  color: #bbb;
+  font-size: 26rpx;
+}
+
+/* 节标题 */
+.section-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #222;
+  letter-spacing: 1rpx;
+}
+.section-sub {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 4rpx;
+}
+
+/* 安全区 */
+.safe-bottom {
+  height: constant(safe-area-inset-bottom);
+  height: env(safe-area-inset-bottom);
+  min-height: 20rpx;
+}
+
+/* 通用输入框 */
+.input-item {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 0;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+.input-item .label {
+  width: 160rpx;
+  font-size: 28rpx;
+  color: #666;
+  flex-shrink: 0;
+}
+.input-item input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #222;
+}
+
+/* 图片占位 */
+.img-placeholder {
+  background: #F0F0F0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ccc;
+  font-size: 40rpx;
+}

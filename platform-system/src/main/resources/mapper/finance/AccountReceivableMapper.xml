@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.platform.module.finance.mapper.AccountReceivableMapper">
+
+    <!-- 通用结果映射 -->
+    <resultMap id="BaseResultMap" type="com.platform.module.finance.entity.AccountReceivable">
+        <id     column="id"               property="id" />
+        <result column="ar_no"            property="arNo" />
+        <result column="legal_entity_id"  property="legalEntityId" />
+        <result column="legal_entity_name" property="legalEntityName" />
+        <result column="customer_id"      property="customerId" />
+        <result column="customer_name"    property="customerName" />
+        <result column="source_type"      property="sourceType" />
+        <result column="source_id"        property="sourceId" />
+        <result column="source_no"        property="sourceNo" />
+        <result column="ar_type"          property="arType" />
+        <result column="currency"         property="currency" />
+        <result column="exchange_rate"    property="exchangeRate" />
+        <result column="invoice_amount"   property="invoiceAmount" />
+        <result column="received_amount"  property="receivedAmount" />
+        <result column="outstanding"      property="outstanding" />
+        <result column="invoice_date"     property="invoiceDate" />
+        <result column="due_date"         property="dueDate" />
+        <result column="payment_term"     property="paymentTerm" />
+        <result column="status"           property="status" />
+        <result column="is_overdue"       property="isOverdue" />
+        <result column="overdue_days"     property="overdueDays" />
+        <result column="remark"           property="remark" />
+        <result column="create_by"        property="createBy" />
+        <result column="create_time"      property="createTime" />
+        <result column="update_by"        property="updateBy" />
+        <result column="update_time"      property="updateTime" />
+        <result column="is_deleted"       property="isDeleted" />
+    </resultMap>
+
+    <!-- 分页查询应收账款 -->
+    <select id="selectReceivablePage" resultMap="BaseResultMap">
+        SELECT ar.*
+        FROM tb_account_receivable ar
+        WHERE ar.is_deleted = 0
+        <if test="query.arNo != null and query.arNo != ''">
+            AND ar.ar_no LIKE CONCAT('%', #{query.arNo}, '%')
+        </if>
+        <if test="query.customerName != null and query.customerName != ''">
+            AND ar.customer_name LIKE CONCAT('%', #{query.customerName}, '%')
+        </if>
+        <if test="query.sourceNo != null and query.sourceNo != ''">
+            AND ar.source_no LIKE CONCAT('%', #{query.sourceNo}, '%')
+        </if>
+        <if test="query.status != null and query.status != ''">
+            AND ar.status = #{query.status}
+        </if>
+        <if test="query.arType != null and query.arType != ''">
+            AND ar.ar_type = #{query.arType}
+        </if>
+        <if test="query.isOverdue != null">
+            AND ar.is_overdue = #{query.isOverdue}
+        </if>
+        <if test="query.legalEntityId != null">
+            AND ar.legal_entity_id = #{query.legalEntityId}
+        </if>
+        <if test="query.customerId != null">
+            AND ar.customer_id = #{query.customerId}
+        </if>
+        <if test="query.dueDateStart != null and query.dueDateStart != ''">
+            AND ar.due_date >= #{query.dueDateStart}
+        </if>
+        <if test="query.dueDateEnd != null and query.dueDateEnd != ''">
+            AND ar.due_date &lt;= #{query.dueDateEnd}
+        </if>
+        ORDER BY ar.due_date ASC, ar.create_time DESC
+    </select>
+
+    <!-- 按客户查询未核销应收账款（对账用） -->
+    <select id="selectByCustomerId" resultMap="BaseResultMap">
+        SELECT ar.*
+        FROM tb_account_receivable ar
+        WHERE ar.is_deleted = 0
+          AND ar.customer_id = #{customerId}
+          AND ar.status NOT IN ('PAID', 'WRITTEN_OFF')
+        <if test="legalEntityId != null">
+            AND ar.legal_entity_id = #{legalEntityId}
+        </if>
+        ORDER BY ar.due_date ASC
+    </select>
+
+</mapper>

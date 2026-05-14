@@ -1,0 +1,89 @@
+/* pages/order/proxy-checkout.wxss */
+page { background: #F5F5F5; }
+.page { min-height: 100vh; background: #F5F5F5; }
+
+/* 代客标识 */
+.proxy-banner {
+  background: linear-gradient(135deg, #52b26b, #2e8b57);
+  display: flex; align-items: center; gap: 16rpx;
+  padding: 20rpx 32rpx;
+}
+.proxy-avatar { font-size: 36rpx; }
+.proxy-tip { font-size: 26rpx; color: #fff; }
+
+/* 商品卡片 */
+.product-card {
+  background: #fff; padding: 24rpx; margin-bottom: 16rpx;
+  display: flex; gap: 24rpx;
+}
+.prod-img-wrap { width: 180rpx; height: 180rpx; flex-shrink: 0; border-radius: 12rpx; overflow: hidden; }
+.prod-img { width: 100%; height: 100%; }
+.prod-img-ph { width: 100%; height: 100%; background: #F5F5F5; display: flex; align-items: center; justify-content: center; font-size: 60rpx; }
+.prod-info { flex: 1; display: flex; flex-direction: column; }
+.prod-name { font-size: 30rpx; font-weight: 600; color: #222; margin-bottom: 10rpx; line-height: 1.4; }
+.prod-desc { font-size: 25rpx; color: #888; margin-bottom: 16rpx; line-height: 1.5; }
+
+/* 规格 */
+.spec-row { display: flex; align-items: flex-start; margin-bottom: 16rpx; }
+.spec-label { font-size: 26rpx; color: #999; width: 80rpx; flex-shrink: 0; padding-top: 6rpx; }
+.spec-btns { display: flex; flex-wrap: wrap; gap: 12rpx; flex: 1; }
+.spec-btn {
+  padding: 10rpx 20rpx; border: 1rpx solid #e0e0e0;
+  border-radius: 8rpx; font-size: 25rpx; color: #666;
+}
+.spec-btn.active { border-color: #52b26b; color: #52b26b; background: #f0faf3; }
+
+/* 数量 */
+.qty-row { display: flex; align-items: center; }
+.qty-label { font-size: 26rpx; color: #999; width: 80rpx; flex-shrink: 0; }
+.qty-ctrl { display: flex; align-items: center; border: 1rpx solid #e0e0e0; border-radius: 10rpx; overflow: hidden; }
+.qty-btn { width: 56rpx; height: 56rpx; display: flex; align-items: center; justify-content: center; font-size: 32rpx; color: #333; background: #f9f9f9; }
+.qty-num { min-width: 60rpx; text-align: center; font-size: 28rpx; color: #222; }
+
+/* 通用卡片 */
+.section-card {
+  background: #fff; padding: 24rpx 32rpx; margin-bottom: 16rpx;
+}
+.section-title { font-size: 28rpx; font-weight: 600; color: #222; margin-bottom: 16rpx; }
+
+/* 地址 */
+.addr-row { display: flex; align-items: center; }
+.addr-left { flex: 1; }
+.addr-top { display: flex; align-items: center; gap: 16rpx; margin-bottom: 10rpx; }
+.addr-name { font-size: 28rpx; font-weight: 600; color: #222; }
+.addr-phone { font-size: 26rpx; color: #666; }
+.addr-detail { font-size: 26rpx; color: #888; line-height: 1.5; }
+.addr-arrow { font-size: 32rpx; color: #ccc; }
+.add-addr-tip { display: flex; align-items: center; gap: 12rpx; padding: 16rpx 0; }
+.add-icon { font-size: 36rpx; color: #52b26b; font-weight: 300; }
+.add-text { font-size: 28rpx; color: #888; }
+
+/* 备注 */
+.remark-row { display: flex; align-items: center; }
+.remark-label { font-size: 26rpx; color: #666; width: 80rpx; flex-shrink: 0; }
+.remark-input { flex: 1; font-size: 26rpx; color: #333; }
+
+/* 底部提交 */
+.submit-bar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: #fff; padding: 16rpx 32rpx calc(16rpx + env(safe-area-inset-bottom));
+  border-top: 1rpx solid #F5F5F5;
+}
+.submit-notice { font-size: 22rpx; color: #999; text-align: center; margin-bottom: 12rpx; }
+.submit-btn {
+  background: #52b26b; color: #fff; text-align: center;
+  border-radius: 60rpx; padding: 24rpx 0; font-size: 30rpx; font-weight: 600;
+}
+.submit-btn.disabled { background: #ccc; }
+
+/* 骨架屏 */
+.skeleton { padding: 16rpx; }
+.sk-hero { height: 200rpx; background: #e0e0e0; border-radius: 12rpx; margin-bottom: 16rpx; animation: shimmer 1.2s infinite; }
+.sk-card { height: 160rpx; background: #fff; border-radius: 12rpx; margin-bottom: 16rpx; animation: shimmer 1.2s infinite; }
+@keyframes shimmer { 0%,100%{opacity:1} 50%{opacity:0.5} }
+
+/* 错误状态 */
+.error-state { display: flex; flex-direction: column; align-items: center; padding-top: 200rpx; }
+.error-icon { font-size: 100rpx; margin-bottom: 24rpx; }
+.error-text { font-size: 30rpx; color: #333; font-weight: 600; margin-bottom: 12rpx; }
+.error-sub { font-size: 26rpx; color: #999; }

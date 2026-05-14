@@ -1,0 +1,48 @@
+<!-- 门店寄存 -->
+<view class="page">
+  <view class="page-header">
+    <view class="xi-locker xi-lg xi-dark"><view class="lk-body"></view><view class="lk-mid"></view><view class="lk-vtl"></view><view class="lk-vtr"></view><view class="lk-dotl"></view><view class="lk-dotr"></view></view>
+    <text class="page-title">门店寄存</text>
+    <text class="page-sub">您的寄存物品安全放心</text>
+  </view>
+
+  <view class="stats-row">
+    <view class="stat-box">
+      <text class="stat-num">{{lockerList.length}}</text>
+      <text class="stat-label">当前寄存</text>
+    </view>
+    <view class="stat-box">
+      <text class="stat-num">{{historyCount}}</text>
+      <text class="stat-label">历史记录</text>
+    </view>
+  </view>
+
+  <view class="section-title-row">
+    <text class="sec-title">当前寄存</text>
+  </view>
+
+  <view wx:if="{{lockerList.length > 0}}">
+    <view class="locker-item" wx:for="{{lockerList}}" wx:key="id">
+      <view class="locker-info">
+        <text class="locker-name">{{item.itemName}}</text>
+        <text class="locker-meta">寄存时间：{{item.lockerTime}}</text>
+        <text class="locker-meta">门店：{{item.storeName}}</text>
+      </view>
+      <view class="locker-status {{item.status === 'STORED' ? 'status-stored' : 'status-picked'}}">
+        <text>{{item.status === 'STORED' ? '寄存中' : '已取回'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:elif="{{!loading}}">
+    <view class="xi-locker xi-lg xi-gray"><view class="lk-body"></view><view class="lk-mid"></view><view class="lk-vtl"></view><view class="lk-vtr"></view><view class="lk-dotl"></view><view class="lk-dotr"></view></view>
+    <text class="empty-tip">暂无寄存物品</text>
+    <text class="empty-sub">到店寄存后，记录将显示在这里</text>
+  </view>
+
+  <view class="apply-btn-wrap">
+    <view class="apply-btn" bindtap="applyLocker">申请寄存</view>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>
